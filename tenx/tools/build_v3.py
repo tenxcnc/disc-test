@@ -366,17 +366,6 @@ def build_coaching():
       <div class="box"><small>코치</small><b>멘토 코칭 · 코칭 수퍼비전</b><p>ICF Level 2 과정에서 강사 겸 멘토 코치로 활동해 온 경험으로 진행합니다.</p></div>
     </div>
   </section>
-  <section class="rail wrap" id="qual">
-    <div class="rail-head"><div><h2>가르치는 사람은 어떤 자격을 갖고 있나요?</h2><p>대표 코치 박세연의 자격입니다.</p></div></div>
-    <ul class="quals">
-      <li><small>국제코칭연맹 ICF</small><b>PCC</b><p>코치 교육 125시간 이상, 코칭 실습 500시간 이상을 채우고 평가와 시험을 통과한 코치에게 주는 국제 자격입니다.</p><span>보유 · 2027년 11월까지 유효</span></li>
-      <li><small>유럽멘토링코칭협회 EMCC Global</small><b>Senior Practitioner</b><p>코치와 멘토의 실무 수준을 심사하는 개인 인증(EIA) 네 단계 중 세 번째입니다.</p><span>보유</span></li>
-      <li><small>한국코치협회</small><b>KPC</b><p>한국코치협회가 인증하는 전문 코치 자격입니다.</p><span>보유</span></li>
-      <li><small>국제코칭연맹 ICF</small><b>CSS · 코칭 수퍼바이저</b><p>활동 중인 코치가 사례를 돌아보도록 돕는 수퍼바이저 인증입니다. 60시간 수퍼비전 교육을 마치고 2026년 12월에 인증받았습니다.</p><span>보유 · 2029년 11월까지 유효</span></li>
-      <li><small>국제코칭연맹 ICF</small><b>MCS · 멘토 코치</b><p>자격을 준비하는 코치의 코칭을 듣고 피드백하는 멘토 코치를 따로 인증하는 제도입니다.</p><span class="wait">심사 중 · 2026년 11월 신청</span></li>
-    </ul>
-    <p class="note">자격 설명은 각 발급 기관의 안내를 요약한 것입니다. 심사 중인 자격은 결과가 나오면 바꿔 적겠습니다.</p>
-  </section>
   <section class="rail wrap" id="coaches">
     <div class="rail-head"><div><h2>함께하는 코치</h2></div><a href="people.html">강사 · 도서 모두 보기 →</a></div>
     {people_list([t for t in TEAM if t[1] in ("이범석", "김영헌", "곽자향", "정선미")])}
