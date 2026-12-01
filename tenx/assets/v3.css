@@ -55,7 +55,12 @@ h1,h2,h3{font-weight:800;line-height:1.3;letter-spacing:-.03em}
 .slide .btn{margin-top:26px}
 .slide.team .slide-in{padding-block:0;min-height:400px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .slide.team .slide-in>div:first-child{padding-block:40px 64px}
-.slide.team .slide-art{align-items:flex-end;justify-content:flex-end}
+.slide.team .slide-art{align-items:center;justify-content:flex-end}
+.heads{display:grid;grid-template-columns:repeat(4,104px);gap:16px 14px;justify-content:end}
+.heads li{text-align:center}
+.heads li:nth-child(n+5){transform:translateX(59px)}
+.heads img{display:block;width:104px;height:104px;border-radius:50%;object-fit:cover;object-position:top;background:#fff;border:3px solid #fff;box-shadow:0 4px 14px rgba(27,42,70,.08)}
+.heads b{display:block;font-size:14.5px;margin-top:8px}.heads small{display:block;font-size:12px;color:var(--ink-3)}
 .team-img{display:block;width:100%;max-width:540px;height:auto}
 .trust{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:18px}
 .trust li{font-size:13px;font-weight:600;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px}
@@ -395,7 +400,7 @@ footer{border-top:1px solid var(--line);font-size:13.5px;color:var(--ink-3);marg
   .slide.team .slide-in{grid-template-columns:1fr;min-height:0}
   .slide.team .slide-art{max-height:none;min-height:0;justify-content:center;padding-top:18px}
   .slide.team .slide-in>div:first-child{padding-block:18px 56px}
-  .team-img{max-width:340px}
+  .team-img{max-width:340px}.heads{grid-template-columns:repeat(4,68px);gap:10px 10px;justify-content:center}.heads img{width:68px;height:68px;border-width:2px}.heads li:nth-child(n+5){transform:translateX(39px)}.heads b{font-size:12.5px;margin-top:5px}.heads small{display:none}
   .with .wrap{gap:14px}
   .faces{gap:8px}.faces figure{width:76px}.faces img{width:76px;height:96px;border-radius:10px}.faces figcaption{font-size:12px;margin-top:5px}.faces figcaption small{display:none}
   .book{width:108px;padding:12px 10px;border-left-width:6px}.book b{font-size:12.5px}.book small{font-size:10px}

@@ -274,7 +274,7 @@ def build_home():
         <div><span class="tag">강사진</span><h1>현장에서 23년,<br>국제 인증 코치가 직접 가르칩니다</h1><p>기업 교육, 코칭, 취업 컨설팅. 주제마다 그 분야에서 일해 온 사람이 맡습니다.</p>
           <ul class="trust"><li>ICF PCC · MCC 코치진</li><li>EMCC Senior Practitioner</li><li>한국코치협회 KPC</li><li>2023 서울특별시장 표창</li></ul>
           <a class="btn btn-blue" href="people.html">강사진 만나 보기</a></div>
-        <div class="slide-art"><img class="team-img" src="img/team.webp" alt="텐엑스 코칭컨설팅 강사진" width="1390" height="782"></div>
+        <div class="slide-art"><ul class="heads" aria-label="텐엑스 코칭컨설팅 강사진"><li><img src="img/park.jpg" alt="박세연" width="400" height="400"><b>박세연</b><small>대표 코치</small></li><li><img src="img/p-lee.jpg" alt="이범석" width="400" height="400"><b>이범석</b><small>코칭 자격</small></li><li><img src="img/p-kimyh.jpg" alt="김영헌" width="400" height="400"><b>김영헌</b><small>비즈니스 코칭</small></li><li><img src="img/p-kwak.jpg" alt="곽자향" width="400" height="400"><b>곽자향</b><small>AI 교육</small></li><li><img src="img/p-parkms.jpg" alt="박미선" width="400" height="400"><b>박미선</b><small>전직 · 커리어</small></li><li><img src="img/p-jungsm.jpg" alt="정선미" width="400" height="400"><b>정선미</b><small>리더십</small></li><li><img src="img/p-min.jpg" alt="민선규" width="400" height="400"><b>민선규</b><small>현장 리더십</small></li></ul></div>
       </div></div>
       <div class="slide peach"><div class="wrap slide-in">
         <div><span class="tag">도서</span><h2>한국코치협회 올해의 코칭 도서<br>최우수상을 받았습니다</h2><p>곽자향 코치의 《스스로 움직이는 팀》. 2026 올해의 코칭 도서상 비즈니스·리더십 부문 최우수상 수상작입니다.</p><a class="btn btn-blue" href="people.html#books">책 소개 보기</a></div>
