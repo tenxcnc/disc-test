@@ -19,7 +19,7 @@ BOOK = {
 }
 PHOTO = {  # 사람 사진. 없으면 이름 첫 글자로 대신한다
     "박세연": "img/park.jpg", "이범석": "img/p-lee.jpg", "김영헌": "img/p-kimyh.jpg",
-    "곽자향": "img/p-kwak.jpg", "박미선": "img/p-parkms.jpg",
+    "곽자향": "img/p-kwak.jpg", "박미선": "img/p-parkms.jpg", "정선미": "img/p-jungsm.jpg",
 }
 SCENE = {"career": "", "corp": "img/scene-corp.jpg", "camp": "img/scene-camp.jpg"}  # 현장 사진 (얼굴 가림 처리한 것만)
 
@@ -135,7 +135,7 @@ CAREER = [
     card("career.html#consult", "peach", "나를 먼저 아는<br>진단과 해석", "박세연 · 버크만 디브리퍼", "자기 탐색 진단", "버크만, MBTI, DISC 결과를 강점과 일하는 방식으로 연결해 풀어 드립니다.", [("1:1 · 그룹", ""), ("진단 포함", "")]),
 ]
 MAKE = [
-    card("make.html#profile", "peach", "대표 이야기를 듣고<br>쓰는 회사소개서", "인터뷰 · 원고 · 디자인", "회사소개서 제작", "서초구 기업 열 곳의 소개서를 인터뷰부터 인쇄 파일까지 만들었습니다.", [("서초구 10곳", ""), ("인쇄 · PDF", "")]),
+    card("make.html#profile", "peach", "", "인터뷰 · 원고 · 디자인", "회사소개서 제작", "서초구 기업 열 곳의 소개서를 인터뷰부터 인쇄 파일까지 만들었습니다. 눌러서 미리 볼 수 있습니다.", [("서초구 10곳", ""), ("미리보기", "free")], img="img/seocho/collage.jpg"),
     card("make.html#web", "sky", "문의가 들어오는<br>홈페이지", "기획 · 문구 · 디자인", "홈페이지 · 랜딩페이지 제작", "소개 페이지, 과정 상세페이지, 문의 접수 폼까지 만듭니다.", [("문의 폼 연동", "")]),
     card("make.html#vod", "mint", "과정 하나를<br>통째로 온라인으로", "기획 · 원고 · 촬영", "이러닝 · VOD 콘텐츠 제작", "교안과 평가 문항까지 온라인 과정 하나를 처음부터 끝까지 만듭니다.", [("KG에듀원 30차시", "")]),
     card("make.html#book", "lav", "귀사 사례가 들어간<br>교안과 워크북", "교안 · 실습 자료", "교안 · 워크북 개발", "실습 워크시트, 연습용 데이터, 강사용 진행 스크립트를 함께 만듭니다.", [("사내강사용", "")]),
@@ -409,14 +409,21 @@ def build_make():
          ("베이커리 카페", "벨레나", "벨레나와 함께한 한 시간이 당신에게 힐링이 됩니다"), ("공익 영어교육", "제니의 작은 도서관", "돈 들이지 않아도 영어를 잘할 수 있습니다"),
          ("청소년 · 환경교육", "뱅카 사회적협동조합", "청소년들이 사는 동네에서 청소년들의 꿈을 찾습니다"), ("화훼 · 플랜테리어", "그레이스가든", "생기를 잃은 공간을 다시 살아나는 공간으로"),
          ("크루즈 여행", "크루즈더베스트", "매일 아침 다른 나라에서 시작합니다"), ("피아노 교육", "라라음악교습소", "피아노를 잘 치는 것을 넘어, 음악을 오래 사랑하도록")]
-    works = '<ol class="works">' + "".join(f"<li><small>{a}</small><b>{b}</b><p>{c}</p></li>" for a, b, c in W) + "</ol>"
+    works = '<ol class="pf">' + "".join(
+        f'<li><button type="button" class="pf-btn" data-title="{b}" data-pages="{",".join(f"img/seocho/{i:02d}-{k}.jpg" for k in range(1, 5))}" aria-label="{b} 소개서 미리보기">'
+        f'<img src="img/seocho/{i:02d}-1.jpg" alt="{b} 회사소개서 표지" width="546" height="766" loading="lazy"><span>미리보기</span></button>'
+        f'<small>{a}</small><b>{b}</b></li>' for i, (a, b, c) in enumerate(W, 1)) + "</ol>"
     body = head("peach", "제작", "교육에서 끝내지 않고<br>결과물까지 만듭니다", "회사소개서, 홈페이지, 온라인 강의, 교안. 이야기를 듣고 글을 쓰고 디자인해서 바로 쓸 수 있는 형태로 드립니다.",
                 [("#ask", "제작 문의하기", "btn-blue")])
     body += rail("kinds", "만들어 드리는 것", "필요한 것만 맡기셔도 됩니다.", MAKE, ("#ask", "제작 문의"))
     body += f'''  <section class="rail wrap" id="profile">
     <div class="rail-head"><div><h2>서초구 기업 열 곳의 회사소개서</h2><p>2026 서초구 양성평등기금 사업 · 주관 (사)여성리더네트워크 WEB · 기획 편집 제작 텐엑스</p></div></div>
     {works}
-    <p class="note">대표를 한 분씩 만나 이야기를 듣고 업체마다 12쪽 소개서를 만들어 한 권의 책자로 묶었습니다. 위 문장은 각 소개서 첫 장의 문구입니다.</p>
+    <p class="note">대표를 한 분씩 만나 이야기를 듣고 업체마다 12쪽 소개서를 만들어 한 권의 책자로 묶었습니다. 표지를 누르면 네 쪽을 미리 볼 수 있습니다.</p>
+    <dialog class="viewer" id="viewer" aria-label="소개서 미리보기">
+      <div class="vw-top"><b id="vwTitle"></b><span id="vwNum"></span><button type="button" id="vwClose" aria-label="닫기">닫기</button></div>
+      <div class="vw-body"><button type="button" class="vw-nav" id="vwPrev" aria-label="이전 쪽">‹</button><img id="vwImg" alt="" src="img/seocho/01-1.jpg"><button type="button" class="vw-nav" id="vwNext" aria-label="다음 쪽">›</button></div>
+    </dialog>
   </section>
   <section class="rail wrap" id="web">
     <div class="rail-head"><div><h2>그 밖에 만든 것</h2></div></div>
@@ -465,8 +472,8 @@ def build_people():
   <section class="rail wrap" id="brunch">
     <div class="rail-head"><div><h2>글로 만나기</h2><p>브런치에서 연재하는 글입니다.</p></div></div>
     <div class="two">
-      <a class="box" href="https://brunch.co.kr/brunchbook/homeplan" target="_blank" rel="noopener"><small>브런치북 · 곽자향 · 26화</small><b>이건 누가 할래? 기획노동</b><p>집이 잘 돌아가는 날, 아무도 공을 돌리지 않습니다. 가정을 움직이는 보이지 않는 노동, 기획노동을 다룬 에세이입니다.</p><em style="font-style:normal;font-weight:700;color:var(--blue);font-size:14.5px;margin-top:8px">브런치북 읽기 →</em></a>
-      <a class="box" href="https://brunch.co.kr/@tenxcnc" target="_blank" rel="noopener"><small>브런치 · 박세연</small><b>TENX의 브런치</b><p>박세연 대표가 쓰는 글을 모아 둔 곳입니다.</p><em style="font-style:normal;font-weight:700;color:var(--blue);font-size:14.5px;margin-top:8px">브런치 가기 →</em></a>
+      <a class="bb" href="https://brunch.co.kr/brunchbook/gossip" target="_blank" rel="noopener"><img src="img/brunch-gossip.jpg" alt="소통인 줄 알았는데, 뒷담화였다 브런치북 표지" loading="lazy"><div><small>연재 브런치북 · 박세연 · 19화</small><b>소통인 줄 알았는데, 뒷담화였다.</b><p>잘해줬는데 당연해지고, 소통인 줄 알았는데 뒷담화였던 순간들. 관계의 불편한 진실을 심리학과 뇌과학으로 들여다봅니다.</p><em>브런치북 읽기 →</em></div></a>
+      <a class="bb" href="https://brunch.co.kr/brunchbook/homeplan" target="_blank" rel="noopener"><img src="img/brunch-home.jpg" alt="이건 누가 할래? 기획노동 브런치북 표지" loading="lazy"><div><small>브런치북 · 곽자향 · 26화</small><b>이건 누가 할래? 기획노동</b><p>집이 잘 돌아가는 날, 아무도 공을 돌리지 않습니다. 가정을 움직이는 보이지 않는 노동, 기획노동을 다룬 에세이입니다.</p><em>브런치북 읽기 →</em></div></a>
     </div>
   </section>
 '''

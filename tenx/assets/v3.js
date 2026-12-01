@@ -21,6 +21,21 @@
     go(0);label();restart();
   }
 
+  // 소개서 미리보기 : 표지를 누르면 네 쪽을 넘겨 본다
+  var vw=document.getElementById('viewer');
+  if(vw&&vw.showModal){
+    var vImg=document.getElementById('vwImg'),vNum=document.getElementById('vwNum'),vTit=document.getElementById('vwTitle'),pages=[],pi=0,vt='';
+    function show(i){pi=(i+pages.length)%pages.length;vImg.src=pages[pi];vImg.alt=vt+' 소개서 '+(pi+1)+'번째 쪽';vNum.textContent=(pi+1)+' / '+pages.length}
+    [].forEach.call(document.querySelectorAll('.pf-btn'),function(b){b.addEventListener('click',function(){pages=b.dataset.pages.split(',');vt=b.dataset.title;vTit.textContent=vt;show(0);vw.showModal()})});
+    document.getElementById('vwPrev').addEventListener('click',function(){show(pi-1)});
+    document.getElementById('vwNext').addEventListener('click',function(){show(pi+1)});
+    document.getElementById('vwClose').addEventListener('click',function(){vw.close()});
+    vw.addEventListener('click',function(e){if(e.target===vw)vw.close()});
+    vw.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(pi-1);if(e.key==='ArrowRight')show(pi+1)});
+    var vx=null;vImg.addEventListener('touchstart',function(e){vx=e.touches[0].clientX},{passive:true});
+    vImg.addEventListener('touchend',function(e){if(vx===null)return;var d=e.changedTouches[0].clientX-vx;vx=null;if(Math.abs(d)>40)show(pi+(d<0?1:-1))});
+  }
+
   // 휴대폰 메뉴
   var mb=document.getElementById('menuBtn'),nav=document.getElementById('nav');
   if(mb&&nav){
