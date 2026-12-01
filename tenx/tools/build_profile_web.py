@@ -21,42 +21,76 @@ HEAD = '''<!doctype html>
 li = lambda xs: "".join(f"<li>{x}</li>" for x in xs)
 
 # ── 웹 프로필
+def chips(text):
+    return "".join(f"<li>{x.strip()}</li>" for x in text.replace(" 외", "").replace(" 다수", "").split(","))
+
 areas = ""
-for name, one, rows in D.AREAS:
-    r = "".join(f"<li><b>{o}</b><span>{w}</span><time>{y}</time></li>" for o, w, y in rows)
-    areas += f'<article><h3>{name}</h3><p>{one}</p><ul>{r}</ul></article>'
+for i, (name, one, rows) in enumerate(D.AREAS, 1):
+    r = "".join(f"<li><div><b>{o}</b><span>{w}</span></div><time>{y}</time></li>" for o, w, y in rows)
+    areas += f'<article><header><i>0{i}</i><h3>{name}</h3><p>{one}</p></header><ul>{r}</ul></article>'
 certs = "".join(f"<div><h3>{g}</h3><ul>{li(xs)}</ul></div>" for g, xs in D.CERTS)
-clients = "".join(f"<div><dt>{g}</dt><dd>{n}</dd></div>" for g, n in D.CLIENTS)
+clients = "".join(f"<div><h3>{g}</h3><ul>{chips(n)}</ul></div>" for g, n in D.CLIENTS)
 acts = "".join(f"<div><h3>{g}</h3><ul>{li(xs)}</ul></div>" for g, xs in [("퍼실리테이션", D.FACIL), ("방송 · 영상", D.MEDIA), ("집필 · 연구", D.WRITING)])
-html = HEAD.format(title=f"{D.NAME} 프로필 | 텐엑스 코칭컨설팅", desc=f"{D.NAME} {D.TITLE}. {D.SUB}") + f'''<body class="pf-page">
-<header class="top"><div class="wrap top-in">
-  <a class="brand" href="index-v3.html" aria-label="텐엑스 코칭컨설팅 홈"><img src="img/logo-mark-light.png" alt="" width="157" height="89"><b>TENX</b></a>
-  <span class="pf-top"><a class="btn btn-line" href="profile/박세연_강사프로필_2026.12.pptx" download>PPT 받기</a><a class="btn btn-blue" href="inquiry.html">강의 문의</a></span>
+FACTS = [("23년", "기업 교육 · 코칭 · 컨설팅 경력"), ("PCC · CSS", "국제코칭연맹(ICF) 인증"), ("2022~", "서울시 청년취업사관학교 전담 컨설턴트"), ("2023", "서울특별시장 표창")]
+facts = "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in FACTS)
+html = HEAD.format(title=f"{D.NAME} 프로필 | 텐엑스 코칭컨설팅", desc=f"{D.NAME} {D.TITLE}. {D.SUB}") + f"""<body class="pf2">
+<header class="pf2-top"><div class="pf2-w">
+  <a class="pf2-brand" href="index-v3.html" aria-label="텐엑스 코칭컨설팅 홈"><img src="img/logo-mark-light.png" alt="" width="157" height="89"><b>TENX</b></a>
+  <nav><a href="#areas">전문 분야</a><a href="#career">약력</a><a href="#certs">자격</a><a href="#clients">출강 기관</a><a class="pf2-cta" href="inquiry.html">강의 문의</a></nav>
 </div></header>
 <main>
-  <section class="pf-hero"><div class="wrap">
-    <img src="img/park.jpg" alt="{D.NAME} 대표" width="640" height="800">
-    <div>
-      <p class="pf-eye">강사 프로필</p>
-      <h1>{D.NAME}<small>{D.TITLE}</small></h1>
-      <p class="pf-one">{D.ONE}</p>
-      <p class="pf-sub">{D.SUB}</p>
-      <ul class="tags">{li(D.BADGES)}</ul>
-      <p class="pf-contact"><a href="tel:{TEL}">{D.PHONE}</a><a href="mailto:{D.EMAIL}">{D.EMAIL}</a><a href="card.html">웹 명함 보기</a></p>
+  <section class="pf2-hero"><div class="pf2-w">
+    <div class="pf2-hero-t">
+      <p class="pf2-eye">INSTRUCTOR PROFILE</p>
+      <h1>{D.NAME}<span>{D.NAME_EN}</span></h1>
+      <p class="pf2-role">{D.TITLE}</p>
+      <p class="pf2-one">도구와 시장은 빠르게 바뀌어도,<br>한 사람의 이야기를 귀 기울여 듣는 일의 본질은 바뀌지 않습니다.</p>
+      <ul class="pf2-badges">{li(D.BADGES)}</ul>
+      <div class="pf2-btns"><a class="b1" href="inquiry.html">강의 문의하기</a><a class="b2" href="tel:{TEL}">{D.PHONE}</a><a class="b2" href="mailto:{D.EMAIL}">{D.EMAIL}</a></div>
+    </div>
+    <figure><img src="img/park.jpg" alt="{D.NAME} 대표" width="640" height="800"></figure>
+  </div></section>
+  <section class="pf2-facts"><ul class="pf2-w">{facts}</ul></section>
+
+  <section class="pf2-sec" id="areas"><div class="pf2-w">
+    <div class="pf2-h"><span>01</span><h2>전문 분야와 출강 이력</h2><p>{D.SUB}</p></div>
+    <div class="pf2-areas">{areas}</div>
+  </div></section>
+
+  <section class="pf2-sec tint" id="career"><div class="pf2-w">
+    <div class="pf2-h"><span>02</span><h2>약력</h2></div>
+    <div class="pf2-cv">
+      <div><h3>현직</h3><ul>{li(D.NOW)}</ul></div>
+      <div><h3>주요 경력</h3><ul>{li(D.PAST)}</ul></div>
+      <div><h3>학력</h3><ul>{li(D.EDU)}</ul></div>
+      <div><h3>수상</h3><ul>{li(D.AWARDS)}</ul></div>
     </div>
   </div></section>
-  <section class="wrap pf-sec"><h2>약력</h2>
-    <div class="pf-4"><div><h3>현직</h3><ul>{li(D.NOW)}</ul></div><div><h3>주요 경력</h3><ul>{li(D.PAST)}</ul></div><div><h3>학력</h3><ul>{li(D.EDU)}</ul></div><div><h3>수상</h3><ul>{li(D.AWARDS)}</ul></div></div>
-  </section>
-  <section class="wrap pf-sec"><h2>분야별 전문성과 출강 이력</h2><div class="pf-areas">{areas}</div></section>
-  <section class="wrap pf-sec"><h2>자격</h2><div class="pf-4 soft">{certs}</div></section>
-  <section class="wrap pf-sec"><h2>활동</h2><div class="pf-3">{acts}</div></section>
-  <section class="wrap pf-sec"><h2>주요 출강 기관</h2><dl class="pf-clients">{clients}</dl></section>
+
+  <section class="pf2-sec" id="certs"><div class="pf2-w">
+    <div class="pf2-h"><span>03</span><h2>자격</h2></div>
+    <div class="pf2-certs">{certs}</div>
+  </div></section>
+
+  <section class="pf2-sec tint"><div class="pf2-w">
+    <div class="pf2-h"><span>04</span><h2>활동</h2></div>
+    <div class="pf2-acts">{acts}</div>
+  </div></section>
+
+  <section class="pf2-sec" id="clients"><div class="pf2-w">
+    <div class="pf2-h"><span>05</span><h2>주요 출강 기관</h2></div>
+    <div class="pf2-clients">{clients}</div>
+  </div></section>
+
+  <section class="pf2-end"><div class="pf2-w">
+    <h2>강의와 코칭이 필요하시면<br>편하게 연락 주세요.</h2>
+    <div class="pf2-btns"><a class="b1" href="inquiry.html">강의 문의하기</a><a class="b2" href="card.html">웹 명함 보기</a><a class="b2" href="profile/박세연_강사프로필_2026.12.pptx" download>PPT 프로필 받기</a></div>
+    <p>{D.PHONE} · {D.EMAIL} · {D.ADDR}</p><p>2026년 12월 기준</p>
+  </div></section>
 </main>
-<footer class="foot"><div class="wrap"><p>텐엑스 코칭컨설팅 · {D.ADDR} · {D.PHONE} · {D.EMAIL}</p><p>2026년 12월 기준</p></div></footer>
 </body>
 </html>
-'''
+"""
 open("profile.html", "w", encoding="utf-8").write(html)
 
 # ── 웹 명함

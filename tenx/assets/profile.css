@@ -1,48 +1,86 @@
-/* 프로필 · 웹 명함 */
-.pf-top{display:flex;gap:8px}
-.pf-hero{background:var(--soft)}
-.pf-hero .wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:44px;align-items:center;padding-block:52px}
-.pf-hero img{width:260px;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:var(--r)}
-.pf-eye{font-size:14px;font-weight:700;color:var(--blue)}
-.pf-hero h1{font-size:clamp(32px,4.4vw,46px);line-height:1.2;margin-top:6px}
-.pf-hero h1 small{display:block;font-size:16px;font-weight:700;color:var(--ink-2);margin-top:8px;letter-spacing:0}
-.pf-one{font-size:19px;font-weight:700;margin-top:20px}
-.pf-sub{font-size:15.5px;color:var(--ink-2);margin-top:4px}
-.pf-hero .tags li{background:#fff;border:1px solid var(--line)}
-.pf-contact{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:20px;font-size:15.5px;font-weight:700}
-.pf-contact a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line-2)}
-.pf-contact a:last-child{color:var(--blue);border-color:transparent}
-.pf-sec{padding-block:52px 0}
-.pf-sec:last-child{padding-bottom:72px}
-.pf-sec h2{font-size:24px;padding-bottom:14px;border-bottom:2px solid var(--ink);margin-bottom:24px}
-.pf-sec h3{font-size:15px;font-weight:800;color:var(--blue);margin-bottom:10px}
-.pf-sec ul:not(.tags){display:grid;gap:7px}
-.pf-4 li,.pf-3 li{position:relative;padding-left:13px;font-size:14.5px;color:var(--ink-2);line-height:1.55}
-.pf-4 li::before,.pf-3 li::before{content:"";position:absolute;left:0;top:.65em;width:4px;height:4px;border-radius:50%;background:var(--ink-3)}
-.pf-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
-.pf-4.soft{gap:14px}.pf-4.soft>div{background:var(--soft);border-radius:var(--r);padding:20px}
-.pf-4.soft h3{color:var(--ink)}
-.pf-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
-.pf-areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.pf-areas article{border:1px solid var(--line);border-radius:var(--r);padding:24px}
-.pf-areas h3{font-size:19px;color:var(--ink);margin-bottom:4px}
-.pf-areas p{font-size:14.5px;font-weight:600;color:var(--blue);margin-bottom:14px}
-.pf-areas li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;padding-top:10px;border-top:1px solid var(--line)}
-.pf-areas li b{font-size:15px}
-.pf-areas li span{grid-column:1;font-size:14px;color:var(--ink-2);line-height:1.5}
-.pf-areas li time{grid-column:2;grid-row:1;font-size:13px;color:var(--ink-3);white-space:nowrap}
-.pf-clients div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
-.pf-clients dt{font-weight:800;font-size:15.5px}
-.pf-clients dd{font-size:15px;color:var(--ink-2);line-height:1.75;margin:0}
-.pf-page .foot{margin-top:64px;border-top:1px solid var(--line);padding:26px 0;font-size:13.5px;color:var(--ink-3)}
-@media (max-width:860px){
-  .pf-hero .wrap{grid-template-columns:1fr;gap:22px;padding-block:28px 34px}.pf-hero img{width:150px}
-  .pf-4,.pf-3{grid-template-columns:1fr 1fr;gap:22px 18px}.pf-areas{grid-template-columns:1fr}
-  .pf-clients div{grid-template-columns:1fr;gap:4px}.pf-sec{padding-top:38px}.pf-sec h2{font-size:21px}
-  .pf-top .btn-line{display:none}
+/* 프로필 (profile.html) */
+.pf2{--nv:#101A30;--nv2:#1A2744;--ac:#3D6BEF;--mut:#8D99B2;--tint:#F5F7FA;background:#fff;color:var(--ink)}
+.pf2-w{width:min(1120px,100% - 48px);margin-inline:auto}
+.pf2-top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.pf2-top .pf2-w{display:flex;align-items:center;justify-content:space-between;height:64px}
+.pf2-brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);font-size:19px;letter-spacing:.02em}.pf2-brand img{display:block;height:24px;width:auto}
+.pf2-top nav{display:flex;align-items:center;gap:26px}
+.pf2-top nav a{color:var(--ink-2);font-size:14.5px;font-weight:600;text-decoration:none}
+.pf2-top nav a:hover{color:var(--ink)}
+.pf2-top .pf2-cta,.pf2-top .pf2-cta:hover{background:var(--ac);color:#fff;padding:9px 18px;border-radius:999px;font-weight:700}
+.pf2-hero{background:var(--nv);color:#fff;overflow:hidden}
+.pf2-hero .pf2-w{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:56px;align-items:end;padding-top:72px}
+.pf2-hero-t{padding-bottom:80px}
+.pf2-eye{font-size:12.5px;font-weight:700;letter-spacing:.22em;color:var(--mut)}
+.pf2-hero h1{font-size:clamp(56px,8.4vw,104px);font-weight:800;line-height:1;letter-spacing:-.04em;margin-top:18px;color:#fff}
+.pf2-hero h1 span{display:block;font-size:17px;font-weight:500;letter-spacing:.3em;color:var(--mut);margin-top:16px;text-transform:uppercase}
+.pf2-role{font-size:18px;font-weight:700;margin-top:26px;color:#fff}
+.pf2-one{font-size:17px;line-height:1.75;color:#C9D2E3;margin-top:14px;max-width:30em}
+.pf2-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.pf2-badges li{font-size:13px;font-weight:700;color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:7px 14px}
+.pf2-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.pf2-btns a{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:999px;font-size:15.5px;font-weight:700;text-decoration:none}
+.pf2-btns .b1{background:var(--ac);color:#fff}.pf2-btns .b1:hover{background:#2F58D0}
+.pf2-btns .b2{color:#fff;border:1px solid rgba(255,255,255,.3)}.pf2-btns .b2:hover{border-color:#fff}
+.pf2-hero figure{margin:0;align-self:end}
+.pf2-hero figure img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:200px 200px 0 0}
+.pf2-facts{border-bottom:1px solid var(--line)}
+.pf2-facts ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.pf2-facts li{padding:34px 24px 34px 0;border-right:1px solid var(--line);margin-right:24px}
+.pf2-facts li:last-child{border:0;margin:0}
+.pf2-facts b{display:block;font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.pf2-facts span{display:block;font-size:14px;color:var(--ink-2);margin-top:8px}
+.pf2-sec{padding:96px 0}
+.pf2-sec.tint{background:var(--tint)}
+.pf2-h{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:baseline;margin-bottom:44px}
+.pf2-h span{font-size:14px;font-weight:800;color:var(--ac);letter-spacing:.08em}
+.pf2-h h2{font-size:clamp(28px,3.6vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1.2}
+.pf2-h p{grid-column:2;font-size:16px;color:var(--ink-2)}
+.pf2-areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.pf2-areas article{border:1px solid var(--line);border-radius:20px;padding:32px;background:#fff}
+.pf2-areas header{position:relative;padding-bottom:22px;border-bottom:2px solid var(--ink)}
+.pf2-areas header i{font-style:normal;font-size:13px;font-weight:800;color:var(--mut);letter-spacing:.1em}
+.pf2-areas h3{font-size:24px;font-weight:800;letter-spacing:-.02em;margin-top:6px}
+.pf2-areas header p{font-size:15px;color:var(--ink-2);margin-top:6px}
+.pf2-areas li{display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid var(--line)}
+.pf2-areas li:last-child{border:0;padding-bottom:0}
+.pf2-areas li b{display:block;font-size:15.5px;font-weight:700}
+.pf2-areas li span{display:block;font-size:14px;color:var(--ink-2);line-height:1.55;margin-top:2px}
+.pf2-areas time{flex:none;font-size:13px;font-weight:600;color:var(--mut);padding-top:2px;white-space:nowrap}
+.pf2-cv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 64px}
+.pf2-cv h3,.pf2-acts h3,.pf2-certs h3,.pf2-clients h3{font-size:14px;font-weight:800;color:var(--ac);letter-spacing:.04em;margin-bottom:14px}
+.pf2-cv ul{border-top:2px solid var(--ink)}
+.pf2-cv li{padding:14px 0;border-bottom:1px solid #DDE3EC;font-size:16px;font-weight:500;line-height:1.5}
+.pf2-certs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.pf2-certs>div{background:var(--tint);border-radius:18px;padding:26px 24px}
+.pf2-certs h3{color:var(--ink);font-size:16px}
+.pf2-certs li,.pf2-acts li{position:relative;padding-left:14px;font-size:14.5px;color:var(--ink-2);line-height:1.6;margin-top:7px}
+.pf2-certs li::before,.pf2-acts li::before{content:"";position:absolute;left:0;top:.7em;width:5px;height:5px;border-radius:50%;background:var(--ac)}
+.pf2-acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.pf2-acts li{font-size:15px}
+.pf2-clients{display:grid;gap:30px}
+.pf2-clients>div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:20px;align-items:start}
+.pf2-clients h3{margin:8px 0 0;color:var(--ink);font-size:16px}
+.pf2-clients ul{display:flex;flex-wrap:wrap;gap:8px}
+.pf2-clients li{font-size:14px;font-weight:600;color:var(--ink-2);border:1px solid var(--line-2);border-radius:999px;padding:7px 14px;background:#fff}
+.pf2-end{background:var(--nv);color:#fff;padding:88px 0 56px}
+.pf2-end h2{font-size:clamp(28px,4vw,44px);font-weight:800;letter-spacing:-.03em;line-height:1.3;color:#fff}
+.pf2-end p{font-size:14px;color:var(--mut);margin-top:40px}.pf2-end p+p{margin-top:6px}
+@media (max-width:900px){
+  .pf2-top nav a:not(.pf2-cta){display:none}
+  .pf2-hero .pf2-w{grid-template-columns:1fr;gap:0;padding-top:44px}
+  .pf2-hero-t{padding-bottom:40px}.pf2-hero figure{width:min(300px,78%);margin-inline:auto}
+  .pf2-one br{display:none}
+  .pf2-facts ul{grid-template-columns:1fr 1fr}.pf2-facts li{padding:22px 12px 22px 0;margin-right:12px}.pf2-facts li:nth-child(2n){border-right:0;margin-right:0}
+  .pf2-facts li:nth-child(-n+2){border-bottom:1px solid var(--line)}.pf2-facts b{font-size:26px}
+  .pf2-sec{padding:60px 0}.pf2-h{margin-bottom:28px}
+  .pf2-areas,.pf2-cv{grid-template-columns:1fr}.pf2-cv{gap:34px}.pf2-areas article{padding:22px}
+  .pf2-certs{grid-template-columns:1fr 1fr}.pf2-acts{grid-template-columns:1fr;gap:28px}
+  .pf2-clients>div{grid-template-columns:1fr;gap:10px}.pf2-clients h3{margin:0}
+  .pf2-btns a{min-height:48px;padding:0 18px;font-size:14.5px}
 }
-@media (max-width:520px){.pf-4,.pf-3{grid-template-columns:1fr}.pf-areas article{padding:18px}}
-@media print{.top,.pf-contact a:last-child{display:none}.pf-sec{break-inside:avoid}}
+@media (max-width:520px){.pf2-w{width:calc(100% - 36px)}.pf2-certs{grid-template-columns:1fr}.pf2-btns .b1{width:100%;justify-content:center}}
+@media print{.pf2-top,.pf2-btns{display:none}.pf2-hero,.pf2-end{background:#fff;color:#000}.pf2-hero h1,.pf2-role,.pf2-end h2{color:#000}.pf2-sec{padding:28px 0;break-inside:avoid}}
 
 .vc-page{background:var(--soft);min-height:100vh;min-height:100dvh}
 .vc{display:grid;place-items:center;padding:28px 16px calc(28px + env(safe-area-inset-bottom))}
