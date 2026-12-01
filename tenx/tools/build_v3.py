@@ -201,7 +201,7 @@ CLIENTS = ["롯데그룹 인재개발원", "포레시아코리아", "현대차 �
 CLIENT_HTML = '<div class="clients" aria-label="함께한 기업과 기관">' + "".join(f"<span>{c}</span>" for c in CLIENTS) + "</div>"
 
 
-LOGOS = []  # (파일, 이름). img/logos/ 에 있는 공식 로고만 넣는다. 색을 바꾸지 않는다.
+LOGOS = [("lotte.png", "롯데"), ("sba.png", "서울경제진흥원"), ("hansei.png", "한세대학교"), ("hyundai.png", "현대자동차"), ("hrdk.png", "한국산업인력공단"), ("cnu.png", "충남대학교"), ("kia.png", "기아"), ("daejeontp.png", "대전테크노파크"), ("khu.png", "경희대학교"), ("kb.png", "KB"), ("sesac.png", "청년취업사관학교 새싹"), ("dhu.png", "대구한의대학교"), ("koreainvestment.png", "한국투자증권"), ("yeongdeungpo.png", "영등포구"), ("bgf.png", "BGF리테일"), ("seocho.png", "서초구"), ("doosan.png", "두산"), ("ytn.png", "YTN"), ("kgeduone.png", "KG에듀원")]  # (파일, 이름). img/logos/ 에 있는 공식 로고만 넣는다. 색을 바꾸지 않는다.
 
 
 def logo_marquee():
