@@ -175,10 +175,10 @@ FREE = [
     card("img/brochure-inside.jpg", "peach", "한 장으로 보는<br>텐엑스 교육", "브로셔", "교육 과정 브로셔", "리더십 · 코칭 과정과 AI 교육 과정을 한 장에 정리했습니다. 사내 공유용으로 쓰세요.", [F, ("이미지", "")], badge="무료"),
 ]
 
-TEAM = [("코칭 자격 · 역량", "이범석", "이범석 교수", "ICF MCC · MCS · CSS. CKA 해설서 저자."),
+TEAM = [("코칭 자격 · 역량", "이범석", "이범석 교수", "ICF MCC · MCS · CSS, EMCC Senior Practitioner. CKA 해설서 저자."),
         ("비즈니스 코칭 · 리더십", "김영헌", "김영헌 교수", "한국코치협회 명예회장. 경희대 코칭사이언스 주임교수."),
-        ("AI 교육 · HRD", "곽자향", "곽자향", "ICF PCC · KPC · EMCC Senior Practitioner. 《스스로 움직이는 팀》 저자."),
-        ("전직지원 · 커리어", "박미선", "박미선 이사", "제니엘 전직지원팀장, 서초여성가족플라자 경력개발팀장 역임."),
+        ("AI 교육 · HRD", "곽자향", "곽자향 교육이사", "ICF PCC. HRD · 커리어 컨설팅 19년. 배우고, 만들고, 적용하는 AI 교육을 설계합니다. 《스스로 움직이는 팀》 저자."),
+        ("전직지원 · 커리어", "박미선", "박미선 이사", "한양대 경영전문대학원 전략프로젝트경영 석사, 사회복지사 1급. 제니엘 전직지원팀장, 서초여성가족플라자 경력개발팀장을 지냈고 2020년부터 기업 전직 프로그램을 운영합니다."),
         ("리더십 · 의사소통", "정선미", "정선미 코치", "롯데 GL 승진자 과정 전문 퍼실리테이터. 《단단한 삶》 공저.")]
 
 
@@ -191,8 +191,8 @@ LEAD = '''<div class="lead">
       <img src="img/park.jpg" alt="박세연 대표" width="640" height="800">
       <div>
         <b>박세연</b><span>텐엑스 코칭컨설팅 대표 · 대표 코치</span>
-        <p>기업 교육과 코칭을 22년째 하고 있습니다. 요즘은 AI 활용 교육과 IT 직무 취업 컨설팅을 가장 많이 합니다.</p>
-        <ul class="tags"><li>ICF PCC</li><li>KPC</li><li>EMCC Senior Practitioner</li><li>ICF MCS · CSS 심사 중</li><li>경희대 코칭사이언스 석사</li><li>2023 서울특별시장 표창</li></ul>
+        <p>기업 교육과 코칭을 2002년부터 23년째 하고 있습니다. 롯데그룹 사내강사 양성과정, 포레시아코리아 AI 워크숍, 서울시 청년취업사관학교 전담 컨설팅을 맡고 있습니다.</p>
+        <ul class="tags"><li>ICF PCC</li><li>ICF CSS 코칭 수퍼바이저</li><li>KPC</li><li>EMCC Senior Practitioner</li><li>ICF MCS 심사 중</li><li>경희대 코칭사이언스 석사</li><li>2023 서울특별시장 표창</li></ul>
       </div>
     </div>'''
 
@@ -232,7 +232,7 @@ def build_home():
     body = f'''  <section class="banner" aria-roledescription="carousel" aria-label="주요 안내">
     <div class="track" id="track">
       <div class="slide team"><div class="wrap slide-in">
-        <div><span class="tag">강사진</span><h1>현장에서 22년,<br>국제 인증 코치가 직접 가르칩니다</h1><p>기업 교육, 코칭, 취업 컨설팅. 주제마다 그 분야에서 일해 온 사람이 맡습니다.</p>
+        <div><span class="tag">강사진</span><h1>현장에서 23년,<br>국제 인증 코치가 직접 가르칩니다</h1><p>기업 교육, 코칭, 취업 컨설팅. 주제마다 그 분야에서 일해 온 사람이 맡습니다.</p>
           <ul class="trust"><li>ICF PCC · MCC 코치진</li><li>EMCC Senior Practitioner</li><li>한국코치협회 KPC</li><li>2023 서울특별시장 표창</li></ul>
           <a class="btn btn-blue" href="people.html">강사진 만나 보기</a></div>
         <div class="slide-art"><img class="team-img" src="img/team.webp" alt="텐엑스 코칭컨설팅 강사진" width="1390" height="782"></div>
@@ -386,8 +386,8 @@ def build_coaching():
       <li><small>국제코칭연맹 ICF</small><b>PCC</b><p>코치 교육 125시간 이상, 코칭 실습 500시간 이상을 채우고 평가와 시험을 통과한 코치에게 주는 국제 자격입니다.</p><span>보유 · 2027년 11월까지 유효</span></li>
       <li><small>유럽멘토링코칭협회 EMCC Global</small><b>Senior Practitioner</b><p>코치와 멘토의 실무 수준을 심사하는 개인 인증(EIA) 네 단계 중 세 번째입니다.</p><span>보유</span></li>
       <li><small>한국코치협회</small><b>KPC</b><p>한국코치협회가 인증하는 전문 코치 자격입니다.</p><span>보유</span></li>
+      <li><small>국제코칭연맹 ICF</small><b>CSS · 코칭 수퍼바이저</b><p>활동 중인 코치가 사례를 돌아보도록 돕는 수퍼바이저 인증입니다. 60시간 수퍼비전 교육을 마치고 2026년 12월에 인증받았습니다.</p><span>보유 · 2029년 11월까지 유효</span></li>
       <li><small>국제코칭연맹 ICF</small><b>MCS · 멘토 코치</b><p>자격을 준비하는 코치의 코칭을 듣고 피드백하는 멘토 코치를 따로 인증하는 제도입니다.</p><span class="wait">심사 중 · 2026년 11월 신청</span></li>
-      <li><small>국제코칭연맹 ICF</small><b>CSS · 코칭 수퍼바이저</b><p>활동 중인 코치가 사례를 돌아보도록 돕는 수퍼바이저 인증입니다. 60시간 교육을 마치고 신청했습니다.</p><span class="wait">심사 중 · 2026년 11월 신청</span></li>
     </ul>
     <p class="note">자격 설명은 각 발급 기관의 안내를 요약한 것입니다. 심사 중인 자격은 결과가 나오면 바꿔 적겠습니다.</p>
   </section>
@@ -497,6 +497,21 @@ def build_people():
     <div class="rail-head"><div><h2>강사진</h2></div></div>
     {LEAD}
     {people_list()}
+  </section>
+  <section class="rail wrap" id="career-log">
+    <div class="rail-head"><div><h2>최근 이력</h2><p>강사 프로필에 적힌 내용 가운데 최근 것만 추렸습니다.</p></div></div>
+    <ul class="list">
+      <li><time>박세연 · 2026</time><b>롯데그룹 사내강사 양성과정</b><span>GL3 · GL4 진행, GL2 및 GL 통합과정 교안 개발. GL2 영업직무 의사소통과 협업 과정 개발</span></li>
+      <li><time>박세연 · 2026</time><b>포레시아코리아 AI 역량강화 워크숍</b><span>팀장 과정(6월), 책임매니저 과정(8월). 직급별 리더십 · 팀 커뮤니케이션 과정 개발과 운영</span></li>
+      <li><time>박세연 · 2025~2026</time><b>한국산업인력공단 · KG에듀원 재직자 AI 활용 과정</b><span>기초 · 기본 · 심화 과정 개발과 강의, 동영상 강좌 촬영. AI 리터러시와 인공지능기본법 포함</span></li>
+      <li><time>박세연 · 2025</time><b>LS그룹 하이퍼포먼스 리더십 · 한국공항공사 팀장 코칭</b><span>경청, 질문, 피드백 중심의 코칭 대화. 그룹코칭과 개인코칭</span></li>
+      <li><time>박세연 · 2022~</time><b>서울시 청년취업사관학교 전담 코칭 · 컨설팅</b><span>금천캠퍼스 1~6기 전담, 성북캠퍼스 헬스케어 서비스기획자 부트캠프 1~4기 교육생 120명 1:1 컨설팅</span></li>
+      <li><time>박미선 · 2020~</time><b>고용노동부 구직자 취업역량 · 기업 전직 프로그램</b><span>케이잡스 외 6개 기관과 협약해 강의와 프로그램 운영. 한국고용정보원 신중년 직업정보 개발 자문(2020)</span></li>
+      <li><time>곽자향 · 2026</time><b>농식품인재개발원 AI 업무 자동화 · 데이터 활용 실무</b><span>8회차 24시간 과정. 슬라이드, 노션 교재, 실습 워크시트를 직접 제작</span></li>
+      <li><time>곽자향 · 2026</time><b>건축공간연구원(AURI) AI 업무 자동화 과정</b><span>4일 집중 과정. 내부 데이터를 쓸 수 없어 익명 실습 데이터셋과 국 · 영문 교재를 따로 제작</span></li>
+      <li><time>곽자향 · 2026</time><b>삼성중공업 임직원 AI 크리에이터 워크숍</b><span>8시간, 50명 이상. PC 없이 스마트폰만으로 이미지 · 영상 제작 실습</span></li>
+      <li><time>곽자향 · 2026</time><b>제주공공정책연수원 AI 이미지 · 영상 제작 과정</b><span>이미지 2일, 영상 4일. 참가자가 홍보영상을 직접 완성. 교육 만족도 4.8 / 5</span></li>
+    </ul>
   </section>
   <section class="rail wrap" id="books">
     <div class="rail-head"><div><h2>도서</h2><p>현장에서 가르치는 내용을 책으로 냈습니다.</p></div></div>
