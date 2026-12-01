@@ -333,20 +333,6 @@ def build_corporate():
       {card("make.html#profile", "", "", "서초구 양성평등기금 사업 · 2026", "기업 열 곳의 회사소개서", "대표를 한 분씩 인터뷰해 업체별 소개서를 만들고 한 권으로 묶었습니다.", [("제작", ""), ("10곳", "")], img="img/seocho/collage.jpg")}
     </div>
   </section>
-  <section class="rail wrap" id="record">
-    <div class="rail-head"><div><h2>어디에서 진행했나요?</h2><p>대기업, 공공기관, 대학에서 진행했습니다.</p></div></div>
-    <ul class="list">
-      <li><time>2026</time><b>포레시아코리아</b><span>팀장 · 책임매니저 · G1·G2 매니저 AI 실무 활용 워크숍 (6 · 8 · 10 · 11월)</span></li>
-      <li><time>2026</time><b>롯데그룹 인재개발원</b><span>GL 공통과정 (의사소통 · 협업 · 혁신), 사내강사 양성</span></li>
-      <li><time>2026</time><b>한세대학교 앵커사업단</b><span>기업 수요맞춤 재직자 AI 활용 실무과정 위탁 운영</span></li>
-      <li><time>2026</time><b>충남대학교</b><span>교수 AI 역량 강화 6세션</span></li>
-      <li><time>2026</time><b>대전테크노파크</b><span>Gemini AI 활용 10차시 VOD</span></li>
-      <li><time>2025–2026</time><b>KG에듀원</b><span>재직자 AI 이러닝 30차시, 실시간 교육 13회, 과제 평가</span></li>
-      <li><time>2025–2026</time><b>한국산업인력공단</b><span>재직자 AI 활용 기초 · 기본 · 심화 온라인 강좌</span></li>
-      <li><time>2024–2025</time><b>영등포구청 · 문래동 소공인</b><span>AI 활용 콘텐츠 마케팅 교육</span></li>
-    </ul>
-    {CLIENT_HTML.replace('class="clients"', 'class="clients" style="margin-top:20px"').replace("<span>", '<span style="background:var(--soft)">')}
-  </section>
 '''
     page("corporate.html", "기업교육 | 텐엑스 코칭컨설팅", "회사로 찾아가는 AI 실무 교육과 리더십 · 조직문화 과정. 귀사 업무 사례로 교안을 새로 만듭니다.", body, "corporate.html")
 
