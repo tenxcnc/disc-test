@@ -35,7 +35,7 @@ AWARDS = [
     "2015 고용노동부 고양지청장 표창",
 ]
 CERTS = [
-    ("코칭 · 리더십", ["ICF PCC (Professional Certified Coach)", "ICF CSS (Coaching Supervisor Specialization)",
+    ("코칭 · 리더십", ["ICF PCC (전문 인증 코치)", "ICF CSS (코칭 수퍼바이저)", "ICF MCS (멘토 코치) 심사 중",
                    "EMCC Senior Practitioner", "KPC · KAC (한국코치협회)", "CMOE 5-STEPS 코칭 과정 FT", "NLP Practitioner"]),
     ("진단 · 퍼실리테이션", ["Advanced Facilitator 1급", "버크만 시그니처 디브리퍼", "MBTI · DISC 진단 활용", "심리상담사 1급"]),
     ("채용 · 평가", ["NCS 활용 면접관", "NCS 활용 채용분석관", "서류전형 평가사정관"]),

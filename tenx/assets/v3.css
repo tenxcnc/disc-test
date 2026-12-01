@@ -454,3 +454,5 @@ footer{border-top:1px solid var(--line);font-size:13.5px;color:var(--ink-3);marg
 @media (prefers-reduced-motion:reduce){.marq ul{animation:none;flex-wrap:wrap;width:auto;justify-content:center;gap:24px 40px;padding-inline:20px}.marq li[aria-hidden]{display:none}html{scroll-behavior:auto}.track,.mbar{transition:none}}
 
 main:has(#inq) .ask{display:none}body:has(#inq) .top a[href="#ask"]{display:none}body:has(#inq) .mbar{display:none}
+.policy{max-width:760px}.policy h2{font-size:19px;margin:34px 0 10px}.policy p,.policy li{font-size:15.5px;color:var(--ink-2);line-height:1.75}.policy ul{display:grid;gap:4px;margin:6px 0}.policy li{position:relative;padding-left:14px}.policy li::before{content:"";position:absolute;left:0;top:.75em;width:4px;height:4px;border-radius:50%;background:var(--ink-3)}.consent a{color:var(--blue);font-weight:700}
+main:has(#policy) .ask{display:none}

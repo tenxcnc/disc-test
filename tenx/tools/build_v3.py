@@ -110,7 +110,7 @@ def page(fname, title, desc, body, current=""):
 <footer>
   <div class="wrap foot">
     <div><img src="img/logo-lockup-light.png" alt="TENX" width="194" height="172" loading="lazy"><p>텐엑스 코칭컨설팅 · 대표 박세연 · 사업자등록번호 567-21-01356</p><p>경기도 부천시 원미구 석천로 13, 광명빌딩 506호</p><p>010-3226-2008 · 0507-1321-2008 · tenxcnc@gmail.com</p></div>
-    <div><p>{"".join(f'<a href="{h}">{t}</a>' for h, t in NAV)}<a href="profile.html">대표 프로필</a><a href="card.html">웹 명함</a></p><p>© 2026 TENX Coaching &amp; Consulting</p></div>
+    <div><p>{"".join(f'<a href="{h}">{t}</a>' for h, t in NAV)}<a href="profile.html">대표 프로필</a><a href="card.html">웹 명함</a><a href="privacy.html">개인정보처리방침</a></p><p>© 2026 TENX Coaching &amp; Consulting</p></div>
   </div>
 </footer>
 <script src="assets/v3.js"></script>
@@ -274,7 +274,7 @@ def build_home():
         <div><span class="tag">강사진</span><h1>현장에서 23년,<br>국제 인증 코치가 직접 가르칩니다</h1><p>기업 교육, 코칭, 취업 컨설팅. 주제마다 그 분야에서 일해 온 사람이 맡습니다.</p>
           <ul class="trust"><li>ICF PCC · MCC 코치진</li><li>EMCC Senior Practitioner</li><li>한국코치협회 KPC</li><li>2023 서울특별시장 표창</li></ul>
           <a class="btn btn-blue" href="people.html">강사진 만나 보기</a></div>
-        <div class="slide-art"><ul class="heads" aria-label="텐엑스 코칭컨설팅 강사진"><li><img src="img/park.jpg" alt="박세연" width="400" height="400"><b>박세연</b><small>대표 코치</small></li><li><img src="img/p-lee.jpg" alt="이범석" width="400" height="400"><b>이범석</b><small>코칭 자격</small></li><li><img src="img/p-kimyh.jpg" alt="김영헌" width="400" height="400"><b>김영헌</b><small>비즈니스 코칭</small></li><li><img src="img/p-kwak.jpg" alt="곽자향" width="400" height="400"><b>곽자향</b><small>AI 교육</small></li><li><img src="img/p-parkms.jpg" alt="박미선" width="400" height="400"><b>박미선</b><small>전직 · 커리어</small></li><li><img src="img/p-jungsm.jpg" alt="정선미" width="400" height="400"><b>정선미</b><small>리더십</small></li><li><img src="img/p-min.jpg" alt="민선규" width="400" height="400"><b>민선규</b><small>현장 리더십</small></li></ul></div>
+        <div class="slide-art"><img class="team-img" src="img/team.webp" alt="텐엑스 코칭컨설팅 강사진" width="1390" height="782"></div>
       </div></div>
       <div class="slide peach"><div class="wrap slide-in">
         <div><span class="tag">도서</span><h2>한국코치협회 올해의 코칭 도서<br>최우수상을 받았습니다</h2><p>곽자향 코치의 《스스로 움직이는 팀》. 2026 올해의 코칭 도서상 비즈니스·리더십 부문 최우수상 수상작입니다.</p><a class="btn btn-blue" href="people.html#books">책 소개 보기</a></div>
@@ -532,7 +532,7 @@ def build_inquiry():
           <p class="fld only-biz"><label for="budget">예산 규모</label><select id="budget"><option value="">미정 / 협의</option>{opts(["100만원 미만", "100~300만원", "300~500만원", "500만원 이상"])}</select></p>
         </div>
         <p class="fld"><label for="message">문의 내용</label><textarea id="message" rows="5" placeholder="교육 목적, 조직의 고민, 특별히 요청하실 내용을 편하게 적어 주세요"></textarea></p>
-        <div class="consent"><b>개인정보 수집 및 이용 안내</b><p>수집 항목: 회사명, 성함, 연락처, 이메일 · 수집 목적: 교육 상담 및 제안서 발송 · 보유 기간: 문의 처리 완료 후 1년 · 제3자 미제공</p></div>
+        <div class="consent"><b>개인정보 수집 및 이용 안내</b><p>수집 항목: 회사명, 성함, 연락처, 이메일 · 수집 목적: 교육 상담 및 제안서 발송 · 보유 기간: 문의 처리 완료 후 1년 · 제3자 미제공 · <a href="privacy.html">개인정보처리방침 전문 보기</a></p></div>
         <div class="fld" id="f-privacy"><label class="ck"><input type="checkbox" id="privacy"> 개인정보 수집 및 이용에 동의합니다 <i>필수</i></label><small class="err">필수 동의 항목입니다</small></div>
         <label class="ck"><input type="checkbox" id="marketing"> 교육 프로그램 안내와 세미나 소식을 이메일로 받겠습니다 (선택)</label>
         <button class="btn btn-blue" id="send" type="submit">문의 보내기</button>
@@ -575,6 +575,41 @@ def build_inquiry():
   </script>
 """
     page("inquiry.html", "교육 문의 | 텐엑스 코칭컨설팅", "AI 교육, 리더십 · 코칭 과정 문의서. 영업일 기준 1일 안에 연락드립니다.", body, "corporate.html")
+
+
+
+# ---------------------------------------------------------------- 개인정보처리방침
+def build_privacy():
+    body = head("gray", "개인정보처리방침", "개인정보처리방침", "텐엑스 코칭컨설팅은 교육 문의를 처리하는 데 필요한 최소한의 개인정보만 받습니다.", [])
+    body += """  <section class="rail wrap policy" id="policy">
+    <p class="note">시행일 2026년 12월 1일</p>
+    <h2>1. 수집하는 항목과 방법</h2>
+    <ul><li>필수: 회사명, 성함, 연락처, 이메일, 예상 교육 인원</li><li>선택: 직함 · 부서, 희망 교육 과정 · 방식 · 일정, 교육 대상, 예산 규모, 문의 내용</li><li>수집 방법: 홈페이지 교육 문의서에 직접 입력</li></ul>
+    <h2>2. 이용 목적</h2>
+    <ul><li>교육 상담, 제안서와 견적 발송, 문의에 대한 회신</li><li>마케팅 정보 수신에 따로 동의하신 경우에 한해 교육 프로그램과 세미나 안내 발송</li></ul>
+    <h2>3. 보유 기간</h2>
+    <p>문의 처리가 끝난 날부터 1년간 보관한 뒤 지체 없이 파기합니다. 마케팅 정보 수신 동의는 철회하실 때까지 유지하며, 철회하시면 바로 발송을 멈춥니다.</p>
+    <h2>4. 제3자 제공</h2>
+    <p>수집한 개인정보를 제3자에게 제공하지 않습니다. 법령에 따라 수사기관 등이 적법한 절차로 요구하는 경우는 예외입니다.</p>
+    <h2>5. 처리 위탁과 국외 이전</h2>
+    <p>문의서 내용은 Google LLC가 제공하는 스프레드시트 서비스에 저장됩니다. 이 과정에서 정보가 Google의 국외 서버에 보관될 수 있습니다.</p>
+    <ul><li>이전받는 자: Google LLC</li><li>이전 항목: 문의서에 입력한 항목 전체</li><li>이전 목적과 보유 기간: 문의 접수와 보관, 위 3항의 보유 기간과 같음</li></ul>
+    <h2>6. 파기 방법</h2>
+    <p>전자 파일은 복구할 수 없는 방법으로 삭제하고, 출력물은 분쇄하거나 소각합니다.</p>
+    <h2>7. 정보주체의 권리</h2>
+    <p>본인의 개인정보에 대해 열람, 정정, 삭제, 처리 정지를 언제든지 요청하실 수 있습니다. 아래 연락처로 요청하시면 지체 없이 처리합니다.</p>
+    <h2>8. 쿠키</h2>
+    <p>이 홈페이지는 방문자를 추적하는 쿠키나 분석 도구를 쓰지 않습니다. 사용하게 되면 이 방침에 먼저 알립니다.</p>
+    <h2>9. 안전성 확보 조치</h2>
+    <p>문의 내용에는 대표와 담당 코치만 접근하며, 접근 계정에 2단계 인증을 사용합니다.</p>
+    <h2>10. 개인정보 보호책임자</h2>
+    <ul><li>박세연 (텐엑스 코칭컨설팅 대표)</li><li>전화 010-3226-2008 · 이메일 tenxcnc@gmail.com</li></ul>
+    <p>개인정보 침해에 대한 상담은 개인정보침해신고센터(국번 없이 118), 개인정보분쟁조정위원회(1833-6972)에서도 받으실 수 있습니다.</p>
+    <h2>11. 방침의 변경</h2>
+    <p>내용이 바뀌면 시행 7일 전부터 홈페이지에 알립니다.</p>
+  </section>
+"""
+    page("privacy.html", "개인정보처리방침 | 텐엑스 코칭컨설팅", "텐엑스 코칭컨설팅 개인정보처리방침.", body, "")
 
 
 
@@ -654,6 +689,6 @@ def build_free():
 
 
 if __name__ == "__main__":
-    for fn in (build_home, build_corporate, build_coaching, build_career, build_make, build_people, build_free, build_inquiry):
+    for fn in (build_home, build_corporate, build_coaching, build_career, build_make, build_people, build_free, build_inquiry, build_privacy):
         fn()
-    print("built 8 pages")
+    print("built 9 pages")
