@@ -74,7 +74,20 @@ h1,h2,h3{font-weight:800;line-height:1.3;letter-spacing:-.03em}
 .book img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .book b{font-size:19px;line-height:1.35;font-weight:800}
 .book small{font-size:12.5px;color:var(--ink-2)}
-.seal{display:grid;place-items:center;width:104px;height:104px;border-radius:50%;background:var(--blue);color:#fff;font-size:13.5px;font-weight:800;line-height:1.3;text-align:center;align-self:center;margin-left:-26px;z-index:1;box-shadow:0 8px 20px rgba(61,107,239,.3)}
+.covers{display:flex;align-items:flex-end;gap:14px}
+.covers img{display:block;height:250px;width:auto}
+.covers .flat{height:215px;border-radius:4px;box-shadow:0 12px 28px rgba(27,42,70,.18)}
+.books{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.books li{display:flex;flex-direction:column;gap:6px}
+.books .cv{display:grid;place-items:center;background:var(--soft);border-radius:var(--r);padding:22px;aspect-ratio:4/3.4;margin-bottom:8px}
+.books .cv img{display:block;max-height:100%;max-width:100%;width:auto;border-radius:3px;box-shadow:0 10px 24px rgba(27,42,70,.16)}
+.books li:first-child .cv img{box-shadow:none;mix-blend-mode:multiply}
+.covers img:first-child{mix-blend-mode:multiply}
+.books .aw{align-self:flex-start;font-size:12.5px;font-weight:700;line-height:1.45;color:#fff;background:var(--blue);border-radius:8px;padding:6px 10px}
+.books b{font-size:18.5px;font-weight:800}
+.books small{font-size:13.5px;color:var(--ink-3)}
+.books p{font-size:14.5px;color:var(--ink-2)}
+.seal{display:grid;place-items:center;width:112px;height:112px;border-radius:50%;background:var(--blue);color:#fff;font-size:13.5px;font-weight:800;line-height:1.3;text-align:center;align-self:center;margin-left:-26px;z-index:1;box-shadow:0 8px 20px rgba(61,107,239,.3)}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:400px;align-self:center}
 .tiles span{display:flex;flex-direction:column;gap:4px;background:#fff;border-radius:14px;padding:16px;font-size:13px;color:var(--ink-2)}
 .tiles b{font-size:16px;color:var(--ink);line-height:1.35}
@@ -245,7 +258,9 @@ footer{border-top:1px solid var(--line);font-size:13.5px;color:var(--ink-3);marg
   .with .wrap{gap:14px}
   .faces{gap:8px}.faces figure{width:76px}.faces img{width:76px;height:96px;border-radius:10px}.faces figcaption{font-size:12px;margin-top:5px}.faces figcaption small{display:none}
   .book{width:108px;padding:12px 10px;border-left-width:6px}.book b{font-size:12.5px}.book small{font-size:10px}
-  .seal{width:74px;height:74px;font-size:11px;margin-left:-16px}
+  .seal{width:78px;height:78px;font-size:10.5px;margin-left:-10px}
+  .covers img{height:150px}.covers .flat{height:128px}
+  .books{grid-template-columns:1fr}
   .tiles{max-width:none;gap:8px}.tiles span{padding:11px}.tiles b{font-size:13.5px}.tiles span:nth-child(n+3){display:none}
   .photo{max-width:none;aspect-ratio:16/8}
   .slide p{font-size:15.5px}

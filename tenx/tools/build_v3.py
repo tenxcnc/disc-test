@@ -14,12 +14,12 @@ BOOK = {
     "title": "스스로 움직이는 팀",
     "authors": "곽자향 지음",
     "publisher": "이담북스 · 2026",
-    "award": "한국코치협회 최우수도서 선정",
-    "cover": "",  # img/book-*.jpg 가 있으면 경로를 적는다
+    "award": "한국코치협회 2026 올해의 코칭 도서상 · 비즈니스·리더십 부문 최우수상",
+    "cover": "img/book-team.jpg",
 }
 PHOTO = {  # 사람 사진. 없으면 이름 첫 글자로 대신한다
     "박세연": "img/park.jpg", "이범석": "img/p-lee.jpg", "김영헌": "img/p-kimyh.jpg",
-    "곽자향": "img/p-kwak.jpg", "박민욱": "img/p-parkmw.jpg", "박미선": "img/p-parkms.jpg",
+    "곽자향": "img/p-kwak.jpg", "박미선": "img/p-parkms.jpg",
 }
 SCENE = {"career": "", "corp": "img/scene-corp.jpg", "camp": "img/scene-camp.jpg"}  # 현장 사진 (얼굴 가림 처리한 것만)
 
@@ -149,12 +149,9 @@ FREE = [
 
 TEAM = [("코칭 자격 · 역량", "이범석", "이범석 교수", "ICF MCC · MCS · CSS. CKA 해설서 저자."),
         ("비즈니스 코칭 · 리더십", "김영헌", "김영헌 교수", "한국코치협회 명예회장. 경희대 코칭사이언스 주임교수."),
-        ("AI 교육 · HRD", "곽자향", "곽자향", "ICF PCC · EMCC Senior Practitioner. HRD 경력 19년."),
+        ("AI 교육 · HRD", "곽자향", "곽자향", "ICF PCC · KPC · EMCC Senior Practitioner. 《스스로 움직이는 팀》 저자."),
         ("전직지원 · 커리어", "박미선", "박미선 이사", "제니엘 전직지원팀장, 서초여성가족플라자 경력개발팀장 역임."),
-        ("리더십 · 의사소통", "정선미", "정선미 코치", "롯데 GL 승진자 과정 전문 퍼실리테이터."),
-        ("AI 콘텐츠 · 영상", "박민욱", "박민욱", "AI 이미지와 영상 제작, 업무 자동화."),
-        ("AI 비즈니스 · 세일즈", "전의진", "전의진", "㈜말랑탱크 대표. 저서 9권."),
-        ("기업교육 · 리더십", "김이화", "김이화", "KAC 코치. 현대차그룹 핵심가치 세미나 FT.")]
+        ("리더십 · 의사소통", "정선미", "정선미 코치", "롯데 GL 승진자 과정 전문 퍼실리테이터. 《단단한 삶》 공저.")]
 
 
 def people_list(items=TEAM):
@@ -177,8 +174,9 @@ CLIENT_HTML = '<div class="clients" aria-label="함께한 기업과 기관">' + 
 
 
 def book_art():
-    cov = f'<img src="{BOOK["cover"]}" alt="{BOOK["title"]} 표지">' if BOOK["cover"] else f'<b>{BOOK["title"]}</b><small>{BOOK["authors"]}</small>'
-    return f'<div class="book">{cov}</div><div class="seal">한국코치협회<br>최우수도서<br>선정</div>'
+    return ('<div class="covers"><img src="img/book-team.jpg" alt="스스로 움직이는 팀 표지" width="391" height="457">'
+            '<img class="flat" src="img/book-field.jpg" alt="현장이 말하게 하라 표지" width="440" height="651"></div>'
+            '<div class="seal">2026<br>올해의 코칭 도서<br>최우수상</div>')
 
 
 def scene(key, alt):
@@ -200,7 +198,7 @@ def build_home():
         <div class="slide-art"><img class="team-img" src="img/team.webp" alt="텐엑스 코칭컨설팅 강사진" width="1390" height="782"></div>
       </div></div>
       <div class="slide peach"><div class="wrap slide-in">
-        <div><span class="tag">도서</span><h2>한국코치협회가 뽑은 최우수도서,<br>곽자향 코치가 썼습니다</h2><p>《{BOOK["title"]}》. 현장에서 가르치는 내용을 책으로도 만나 보세요.</p><a class="btn btn-blue" href="people.html#books">책 소개 보기</a></div>
+        <div><span class="tag">도서</span><h2>한국코치협회 올해의 코칭 도서<br>최우수상을 받았습니다</h2><p>곽자향 코치의 《스스로 움직이는 팀》. 2026 올해의 코칭 도서상 비즈니스·리더십 부문 최우수상 수상작입니다.</p><a class="btn btn-blue" href="people.html#books">책 소개 보기</a></div>
         <div class="slide-art">{book_art()}</div>
       </div></div>
       <div class="slide mint"><div class="wrap slide-in">
@@ -347,7 +345,7 @@ def build_coaching():
   </section>
   <section class="rail wrap" id="coaches">
     <div class="rail-head"><div><h2>함께하는 코치</h2></div><a href="people.html">강사 · 도서 모두 보기 →</a></div>
-    {people_list([t for t in TEAM if t[1] in ("이범석", "김영헌", "곽자향", "김이화")])}
+    {people_list([t for t in TEAM if t[1] in ("이범석", "김영헌", "곽자향", "정선미")])}
   </section>
 '''
     page("coaching.html", "코칭 | 텐엑스 코칭컨설팅", "코치를 위한 심화 클래스와 리더를 위한 1:1 코칭. ICF PCC, EMCC Senior Practitioner 코치가 진행합니다.", body, "coaching.html")
@@ -446,23 +444,33 @@ def build_people():
   </section>
   <section class="rail wrap" id="books">
     <div class="rail-head"><div><h2>도서</h2><p>현장에서 가르치는 내용을 책으로 냈습니다.</p></div></div>
-    <div class="lead" style="grid-template-columns:170px minmax(0,1fr);background:var(--t-peach);border-color:var(--t-peach)">
-      <div>{cov}</div>
-      <div>
-        <ul class="tags" style="margin:0 0 10px"><li style="background:var(--blue);color:#fff">{BOOK["award"]}</li></ul>
-        <b>{BOOK["title"]}</b>
-        <p>{BOOK["authors"]}{" · " + BOOK["publisher"] if BOOK["publisher"] else ""}</p>
-        <p>395쪽. 시키지 않아도 움직이는 팀을 만드는 방법을 다룹니다. 곽자향 코치의 다른 책으로 《올 어바웃 커리어》(2022)가 있습니다.</p>
-      </div>
-    </div>
-    <ul class="list">
+    <ul class="books">
+      <li><div class="cv"><img src="img/book-team.jpg" alt="스스로 움직이는 팀 표지" loading="lazy"></div>
+        <span class="aw">한국코치협회 2026 올해의 코칭 도서상<br>비즈니스·리더십 부문 최우수상</span>
+        <b>스스로 움직이는 팀</b><small>곽자향 지음 · 이담북스 · 2026</small>
+        <p>지시 없이도 굴러가는 조직의 비밀. 20년 가까이 인재개발과 코칭 현장에서 일한 저자가 팀이 스스로 움직이게 되는 조건을 풀어 씁니다.</p></li>
+      <li><div class="cv"><img src="img/book-field.jpg" alt="현장이 말하게 하라 표지" loading="lazy"></div>
+        <b>현장이 말하게 하라</b><small>민선규 · 곽자향 지음 · 이담북스</small>
+        <p>침묵하는 조직을 바꾸는 코칭 리더십. 회의에서 의견을 물으면 "없습니다"가 돌아오는 이유를, 자동차 부품 현장 구성원 219명의 데이터로 찾았습니다.</p></li>
+      <li><div class="cv"><img src="img/book-life.jpg" alt="단단한 삶 표지" loading="lazy"></div>
+        <b>단단한 삶</b><small>정선미 외 10명 지음 · 그린씨드 · 2025</small>
+        <p>일과 삶 속에서 나답게 살아가는 법. 각 분야에서 20년 넘게 일한 여성 11명이 후배들의 고민에 경험으로 답합니다.</p></li>
+    </ul>
+    <ul class="list" style="margin-top:26px">
+      <li><time>곽자향</time><b>올 어바웃 커리어</b><span>2022년 출간</span></li>
       <li><time>이범석 교수</time><b>CKA 해설서</b><span>ICF 코치 자격 지식 평가(CKA) 준비를 위한 해설서</span></li>
-      <li><time>전의진</time><b>저서 9권</b><span>AI 비즈니스와 업무 자동화 분야</span></li>
       <li><time>박세연</time><b>학술 논문</b><span>코칭 리더십, ESG 경영, 조직 몰입과 조직 성과의 관계 연구 외</span></li>
     </ul>
   </section>
+  <section class="rail wrap" id="brunch">
+    <div class="rail-head"><div><h2>글로 만나기</h2><p>브런치에서 연재하는 글입니다.</p></div></div>
+    <div class="two">
+      <a class="box" href="https://brunch.co.kr/brunchbook/homeplan" target="_blank" rel="noopener"><small>브런치북 · 곽자향 · 26화</small><b>이건 누가 할래? 기획노동</b><p>집이 잘 돌아가는 날, 아무도 공을 돌리지 않습니다. 가정을 움직이는 보이지 않는 노동, 기획노동을 다룬 에세이입니다.</p><em style="font-style:normal;font-weight:700;color:var(--blue);font-size:14.5px;margin-top:8px">브런치북 읽기 →</em></a>
+      <a class="box" href="https://brunch.co.kr/@tenxcnc" target="_blank" rel="noopener"><small>브런치 · 박세연</small><b>TENX의 브런치</b><p>박세연 대표가 쓰는 글을 모아 둔 곳입니다.</p><em style="font-style:normal;font-weight:700;color:var(--blue);font-size:14.5px;margin-top:8px">브런치 가기 →</em></a>
+    </div>
+  </section>
 '''
-    page("people.html", "강사 · 도서 | 텐엑스 코칭컨설팅", "텐엑스 코칭컨설팅의 강사진과 저서. 한국코치협회 최우수도서로 선정된 책을 소개합니다.", body, "people.html")
+    page("people.html", "강사 · 도서 | 텐엑스 코칭컨설팅", "텐엑스 코칭컨설팅의 강사진과 저서. 한국코치협회 2026 올해의 코칭 도서상 최우수상 수상작을 소개합니다.", body, "people.html")
 
 
 # ---------------------------------------------------------------- 무료 자료
