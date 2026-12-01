@@ -110,7 +110,7 @@ def page(fname, title, desc, body, current=""):
 <footer>
   <div class="wrap foot">
     <div><img src="img/logo-lockup-light.png" alt="TENX" width="194" height="172" loading="lazy"><p>텐엑스 코칭컨설팅 · 대표 박세연 · 사업자등록번호 567-21-01356</p><p>경기도 부천시 원미구 석천로 13, 광명빌딩 506호</p><p>010-3226-2008 · 0507-1321-2008 · tenxcnc@gmail.com</p></div>
-    <div><p>{"".join(f'<a href="{h}">{t}</a>' for h, t in NAV)}</p><p>© 2026 TENX Coaching &amp; Consulting</p></div>
+    <div><p>{"".join(f'<a href="{h}">{t}</a>' for h, t in NAV)}<a href="profile.html">대표 프로필</a><a href="card.html">웹 명함</a></p><p>© 2026 TENX Coaching &amp; Consulting</p></div>
   </div>
 </footer>
 <script src="assets/v3.js"></script>
