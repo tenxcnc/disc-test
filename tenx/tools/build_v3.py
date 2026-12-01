@@ -96,8 +96,8 @@ def page(fname, title, desc, body, current=""):
       <h2>무엇이 필요하신지 알려 주세요</h2>
       <p class="sub">대상과 원하는 시기만 적어 주셔도 됩니다. 1영업일 안에 연락드립니다.</p>
       <div class="ask-grid">
-        <a href="tenx-ai/index.html"><b>AI 교육 문의</b><p>AI 기초, 업무 생산성, 부서별 맞춤 AI. 커리큘럼을 보고 문의할 수 있습니다.</p><em>문의 페이지로 →</em></a>
-        <a href="tenx-biz/index.html"><b>기업교육 문의</b><p>리더십, 팀장 코칭, 소통 · 협업, 조직문화, 성과관리.</p><em>문의 페이지로 →</em></a>
+        <a href="inquiry.html?type=ai"><b>AI 교육 문의</b><p>AI 기초, 업무 생산성, 부서별 맞춤 AI.</p><em>문의서 작성하기 →</em></a>
+        <a href="inquiry.html?type=biz"><b>리더십 · 코칭 문의</b><p>리더십, 팀장 코칭, 소통 · 협업, 조직문화, 성과관리.</p><em>문의서 작성하기 →</em></a>
         <div><b>코칭 · 취업 · 제작 문의</b><p>클래스 오픈 알림, 포트폴리오 컨설팅, 소개서 · 홈페이지 제작은 전화나 메일로 연락해 주세요.</p>
           <dl><dt>전화</dt><dd id="c-tel">010-3226-2008</dd><dt>이메일</dt><dd id="c-mail">tenxcnc@gmail.com</dd></dl>
           <button class="copy" type="button" data-copy="c-mail">이메일 주소 복사</button>
@@ -141,14 +141,14 @@ F, S_ = ("무료", "free"), ("오픈 예정", "soon")
 
 # ---------------------------------------------------------------- 카드 묶음
 CORP = [
-    card("tenx-ai/index.html", "sky", "하루 만에 끝내는<br>AI 첫걸음", "박세연 · 곽자향", "비전공자도 그날 업무에 붙이는 AI 기초", "ChatGPT, Claude, Gemini를 직접 써 봅니다. 인공지능기본법 내용도 다룹니다.", [("출강", ""), ("4~8시간", "")], who="곽자향"),
-    card("tenx-ai/index.html", "mint", "보고서 · 회의록,<br>AI한테 맡기는 법", "박세연", "AI 업무 생산성 워크숍", "보고서, 회의록, 이메일, 엑셀 정리를 실습으로 끝냅니다. M365 Copilot 과정도 있습니다.", [("출강", ""), ("포레시아코리아 4회", "")], who="박세연"),
-    card("tenx-ai/index.html", "lav", "우리 부서 일로<br>배우는 맞춤 AI", "직무별 전문 강사", "부서 · 직무별 맞춤 AI 교육", "마케팅, 영업, 인사, 재무, 품질, 생산. 부서마다 실제 업무로 실습을 짭니다.", [("출강", ""), ("직무 맞춤", "")]),
-    card("tenx-ai/index.html", "peach", "코딩 몰라도 만드는<br>업무 도구", "박세연", "바이브코딩 · 프로토타입 만들기", "AI와 대화하면서 웹페이지와 간단한 업무 도구를 직접 만들어 봅니다.", [("출강", ""), ("실습형", "")]),
-    card("tenx-biz/index.html", "yel", "팀장이 달라지면<br>팀이 달라집니다", "박세연 · 정선미", "리더십 · 의사소통 · 협업 과정", "승진자와 팀장을 위한 코칭 리더십, 성과관리와 피드백, 세대 간 소통을 다룹니다.", [("출강", ""), ("롯데그룹 인재개발원", "")]),
-    card("tenx-biz/index.html", "sky", "말 꺼내기 편한<br>팀 만들기", "박세연", "조직문화 · 커뮤니케이션 워크숍", "사전 설문으로 소통 상태를 먼저 확인하고, 심리적 안전감과 번아웃 예방을 다룹니다.", [("출강", ""), ("사전 설문", "")]),
-    card("tenx-biz/index.html", "mint", "사내강사를<br>키워 드립니다", "박세연", "사내강사 양성 과정 (TTT)", "교안과 진행 스크립트를 넘겨 드리고, 직접 강의할 수 있을 때까지 훈련합니다.", [("출강", ""), ("교안 제공", "")]),
-    card("tenx-biz/index.html", "lav", "신입사원,<br>빨리 자리 잡게", "박세연", "신입사원 온보딩 과정", "자기 이해, 협업 도구, AI 활용까지. 일하는 방식에 빨리 적응하도록 돕습니다.", [("출강", ""), ("신입 · 주니어", "")]),
+    card("inquiry.html?type=ai", "sky", "하루 만에 끝내는<br>AI 첫걸음", "박세연 · 곽자향", "비전공자도 그날 업무에 붙이는 AI 기초", "ChatGPT, Claude, Gemini를 직접 써 봅니다. 인공지능기본법 내용도 다룹니다.", [("출강", ""), ("4~8시간", "")], who="곽자향"),
+    card("inquiry.html?type=ai", "mint", "보고서 · 회의록,<br>AI한테 맡기는 법", "박세연", "AI 업무 생산성 워크숍", "보고서, 회의록, 이메일, 엑셀 정리를 실습으로 끝냅니다. M365 Copilot 과정도 있습니다.", [("출강", ""), ("포레시아코리아 4회", "")], who="박세연"),
+    card("inquiry.html?type=ai", "lav", "우리 부서 일로<br>배우는 맞춤 AI", "직무별 전문 강사", "부서 · 직무별 맞춤 AI 교육", "마케팅, 영업, 인사, 재무, 품질, 생산. 부서마다 실제 업무로 실습을 짭니다.", [("출강", ""), ("직무 맞춤", "")]),
+    card("inquiry.html?type=ai", "peach", "코딩 몰라도 만드는<br>업무 도구", "박세연", "바이브코딩 · 프로토타입 만들기", "AI와 대화하면서 웹페이지와 간단한 업무 도구를 직접 만들어 봅니다.", [("출강", ""), ("실습형", "")]),
+    card("inquiry.html?type=biz", "yel", "팀장이 달라지면<br>팀이 달라집니다", "박세연 · 정선미", "리더십 · 의사소통 · 협업 과정", "승진자와 팀장을 위한 코칭 리더십, 성과관리와 피드백, 세대 간 소통을 다룹니다.", [("출강", ""), ("롯데그룹 인재개발원", "")]),
+    card("inquiry.html?type=biz", "sky", "말 꺼내기 편한<br>팀 만들기", "박세연", "조직문화 · 커뮤니케이션 워크숍", "사전 설문으로 소통 상태를 먼저 확인하고, 심리적 안전감과 번아웃 예방을 다룹니다.", [("출강", ""), ("사전 설문", "")]),
+    card("inquiry.html?type=biz", "mint", "사내강사를<br>키워 드립니다", "박세연", "사내강사 양성 과정 (TTT)", "교안과 진행 스크립트를 넘겨 드리고, 직접 강의할 수 있을 때까지 훈련합니다.", [("출강", ""), ("교안 제공", "")]),
+    card("inquiry.html?type=biz", "lav", "신입사원,<br>빨리 자리 잡게", "박세연", "신입사원 온보딩 과정", "자기 이해, 협업 도구, AI 활용까지. 일하는 방식에 빨리 적응하도록 돕습니다.", [("출강", ""), ("신입 · 주니어", "")]),
 ]
 COACH = [
     card("coaching.html#class", "lav", "ICF 핵심 역량,<br>내 코칭에 적용하기", "이범석 교수 · ICF MCC", "핵심 역량으로 다시 보는 코칭 대화", "역량 기준이 실제 대화에서 어떻게 들리는지 사례로 짚습니다.", [S_, ("ICF 핵심 역량 기준", ""), ("온라인", "")], badge="오픈 예정", who="이범석"),
@@ -352,9 +352,9 @@ def head(tone, crumb, h1, p, btns):
 # ---------------------------------------------------------------- 기업교육
 def build_corporate():
     body = head("sky", "기업교육", "회사로 찾아가서,<br>귀사 업무로 가르칩니다", "기성 과정을 그대로 가져오지 않습니다. 사전 설문으로 참가자를 먼저 파악하고 교안과 실습 자료를 새로 만듭니다.",
-                [("tenx-ai/index.html", "AI 교육 문의하기", "btn-blue"), ("tenx-biz/index.html", "기업교육 문의하기", "btn-line")])
-    body += rail("ai", "배운 그날부터 업무에 쓰는 AI 교육", "강의는 짧게, 직접 해 보는 시간은 길게 잡습니다.", CORP[:4], ("tenx-ai/index.html", "AI 교육 문의"))
-    body += rail("lead", "팀장과 신입사원을 위한 과정", "리더십, 소통, 조직문화, 온보딩을 다룹니다.", CORP[4:], ("tenx-biz/index.html", "기업교육 문의"))
+                [("inquiry.html?type=ai", "AI 교육 문의하기", "btn-blue"), ("inquiry.html?type=biz", "기업교육 문의하기", "btn-line")])
+    body += rail("ai", "배운 그날부터 업무에 쓰는 AI 교육", "강의는 짧게, 직접 해 보는 시간은 길게 잡습니다.", CORP[:4], ("inquiry.html?type=ai", "AI 교육 문의"))
+    body += rail("lead", "팀장과 신입사원을 위한 과정", "리더십, 소통, 조직문화, 온보딩을 다룹니다.", CORP[4:], ("inquiry.html?type=biz", "기업교육 문의"))
     body += f'''  <section class="rail wrap" id="how">
     <div class="rail-head"><div><h2>교육은 어떻게 진행되나요?</h2><p>문의부터 결과 보고까지 네 단계입니다.</p></div></div>
     <ol class="steps">
@@ -367,7 +367,7 @@ def build_corporate():
   <section class="rail wrap" id="case">
     <div class="rail-head"><div><h2>최근에 진행한 프로젝트</h2><p>현장 사진의 참가자 얼굴은 가렸습니다.</p></div></div>
     <div class="cards c3 stack">
-      {card("tenx-ai/index.html", "", "", "포레시아코리아 · 2026", "직급별 AI 실무 활용 워크숍", "팀장, 책임매니저, 매니저로 대상을 넓혀 가며 네 번 진행했습니다. 사전 설문으로 수준을 확인하고 자기 업무로 실습했습니다.", [("기업 출강", ""), ("4회", "")], img=SCENE["corp"])}
+      {card("inquiry.html?type=ai", "", "", "포레시아코리아 · 2026", "직급별 AI 실무 활용 워크숍", "팀장, 책임매니저, 매니저로 대상을 넓혀 가며 네 번 진행했습니다. 사전 설문으로 수준을 확인하고 자기 업무로 실습했습니다.", [("기업 출강", ""), ("4회", "")], img=SCENE["corp"])}
       {card("#ask", "", "", "대구한의대학교 · 2026", "아이디어에서 발표까지 캠프", "아이디어를 정리하고 시제품을 만들어 직접 발표하는 과정을 함께했습니다.", [("대학 · 공공", ""), ("캠프", "")], img=SCENE["camp"])}
       {card("make.html#profile", "", "", "서초구 양성평등기금 사업 · 2026", "기업 열 곳의 회사소개서", "대표를 한 분씩 인터뷰해 업체별 소개서를 만들고 한 권으로 묶었습니다.", [("제작", ""), ("10곳", "")], img="img/seocho/collage.jpg")}
     </div>
@@ -502,6 +502,82 @@ def build_make():
     page("make.html", "제작 | 텐엑스 코칭컨설팅", "회사소개서, 홈페이지, 이러닝 콘텐츠, 교안 제작. 인터뷰부터 디자인까지 맡습니다.", body, "make.html")
 
 
+# ---------------------------------------------------------------- 교육 문의 (한 페이지)
+def build_inquiry():
+    def opts(xs): return "".join(f"<option>{x}</option>" for x in xs)
+    def chips(kind, xs): return "".join(f'<label class="chip" data-k="{kind}"><input type="checkbox" value="{x}"><span>{x}</span></label>' for x in xs)
+    body = head("sky", "교육 문의", "교육 문의서를<br>남겨 주세요", "작성해 주시면 영업일 기준 1일 안에 박세연 코치가 연락드립니다. 전화나 이메일이 편하시면 아래 연락처로 주셔도 됩니다.", [])
+    body += f"""  <section class="rail wrap inq" id="form">
+    <div class="inq-grid">
+      <form id="inq" novalidate>
+        <fieldset class="seg"><legend>어떤 교육이 필요하신가요?</legend>
+          <label><input type="radio" name="type" value="ai" checked><span><b>AI 교육</b>기초, 업무 생산성, 부서별 맞춤</span></label>
+          <label><input type="radio" name="type" value="biz"><span><b>리더십 · 코칭</b>팀장 코칭, 소통 · 협업, 조직문화</span></label>
+        </fieldset>
+        <div class="f2">
+          <p class="fld"><label for="company">회사명 <i>필수</i></label><input id="company" type="text" autocomplete="organization" placeholder="(주)회사명" required><small class="err">회사명을 입력해 주세요</small></p>
+          <p class="fld"><label for="name">성함 <i>필수</i></label><input id="name" type="text" autocomplete="name" placeholder="홍길동" required><small class="err">성함을 입력해 주세요</small></p>
+          <p class="fld"><label for="phone">연락처 <i>필수</i></label><input id="phone" type="tel" autocomplete="tel" placeholder="010-0000-0000" required><small class="err">연락처를 입력해 주세요</small></p>
+          <p class="fld"><label for="email">이메일 <i>필수</i></label><input id="email" type="email" autocomplete="email" placeholder="company@email.com" required><small class="err">이메일 주소를 확인해 주세요</small></p>
+          <p class="fld"><label for="position">직함 · 부서</label><input id="position" type="text" placeholder="예) 인사팀장, 교육 담당자"></p>
+          <p class="fld"><label for="headcount">예상 교육 인원 <i>필수</i></label><select id="headcount" required><option value="">선택해 주세요</option>{opts(["10명 미만", "10~29명", "30~49명", "50~99명", "100명 이상"])}</select><small class="err">교육 인원을 선택해 주세요</small></p>
+        </div>
+        <div class="fld" id="f-course"><span class="lb">희망 교육 과정 <em>여러 개 고를 수 있습니다</em></span>
+          <div class="chips">{chips("ai", ["AI 기초과정", "AI활용 업무 생산성 향상", "부서별 맞춤 AI"])}{chips("biz", ["리더십 역량강화", "팀장/관리자 코칭", "소통·협업 강화", "조직문화 활성화", "심리적 안전감", "번아웃 예방", "성과관리·피드백", "NLP 커뮤니케이션"])}</div>
+          <small class="err">교육 과정을 하나 이상 골라 주세요</small></div>
+        <div class="f2">
+          <p class="fld only-biz"><label for="target">교육 대상</label><select id="target"><option value="">선택해 주세요</option>{opts(["전체 임직원", "팀장/관리자급", "임원급", "신입/주니어", "특정 부서", "협의 필요"])}</select></p>
+          <p class="fld"><label for="method">희망 교육 방식</label><select id="method"><option value="">선택해 주세요</option>{opts(["집합교육 (오프라인)", "온라인 라이브", "혼합형 (블렌디드)", "워크숍 형태", "미정 / 협의"])}</select></p>
+          <p class="fld"><label for="schedule">희망 교육 일정</label><input id="schedule" type="text" placeholder="예) 2027년 3월, 협의 가능"></p>
+          <p class="fld only-biz"><label for="budget">예산 규모</label><select id="budget"><option value="">미정 / 협의</option>{opts(["100만원 미만", "100~300만원", "300~500만원", "500만원 이상"])}</select></p>
+        </div>
+        <p class="fld"><label for="message">문의 내용</label><textarea id="message" rows="5" placeholder="교육 목적, 조직의 고민, 특별히 요청하실 내용을 편하게 적어 주세요"></textarea></p>
+        <div class="consent"><b>개인정보 수집 및 이용 안내</b><p>수집 항목: 회사명, 성함, 연락처, 이메일 · 수집 목적: 교육 상담 및 제안서 발송 · 보유 기간: 문의 처리 완료 후 1년 · 제3자 미제공</p></div>
+        <div class="fld" id="f-privacy"><label class="ck"><input type="checkbox" id="privacy"> 개인정보 수집 및 이용에 동의합니다 <i>필수</i></label><small class="err">필수 동의 항목입니다</small></div>
+        <label class="ck"><input type="checkbox" id="marketing"> 교육 프로그램 안내와 세미나 소식을 이메일로 받겠습니다 (선택)</label>
+        <button class="btn btn-blue" id="send" type="submit">문의 보내기</button>
+        <p class="fail" id="fail" hidden>전송하지 못했습니다. 잠시 뒤 다시 시도하시거나 010-3226-2008로 연락해 주세요.</p>
+      </form>
+      <div class="done" id="done" hidden tabindex="-1"><h2>문의를 보냈습니다</h2><p>박세연 코치가 영업일 기준 1일 안에 연락드리겠습니다. 급하시면 <a href="tel:01032262008">010-3226-2008</a>로 전화해 주세요.</p><a class="btn btn-line" href="index-v3.html">홈으로 돌아가기</a></div>
+      <aside class="inq-side">
+        <div><h3>문의하면 이렇게 진행됩니다</h3><ol><li><b>문의 접수</b>문의서를 보내 주십니다</li><li><b>담당자 연락</b>영업일 기준 1일 안에</li><li><b>사전 확인</b>조직 상황과 목표를 듣습니다</li><li><b>제안서 발송</b>커리큘럼과 견적 안내</li><li><b>교육 확정</b>계약 후 진행</li></ol></div>
+        <div><h3>직접 연락하기</h3><p>담당 박세연 코치 (ICF PCC)</p><p><a href="tel:01032262008">010-3226-2008</a></p><p><a href="mailto:tenxcnc@gmail.com">tenxcnc@gmail.com</a></p></div>
+      </aside>
+    </div>
+  </section>
+  <script>
+  (function(){{
+    var f=document.getElementById('inq'),q=new URLSearchParams(location.search).get('type');
+    function type(){{return f.querySelector('input[name=type]:checked').value}}
+    function sync(){{var t=type();
+      [].forEach.call(f.querySelectorAll('.chip'),function(c){{var on=c.dataset.k===t;c.hidden=!on;if(!on)c.querySelector('input').checked=false}});
+      [].forEach.call(f.querySelectorAll('.only-biz'),function(e){{e.hidden=t!=='biz'}})}}
+    if(q==='biz')f.querySelector('input[value=biz]').checked=true;
+    [].forEach.call(f.querySelectorAll('input[name=type]'),function(r){{r.addEventListener('change',sync)}});sync();
+    function v(id){{return document.getElementById(id).value.trim()}}
+    function mark(el,bad){{el.classList.toggle('bad',bad);return bad}}
+    f.addEventListener('input',function(e){{var b=e.target.closest('.bad');if(b)b.classList.remove('bad')}});
+    f.addEventListener('change',function(e){{var b=e.target.closest('.bad');if(b)b.classList.remove('bad')}});
+    f.addEventListener('submit',function(e){{e.preventDefault();var bad=false,t=type();
+      ['company','name','phone','email','headcount'].forEach(function(id){{var x=v(id),no=!x||(id==='email'&&!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(x));if(mark(document.getElementById(id).closest('.fld'),no))bad=true}});
+      var cs=[].map.call(f.querySelectorAll('.chip input:checked'),function(i){{return i.value}});
+      if(mark(document.getElementById('f-course'),t==='ai'&&!cs.length))bad=true;
+      if(mark(document.getElementById('f-privacy'),!document.getElementById('privacy').checked))bad=true;
+      if(bad){{var first=f.querySelector('.bad');first.scrollIntoView({{block:'center'}});var i=first.querySelector('input,select');if(i)i.focus();return}}
+      var d={{type:t==='ai'?'AI 교육':'기업교육',company:v('company'),name:v('name'),phone:v('phone'),email:v('email'),position:v('position'),headcount:v('headcount'),courses:cs.join(', '),schedule:v('schedule'),method:v('method'),message:v('message'),marketing:document.getElementById('marketing').checked?'동의':'미동의',timestamp:new Date().toLocaleString('ko-KR')}};
+      if(t==='biz'){{d.target=v('target');d.budget=v('budget')}}
+      var b=document.getElementById('send'),fail=document.getElementById('fail');b.disabled=true;b.textContent='보내는 중…';fail.hidden=true;
+      fetch('https://script.google.com/macros/s/AKfycbxA_dm77ZgPB2rtZ927a9-bOTX6EAyE_1eGX5wtzBqLB0YdhTe8x-upqI_h3uhveXia/exec',{{method:'POST',mode:'no-cors',headers:{{'Content-Type':'application/json'}},body:JSON.stringify(d)}})
+        .then(function(){{f.hidden=true;var dn=document.getElementById('done');dn.hidden=false;dn.focus();dn.scrollIntoView({{block:'center'}})}})
+        .catch(function(){{b.disabled=false;b.textContent='문의 보내기';fail.hidden=false}});
+    }});
+  }})();
+  </script>
+"""
+    page("inquiry.html", "교육 문의 | 텐엑스 코칭컨설팅", "AI 교육, 리더십 · 코칭 과정 문의서. 영업일 기준 1일 안에 연락드립니다.", body, "corporate.html")
+
+
+
 # ---------------------------------------------------------------- 강사 · 도서
 def build_people():
     cov = f'<img src="{BOOK["cover"]}" alt="{BOOK["title"]} 표지" style="display:block;width:100%;border-radius:8px">' if BOOK["cover"] else f'<div class="book" style="width:100%">{"<b>"+BOOK["title"]+"</b><small>"+BOOK["authors"]+"</small>"}</div>'
@@ -578,6 +654,6 @@ def build_free():
 
 
 if __name__ == "__main__":
-    for fn in (build_home, build_corporate, build_coaching, build_career, build_make, build_people, build_free):
+    for fn in (build_home, build_corporate, build_coaching, build_career, build_make, build_people, build_free, build_inquiry):
         fn()
-    print("built 7 pages")
+    print("built 8 pages")
