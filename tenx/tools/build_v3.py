@@ -174,9 +174,10 @@ CLIENT_HTML = '<div class="clients" aria-label="함께한 기업과 기관">' + 
 
 
 def book_art():
-    return ('<div class="covers"><img src="img/book-team.jpg" alt="스스로 움직이는 팀 표지" width="391" height="457">'
-            '<img class="flat" src="img/book-field.jpg" alt="현장이 말하게 하라 표지" width="440" height="651"></div>'
-            '<div class="seal">2026<br>올해의 코칭 도서<br>최우수상</div>')
+    return ('<div class="covers">'
+            '<figure class="won"><div class="seal">2026<br>올해의 코칭 도서<br>최우수상</div><img src="img/book-team.jpg" alt="스스로 움직이는 팀 표지" width="391" height="457"><figcaption>스스로 움직이는 팀 · 곽자향</figcaption></figure>'
+            '<figure><img class="flat" src="img/book-field.jpg" alt="현장이 말하게 하라 표지" width="440" height="651"><figcaption>현장이 말하게 하라 · <b>출간 준비 중</b></figcaption></figure>'
+            '</div>')
 
 
 def scene(key, alt):
@@ -452,22 +453,34 @@ def build_people():
   <section class="rail wrap" id="books">
     <div class="rail-head"><div><h2>도서</h2><p>현장에서 가르치는 내용을 책으로 냈습니다.</p></div></div>
     <ul class="books">
-      <li><div class="cv"><img src="img/book-team.jpg" alt="스스로 움직이는 팀 표지" loading="lazy"></div>
-        <span class="aw">한국코치협회 2026 올해의 코칭 도서상<br>비즈니스·리더십 부문 최우수상</span>
-        <b>스스로 움직이는 팀</b><small>곽자향 지음 · 이담북스 · 2026</small>
-        <p>지시 없이도 굴러가는 조직의 비밀. 20년 가까이 인재개발과 코칭 현장에서 일한 저자가 팀이 스스로 움직이게 되는 조건을 풀어 씁니다.</p></li>
-      <li><div class="cv"><img src="img/book-field.jpg" alt="현장이 말하게 하라 표지" loading="lazy"></div>
-        <b>현장이 말하게 하라</b><small>민선규 · 곽자향 지음 · 이담북스</small>
-        <p>침묵하는 조직을 바꾸는 코칭 리더십. 회의에서 의견을 물으면 "없습니다"가 돌아오는 이유를, 자동차 부품 현장 구성원 219명의 데이터로 찾았습니다.</p></li>
-      <li><div class="cv"><img src="img/book-life.jpg" alt="단단한 삶 표지" loading="lazy"></div>
-        <b>단단한 삶</b><small>정선미 외 10명 지음 · 그린씨드 · 2025</small>
-        <p>일과 삶 속에서 나답게 살아가는 법. 각 분야에서 20년 넘게 일한 여성 11명이 후배들의 고민에 경험으로 답합니다.</p></li>
+      <li><p class="rib win">한국코치협회 2026 올해의 코칭 도서상 · 비즈니스·리더십 부문 최우수상</p>
+        <a class="cv" href="https://product.kyobobook.co.kr/detail/S000219855375" target="_blank" rel="noopener" aria-label="스스로 움직이는 팀 구매 페이지로 이동"><img class="mock" src="img/book-team.jpg" alt="스스로 움직이는 팀 표지" loading="lazy"></a>
+        <div class="bk"><b>스스로 움직이는 팀</b><small>곽자향 지음 · 이담북스 · 2026</small>
+        <p>지시 없이도 굴러가는 조직의 비밀. 20년 가까이 인재개발과 코칭 현장에서 일한 저자가 팀이 스스로 움직이게 되는 조건을 풀어 씁니다.</p>
+        <a class="buy" href="https://product.kyobobook.co.kr/detail/S000219855375" target="_blank" rel="noopener">교보문고에서 구매하기 →</a></div></li>
+      <li><p class="rib soon">출간 준비 중</p>
+        <div class="cv"><img src="img/book-field.jpg" alt="현장이 말하게 하라 표지" loading="lazy"></div>
+        <div class="bk"><b>현장이 말하게 하라</b><small>민선규 · 곽자향 지음 · 이담북스</small>
+        <p>침묵하는 조직을 바꾸는 코칭 리더십. 회의에서 의견을 물으면 "없습니다"가 돌아오는 이유를, 자동차 부품 현장 구성원 219명의 데이터로 찾았습니다.</p>
+        <span class="buy off">출간되면 구매 링크를 올리겠습니다</span></div></li>
+      <li><p class="rib none">공저</p>
+        <a class="cv" href="https://aladin.kr/p/PE638" target="_blank" rel="noopener" aria-label="단단한 삶 구매 페이지로 이동"><img src="img/book-life.jpg" alt="단단한 삶 표지" loading="lazy"></a>
+        <div class="bk"><b>단단한 삶</b><small>정선미 외 10명 지음 · 그린씨드 · 2025</small>
+        <p>일과 삶 속에서 나답게 살아가는 법. 각 분야에서 20년 넘게 일한 여성 11명이 후배들의 고민에 경험으로 답합니다.</p>
+        <a class="buy" href="https://aladin.kr/p/PE638" target="_blank" rel="noopener">알라딘에서 구매하기 →</a></div></li>
     </ul>
     <ul class="list" style="margin-top:26px">
       <li><time>곽자향</time><b>올 어바웃 커리어</b><span>2022년 출간</span></li>
       <li><time>이범석 교수</time><b>CKA 해설서</b><span>ICF 코치 자격 지식 평가(CKA) 준비를 위한 해설서</span></li>
       <li><time>박세연</time><b>학술 논문</b><span>코칭 리더십, ESG 경영, 조직 몰입과 조직 성과의 관계 연구 외</span></li>
     </ul>
+  </section>
+  <section class="rail wrap" id="press">
+    <div class="rail-head"><div><h2>기사로 만나기</h2><p>책과 저자를 다룬 글입니다.</p></div></div>
+    <div class="two">
+      <a class="bb" href="https://www.newswire.co.kr/newsRead.php?no=1043453" target="_blank" rel="noopener"><img src="img/book-team.jpg" alt="" loading="lazy" style="box-shadow:none"><div><small>뉴스와이어 · 2026.09.29</small><b>곽자향 ‘스스로 움직이는 팀’, 2026 올해의 코칭 도서상 최우수상 수상</b><p>한국코치협회가 주관하는 올해의 코칭 도서상에서 비즈니스·리더십 부문 최우수상을 받았습니다. 300명 실증 연구를 바탕으로 쓴 코칭 리더십 실천서입니다.</p><em>기사 읽기 →</em></div></a>
+      <a class="bb" href="https://woman.donga.com/culture/article/all/12/6118723/1" target="_blank" rel="noopener"><img src="img/book-life.jpg" alt="" loading="lazy"><div><small>여성동아 · 인터뷰</small><b>《단단한 삶》 저자 인터뷰</b><p>정선미 코치가 함께 쓴 《단단한 삶》을 다룬 여성동아 인터뷰 기사입니다.</p><em>기사 읽기 →</em></div></a>
+    </div>
   </section>
   <section class="rail wrap" id="brunch">
     <div class="rail-head"><div><h2>글로 만나기</h2><p>브런치에서 연재하는 글입니다.</p></div></div>
