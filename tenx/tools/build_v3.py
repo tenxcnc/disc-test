@@ -110,7 +110,7 @@ def page(fname, title, desc, body, current=""):
 <footer>
   <div class="wrap foot">
     <div><img src="img/logo-lockup-light.png" alt="TENX" width="194" height="172" loading="lazy"><p>텐엑스 코칭컨설팅 · 대표 박세연 · 사업자등록번호 567-21-01356</p><p>경기도 부천시 원미구 석천로 13, 광명빌딩 506호</p><p>010-3226-2008 · 0507-1321-2008 · tenxcnc@gmail.com</p></div>
-    <div><p>{"".join(f'<a href="{h}">{t}</a>' for h, t in NAV)}<a href="profile.html">대표 프로필</a><a href="card.html">웹 명함</a><a href="privacy.html">개인정보처리방침</a></p><p>© 2026 TENX Coaching &amp; Consulting</p></div>
+    <div><p>{"".join(f'<a href="{h}">{t}</a>' for h, t in NAV)}<a href="profile.html">대표 프로필</a><a href="card.html">웹 명함</a><a href="privacy.html">개인정보처리방침</a><a href="terms.html">이용약관</a><a href="login.html" data-auth-link>로그인</a></p><p>© 2026 TENX Coaching &amp; Consulting</p></div>
   </div>
 </footer>
 <script src="assets/v3.js"></script>
@@ -632,6 +632,113 @@ def build_privacy():
 
 
 
+# ---------------------------------------------------------------- 회원 · 관리자 · 결제
+SB = '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>'
+TOSS = '<script src="https://js.tosspayments.com/v2/standard"></script>'
+OFF = '<p class="m-off" id="offline" hidden>아직 회원 기능을 연결하기 전입니다. 문의는 <a href="inquiry.html">교육 문의서</a>나 010-3226-2008로 부탁드립니다.</p>'
+
+
+def mpage(fname, key, title, inner, wide=False, toss=False):
+    body = (f'  <section class="m-wrap{" wide" if wide else ""}"><script>document.body.dataset.page="{key}"</script>\n{OFF}\n{inner}\n  </section>\n'
+            f'  {SB}{TOSS if toss else ""}<script src="assets/app-config.js"></script><script src="assets/app.js"></script>\n')
+    page(fname, f"{title} | 텐엑스 코칭컨설팅", f"텐엑스 코칭컨설팅 {title}", body, "")
+
+
+def build_member():
+    mpage("login.html", "login", "로그인", """    <div class="m-card" data-need>
+      <h1>로그인</h1><p class="m-sub">가입하신 이메일로 로그인해 주세요.</p>
+      <form id="f" novalidate>
+        <p class="fld"><label for="email">이메일</label><input id="email" type="email" autocomplete="email" required></p>
+        <p class="fld"><label for="password">비밀번호</label><input id="password" type="password" autocomplete="current-password" required></p>
+        <p class="m-msg" id="msg" role="alert" hidden></p>
+        <button class="btn btn-blue" id="go" type="submit">로그인</button>
+      </form>
+      <p class="m-foot"><button type="button" class="m-link" id="reset">비밀번호를 잊으셨나요?</button><a href="signup.html">회원가입</a></p>
+    </div>""")
+    mpage("signup.html", "signup", "회원가입", """    <div class="m-card" data-need>
+      <h1>회원가입</h1><p class="m-sub">강의 신청과 결제 내역 확인에 쓰입니다.</p>
+      <form id="f" novalidate>
+        <p class="fld"><label for="name">이름 <i>필수</i></label><input id="name" type="text" autocomplete="name" required></p>
+        <p class="fld"><label for="email">이메일 <i>필수</i></label><input id="email" type="email" autocomplete="email" required></p>
+        <p class="fld"><label for="password">비밀번호 <i>필수</i></label><input id="password" type="password" autocomplete="new-password" required><small class="hint">8자 이상</small></p>
+        <p class="fld"><label for="password2">비밀번호 확인 <i>필수</i></label><input id="password2" type="password" autocomplete="new-password" required></p>
+        <p class="fld"><label for="phone">연락처</label><input id="phone" type="tel" autocomplete="tel" placeholder="010-0000-0000"></p>
+        <p class="fld"><label for="company">소속</label><input id="company" type="text" autocomplete="organization" placeholder="회사 또는 학교"></p>
+        <label class="ck"><input type="checkbox" id="agree"> <span><a href="terms.html" target="_blank">이용약관</a>과 <a href="privacy.html" target="_blank">개인정보 수집 · 이용</a>에 동의합니다 <i>필수</i></span></label>
+        <label class="ck"><input type="checkbox" id="marketing"> <span>교육 안내와 소식을 이메일로 받겠습니다 (선택)</span></label>
+        <p class="m-msg" id="msg" role="alert" hidden></p>
+        <button class="btn btn-blue" id="go" type="submit">가입하기</button>
+      </form>
+      <div id="done" hidden><h2>인증 메일을 보냈습니다</h2><p class="m-sub">받은 편지함에서 인증 링크를 누르면 가입이 끝납니다. 메일이 보이지 않으면 스팸함도 확인해 주세요.</p><a class="btn btn-line" href="login.html">로그인으로</a></div>
+      <p class="m-foot"><span>이미 회원이신가요?</span><a href="login.html">로그인</a></p>
+    </div>""")
+    mpage("mypage.html", "mypage", "마이페이지", """    <div id="box" hidden data-need>
+      <h1>마이페이지</h1><p class="m-sub"><b id="me-email"></b> 계정으로 로그인했습니다. <a id="admin-link" href="admin.html" hidden>관리자 페이지 →</a></p>
+      <p class="m-msg" id="msg" role="alert" hidden></p>
+      <div class="m-two">
+        <form class="m-card" id="f" novalidate><h2>내 정보</h2>
+          <p class="fld"><label for="name">이름</label><input id="name" type="text" autocomplete="name"></p>
+          <p class="fld"><label for="phone">연락처</label><input id="phone" type="tel" autocomplete="tel"></p>
+          <p class="fld"><label for="company">소속</label><input id="company" type="text" autocomplete="organization"></p>
+          <button class="btn btn-blue" id="go" type="submit">저장</button>
+        </form>
+        <div class="m-card"><h2>비밀번호 변경</h2>
+          <p class="fld"><label for="newpw">새 비밀번호</label><input id="newpw" type="password" autocomplete="new-password"><small class="hint">8자 이상</small></p>
+          <button class="btn btn-line" id="pw" type="button">비밀번호 바꾸기</button>
+          <button class="btn btn-line" id="out" type="button" style="margin-top:28px">로그아웃</button>
+        </div>
+      </div>
+      <div class="m-card"><h2>결제 내역</h2><div class="m-scroll"><table class="m-table"><thead><tr><th>날짜</th><th>상품</th><th>금액</th><th>상태</th></tr></thead><tbody id="orders"></tbody></table></div></div>
+    </div>""", wide=True)
+    mpage("admin.html", "admin", "관리자", """    <p class="m-off" id="deny" hidden>관리자 권한이 없는 계정입니다.</p>
+    <div id="box" hidden data-need>
+      <h1>관리자</h1>
+      <ul class="m-stats"><li><b id="n-members">0</b><span>회원</span></li><li><b id="n-orders">0</b><span>결제 완료 주문</span></li><li><b id="n-sales">0원</b><span>결제 완료 금액</span></li></ul>
+      <p class="m-msg" id="msg" role="alert" hidden></p>
+      <div class="m-tabs" role="tablist"><button type="button" role="tab" data-t="t-members" aria-selected="true">회원</button><button type="button" role="tab" data-t="t-orders" aria-selected="false">주문 · 결제</button><button type="button" role="tab" data-t="t-products" aria-selected="false">상품</button></div>
+      <div class="m-pane m-card" id="t-members"><div class="m-bar"><h2>회원 목록</h2><button type="button" class="m-mini" id="csv">CSV로 받기</button></div>
+        <div class="m-scroll"><table class="m-table"><thead><tr><th>가입일</th><th>이름</th><th>이메일</th><th>연락처</th><th>소속</th><th>마케팅</th><th>권한</th></tr></thead><tbody id="members"></tbody></table></div></div>
+      <div class="m-pane m-card" id="t-orders" hidden><h2>주문 · 결제</h2>
+        <div class="m-scroll"><table class="m-table"><thead><tr><th>날짜</th><th>구매자</th><th>상품</th><th>금액</th><th>상태</th><th>주문번호</th></tr></thead><tbody id="orders"></tbody></table></div>
+        <p class="hint">환불과 취소는 토스페이먼츠 상점관리자에서 처리합니다.</p></div>
+      <div class="m-pane m-card" id="t-products" hidden><h2>상품</h2>
+        <div class="m-scroll"><table class="m-table"><thead><tr><th>상품 · 결제 주소</th><th>가격</th><th>상태</th><th></th></tr></thead><tbody id="products"></tbody></table></div>
+        <form id="pf" class="m-add" novalidate><h3>상품 등록</h3>
+          <p class="fld"><label for="p-name">상품명</label><input id="p-name" type="text" required></p>
+          <p class="fld"><label for="p-desc">설명</label><input id="p-desc" type="text"></p>
+          <p class="fld"><label for="p-price">가격(원)</label><input id="p-price" type="text" inputmode="numeric" required></p>
+          <button class="btn btn-blue" type="submit">등록</button></form></div>
+    </div>""", wide=True)
+    mpage("checkout.html", "checkout", "결제", """    <p class="m-off" id="none" hidden>판매 중인 상품을 찾지 못했습니다. <a href="index-v3.html">홈으로</a></p>
+    <div class="m-card" id="box" hidden data-need>
+      <h1>결제</h1>
+      <dl class="m-dl"><div><dt>상품</dt><dd><b id="p-name"></b><span id="p-desc"></span></dd></div><div><dt>구매자</dt><dd><b id="b-name"></b><span id="b-email"></span></dd></div><div><dt>결제 금액</dt><dd><b class="m-price" id="p-price"></b></dd></div></dl>
+      <label class="ck"><input type="checkbox" id="agree"> <span>결제 내용을 확인했고 <a href="terms.html#refund" target="_blank">환불 규정</a>에 동의합니다 <i>필수</i></span></label>
+      <p class="m-msg" id="msg" role="alert" hidden></p>
+      <button class="btn btn-blue" id="pay" type="button">카드로 결제하기</button>
+    </div>""", toss=True)
+    mpage("pay-success.html", "pay-success", "결제 완료", """    <div class="m-card" data-need>
+      <div id="wait"><h1>결제를 확인하고 있습니다</h1><p class="m-sub">창을 닫지 말고 잠시만 기다려 주세요.</p></div>
+      <div id="ok" hidden><h1>결제가 완료되었습니다</h1><dl class="m-dl"><div><dt>상품</dt><dd><b id="o-name"></b></dd></div><div><dt>결제 금액</dt><dd><b id="o-amount"></b></dd></div></dl><a class="btn btn-blue" href="mypage.html">결제 내역 보기</a></div>
+      <div id="bad" hidden><h1>결제를 완료하지 못했습니다</h1><p class="m-sub" id="why"></p><p class="m-sub">금액이 빠져나갔다면 010-3226-2008로 연락해 주세요.</p><a class="btn btn-line" href="mypage.html">마이페이지로</a></div>
+    </div>""")
+    mpage("pay-fail.html", "pay-fail", "결제 실패", """    <div class="m-card"><h1>결제가 완료되지 않았습니다</h1><p class="m-sub" id="why"></p><a class="btn btn-line" href="mypage.html">마이페이지로</a></div>""")
+    body = head("gray", "이용약관", "이용약관", "회원 가입과 유료 강의 결제에 적용되는 약관입니다.", [])
+    body += """  <section class="rail wrap policy" id="policy">
+    <p class="note">시행일 2026년 12월 1일 · 초안입니다. 공개 전에 내용을 확인해 주세요.</p>
+    <h2>1. 목적</h2><p>이 약관은 텐엑스 코칭컨설팅(이하 회사)이 홈페이지에서 제공하는 회원 서비스와 유료 강의 이용 조건을 정합니다.</p>
+    <h2>2. 회원 가입과 탈퇴</h2><p>이메일 인증을 마치면 가입이 완료됩니다. 탈퇴는 아래 연락처로 요청하시면 지체 없이 처리하며, 법령상 보관 의무가 있는 거래 기록을 제외한 정보는 삭제합니다.</p>
+    <h2>3. 결제</h2><p>결제는 토스페이먼츠를 통해 이루어집니다. 회사는 카드 번호 등 결제 수단 정보를 저장하지 않습니다.</p>
+    <h2 id="refund">4. 청약철회와 환불</h2>
+    <ul><li>결제일부터 7일 이내이고 강의를 시작하지 않은 경우 전액 환불합니다.</li><li>온라인 강의를 일부 수강했거나 자료를 내려받은 경우, 이용한 부분을 뺀 금액을 환불합니다.</li><li>일정이 정해진 실시간 강의는 시작 3일 전까지 전액 환불합니다.</li><li>환불 요청: 010-3226-2008 · tenxcnc@gmail.com</li></ul>
+    <h2>5. 저작권</h2><p>강의 영상과 자료의 저작권은 회사와 강사에게 있습니다. 허락 없이 복제하거나 배포할 수 없습니다.</p>
+    <h2>6. 사업자 정보</h2><ul><li>텐엑스 코칭컨설팅 · 대표 박세연 · 사업자등록번호 567-21-01356</li><li>경기도 부천시 원미구 석천로 13, 광명빌딩 506호</li><li>통신판매업 신고번호: 신고 후 기재</li></ul>
+  </section>
+"""
+    page("terms.html", "이용약관 | 텐엑스 코칭컨설팅", "텐엑스 코칭컨설팅 이용약관과 환불 규정.", body, "")
+
+
+
 # ---------------------------------------------------------------- 강사 · 도서
 def build_people():
     cov = f'<img src="{BOOK["cover"]}" alt="{BOOK["title"]} 표지" style="display:block;width:100%;border-radius:8px">' if BOOK["cover"] else f'<div class="book" style="width:100%">{"<b>"+BOOK["title"]+"</b><small>"+BOOK["authors"]+"</small>"}</div>'
@@ -712,6 +819,6 @@ def build_free():
 
 
 if __name__ == "__main__":
-    for fn in (build_home, build_corporate, build_coaching, build_career, build_make, build_people, build_free, build_inquiry, build_privacy):
+    for fn in (build_home, build_corporate, build_coaching, build_career, build_make, build_people, build_free, build_inquiry, build_privacy, build_member):
         fn()
-    print("built 9 pages")
+    print("built 17 pages")

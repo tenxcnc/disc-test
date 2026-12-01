@@ -1,0 +1,4 @@
+# Netlify 설정 : 배포 폴더를 tenx 로 지정했을 때 기준
+[build]
+  publish = "."
+  functions = "netlify/functions"
