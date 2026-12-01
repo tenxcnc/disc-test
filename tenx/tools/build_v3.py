@@ -19,7 +19,7 @@ BOOK = {
 }
 PHOTO = {  # 사람 사진. 없으면 이름 첫 글자로 대신한다
     "박세연": "img/park.jpg", "이범석": "img/p-lee.jpg", "김영헌": "img/p-kimyh.jpg",
-    "곽자향": "img/p-kwak.jpg", "박미선": "img/p-parkms.jpg", "정선미": "img/p-jungsm.jpg",
+    "곽자향": "img/p-kwak.jpg", "박미선": "img/p-parkms.jpg", "정선미": "img/p-jungsm.jpg", "민선규": "img/p-min.jpg",
 }
 SCENE = {"career": "", "corp": "img/scene-corp.jpg", "camp": "img/scene-camp.jpg"}  # 현장 사진 (얼굴 가림 처리한 것만)
 
