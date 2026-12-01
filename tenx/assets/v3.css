@@ -142,8 +142,9 @@ body.a-make .rail-head h2::before{background:var(--a-make)}body.a-people .rail-h
 .aud{padding-block:26px 64px}
 .aud h2{font-size:22px;margin-bottom:16px}
 .who3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.who3 a{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:var(--r);padding:24px 22px;text-decoration:none;background:#fff}
-.who3 .a-corp{border-top-color:var(--a-corp)}.who3 .a-coach{border-top-color:var(--a-coach)}.who3 .a-career{border-top-color:var(--a-career)}
+.who3 a{display:flex;flex-direction:column;gap:8px;border:0;border-radius:var(--r);padding:26px 24px;text-decoration:none;background:#EEF3FF}
+.who3 .a-corp{background:#EAF1FF}.who3 .a-coach{background:#F1ECFF}.who3 .a-career{background:#E6F6EE}
+.who3 .a-corp em{color:#2F56C9}.who3 .a-coach em{color:#5E43C7}.who3 .a-career em{color:#157A51}
 .who3 a:hover{box-shadow:0 8px 24px rgba(27,42,70,.08)}
 .who3 small{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--ink-2)}
 .who3 b{font-size:20px;font-weight:800;line-height:1.4}
