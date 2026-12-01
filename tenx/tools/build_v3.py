@@ -19,7 +19,7 @@ BOOK = {
 }
 PHOTO = {  # 사람 사진. 없으면 이름 첫 글자로 대신한다
     "박세연": "img/park.jpg", "이범석": "img/p-lee.jpg", "김영헌": "img/p-kimyh.jpg",
-    "곽자향": "img/p-kwak.jpg", "박민욱": "img/p-parkmw.jpg",
+    "곽자향": "img/p-kwak.jpg", "박민욱": "img/p-parkmw.jpg", "박미선": "img/p-parkms.jpg",
 }
 SCENE = {"career": "", "corp": "img/scene-corp.jpg", "camp": "img/scene-camp.jpg"}  # 현장 사진 (얼굴 가림 처리한 것만)
 
@@ -163,7 +163,7 @@ def people_list(items=TEAM):
 
 
 LEAD = '''<div class="lead">
-      <img src="img/park.jpg" alt="박세연 대표" width="598" height="800">
+      <img src="img/park.jpg" alt="박세연 대표" width="640" height="800">
       <div>
         <b>박세연</b><span>텐엑스 코칭컨설팅 대표 · 대표 코치</span>
         <p>기업 교육과 코칭을 22년째 하고 있습니다. 요즘은 AI 활용 교육과 IT 직무 취업 컨설팅을 가장 많이 합니다.</p>
@@ -193,9 +193,11 @@ def build_home():
     career_art = scene("career", "취업 컨설팅 현장") or '''<div class="tiles"><span><em>포트폴리오</em><b>문제, 내 역할, 과정, 결과로 다시 쓰기</b></span><span><em>이력서 · 자소서</em><b>포트폴리오와 이어지게</b></span><span><em>면접</em><b>면접위원이 보는 눈으로</b></span><span><em>진단</em><b>버크만 · MBTI · DISC</b></span></div>'''
     body = f'''  <section class="banner" aria-roledescription="carousel" aria-label="주요 안내">
     <div class="track" id="track">
-      <div class="slide sky"><div class="wrap slide-in">
-        <div><span class="tag">강사진</span><h1>현장에서 22년,<br>국제 인증 코치가 직접 가르칩니다</h1><p>ICF, EMCC, 한국코치협회 자격을 가진 코치와 분야별 실무 전문가가 함께합니다.</p><a class="btn btn-blue" href="people.html">강사진 만나 보기</a></div>
-        <div class="slide-art"><div class="faces">{faces}</div></div>
+      <div class="slide team"><div class="wrap slide-in">
+        <div><span class="tag">강사진</span><h1>현장에서 22년,<br>국제 인증 코치가 직접 가르칩니다</h1><p>기업 교육, 코칭, 취업 컨설팅. 주제마다 그 분야에서 일해 온 사람이 맡습니다.</p>
+          <ul class="trust"><li>ICF PCC · MCC 코치진</li><li>EMCC Senior Practitioner</li><li>한국코치협회 KPC</li><li>2023 서울특별시장 표창</li></ul>
+          <a class="btn btn-blue" href="people.html">강사진 만나 보기</a></div>
+        <div class="slide-art"><img class="team-img" src="img/team.webp" alt="텐엑스 코칭컨설팅 강사진" width="1390" height="782"></div>
       </div></div>
       <div class="slide peach"><div class="wrap slide-in">
         <div><span class="tag">도서</span><h2>한국코치협회가 뽑은 최우수도서,<br>곽자향 코치가 썼습니다</h2><p>《{BOOK["title"]}》. 현장에서 가르치는 내용을 책으로도 만나 보세요.</p><a class="btn btn-blue" href="people.html#books">책 소개 보기</a></div>
@@ -212,6 +214,7 @@ def build_home():
     </div>
     <div class="dots"><div class="wrap" id="dots"></div></div>
   </section>
+  <div class="with"><div class="wrap"><b>함께한 곳</b><ul>{"".join(f"<li>{c}</li>" for c in CLIENTS)}</ul></div></div>
 
   <div class="wrap">
     <nav class="cats" aria-label="분야 바로 가기">
