@@ -201,6 +201,17 @@ CLIENTS = ["롯데그룹 인재개발원", "포레시아코리아", "현대차 �
 CLIENT_HTML = '<div class="clients" aria-label="함께한 기업과 기관">' + "".join(f"<span>{c}</span>" for c in CLIENTS) + "</div>"
 
 
+LOGOS = []  # (파일, 이름). img/logos/ 에 있는 공식 로고만 넣는다. 색을 바꾸지 않는다.
+
+
+def logo_marquee():
+    if not LOGOS:
+        return ""
+    one = "".join(f'<li><img src="img/logos/{f}" alt="{n}" loading="lazy"></li>' for f, n in LOGOS)
+    hid = "".join(f'<li aria-hidden="true"><img src="img/logos/{f}" alt="" loading="lazy"></li>' for f, n in LOGOS)
+    return f'<div class="marq" aria-label="함께한 기업과 기관, 학교"><ul>{one}{hid}</ul></div>'
+
+
 def book_art():
     return ('<div class="covers">'
             '<figure class="won"><div class="seal">2026<br>올해의 코칭 도서<br>최우수상</div><img src="img/book-team.jpg" alt="스스로 움직이는 팀 표지" width="391" height="457"><figcaption>스스로 움직이는 팀 · 곽자향</figcaption></figure>'
@@ -270,17 +281,18 @@ def build_home():
 {rail("coach", "코치를 위한 심화 클래스", "이범석 교수와 함께 준비하고 있습니다. 제목과 일정은 바뀔 수 있습니다.", COACH, ("coaching.html", "코칭 모두 보기"))}
 {rail("career", "취업 준비, 혼자 하지 마세요", "IT 직무 취업과 전환을 한 사람씩 만나 준비합니다.", CAREER, ("career.html", "취업 · 커리어 모두 보기"))}
 {rail("make", "만들어 드립니다", "교육에서 끝내지 않고 결과물까지 만듭니다.", MAKE, ("make.html", "제작 모두 보기"))}
-  <section class="band sky">
+  <section class="band partners" id="with">
     <div class="wrap">
-      <h2>한 번 한 곳이 다시 찾습니다</h2>
-      <p class="sub">숫자는 모두 실제로 진행한 일입니다. 2026년 12월 기준.</p>
-      <ul class="facts">
-        <li><b>포레시아코리아,<br><i>올해 네 번</i></b><p>6월 팀장, 8월 책임매니저, 10월 G1·G2 매니저, 11월 G3 책임매니저. 같은 주제로 직급을 넓혀 가며 진행했습니다.</p></li>
-        <li><b>청년취업사관학교,<br><i>2022년부터 전담</i></b><p>금천캠퍼스 1~6기, 성북캠퍼스 1~5기. 헬스케어 서비스기획자 부트캠프 교육생 150명을 1:1로 만났습니다.</p></li>
-        <li><b>서초구 기업 열 곳,<br><i>소개서 한 권</i></b><p>대표를 한 분씩 인터뷰해 업체별 12쪽 소개서를 만들고 118쪽 책자로 묶었습니다.</p></li>
+      <h2>텐엑스와 함께한 사람들</h2>
+      <p class="sub">기업과 공공기관, 학교, 그리고 혼자 찾아오신 분들까지. 여러 곳에서 텐엑스를 찾습니다.</p>
+      <ul class="kinds4">
+        <li><b>기업</b>임직원 AI 교육, 리더십 과정</li>
+        <li><b>기관</b>재직자 교육, 취업 지원 사업</li>
+        <li><b>학교</b>캠프, 특강, 교수 연수</li>
+        <li><b>개인</b>코칭, 포트폴리오 컨설팅</li>
       </ul>
-      {CLIENT_HTML}
     </div>
+    {logo_marquee()}
   </section>
 
   <section class="rail wrap" id="people">

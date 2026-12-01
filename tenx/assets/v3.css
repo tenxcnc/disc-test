@@ -193,6 +193,17 @@ body.a-make .rail-head h2::before{background:var(--a-make)}body.a-people .rail-h
 .clients{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:24px}
 .clients span{font-size:13.5px;color:var(--ink-2);background:#fff;border-radius:99px;padding:6px 13px}
 
+/* 함께한 사람들 : 로고가 옆으로 흐른다 */
+.partners{background:#fff;border-block:1px solid var(--line);padding-bottom:64px}
+.kinds4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
+.kinds4 li{background:var(--soft);border-radius:var(--r);padding:16px 18px;font-size:14.5px;color:var(--ink-2)}
+.kinds4 b{display:block;font-size:17px;color:var(--ink);margin-bottom:2px}
+.marq{overflow:hidden;margin-top:34px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.marq ul{display:flex;align-items:center;gap:56px;width:max-content;animation:marq 60s linear infinite}
+.marq:hover ul{animation-play-state:paused}
+.marq li{flex:none;display:grid;place-items:center;height:64px}
+.marq img{display:block;height:40px;width:auto;max-width:170px;object-fit:contain}
+@keyframes marq{to{transform:translateX(-50%)}}
 /* 안내 카드, 사람 */
 .guide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .guide a,.box{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:var(--r);padding:22px;text-decoration:none;background:#fff}
@@ -350,6 +361,8 @@ footer{border-top:1px solid var(--line);font-size:13.5px;color:var(--ink-3);marg
   .card{flex:0 0 70%;scroll-snap-align:start}
   .cards.stack{display:grid;grid-template-columns:1fr;margin-inline:0;padding-inline:0;overflow:visible}
   .band{padding-block:52px;margin-top:0}
+  .kinds4{grid-template-columns:1fr 1fr;gap:8px}.kinds4 li{padding:12px 14px;font-size:13.5px}
+  .marq ul{gap:36px}.marq img{height:32px;max-width:130px}
   .band h2{font-size:23px}
   .facts,.guide,.ask-grid,.two,.quals{grid-template-columns:1fr}
   .facts b{font-size:19px}
@@ -375,4 +388,4 @@ footer{border-top:1px solid var(--line);font-size:13.5px;color:var(--ink-3);marg
   .mbar .tel{border:1px solid var(--line-2)}
   .mbar .go{background:var(--blue);color:#fff}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.track,.mbar{transition:none}}
+@media (prefers-reduced-motion:reduce){.marq ul{animation:none;flex-wrap:wrap;width:auto;justify-content:center;gap:24px 40px;padding-inline:20px}.marq li[aria-hidden]{display:none}html{scroll-behavior:auto}.track,.mbar{transition:none}}
