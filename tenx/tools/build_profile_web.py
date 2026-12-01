@@ -57,6 +57,8 @@ html = HEAD.format(title=f"{D.NAME} 프로필 | 텐엑스 코칭컨설팅", desc
     <div class="pf2-areas">{areas}</div>
   </div></section>
 
+  <section class="pf2-sec" style="padding-top:0"><div class="pf2-w"><ul class="pf2-shots"><li><img src="img/field/suwon.jpg" alt="사회복지사 보수교육 현장 사진" loading="lazy" width="1200" height="800"><b>사회복지사 보수교육</b><span>수원시 평생학습관</span></li><li><img src="img/field/forvia.jpg" alt="포레시아코리아 현장 사진" loading="lazy" width="1200" height="800"><b>포레시아코리아</b><span>책임매니저 리더십 워크숍</span></li><li><img src="img/field/coaching2.jpg" alt="관리자 코칭 리더십 특강 현장 사진" loading="lazy" width="1200" height="800"><b>관리자 코칭 리더십 특강</b><span>제조업 중소기업 관리자 대상</span></li><li><img src="img/field/hyundai.jpg" alt="현대자동차 · 기아 현장 사진" loading="lazy" width="1200" height="800"><b>현대자동차 · 기아</b><span>2025 교육 현장</span></li><li><img src="img/field/coaching.jpg" alt="코칭 리더십 특강 현장 사진" loading="lazy" width="1200" height="800"><b>코칭 리더십 특강</b><span>리더 대상</span></li><li><img src="img/field/ideathon.jpg" alt="경희대 NEXUS 아이디어톤 현장 사진" loading="lazy" width="1200" height="800"><b>경희대 NEXUS 아이디어톤</b><span>대상 수상</span></li></ul></div></section>
+
   <section class="pf2-sec tint" id="career"><div class="pf2-w">
     <div class="pf2-h"><span>02</span><h2>약력</h2></div>
     <div class="pf2-cv">

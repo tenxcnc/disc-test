@@ -243,6 +243,20 @@ CLIENT_HTML = '<div class="clients" aria-label="함께한 기업과 기관">' + 
 LOGOS = [("lotte.png", "롯데"), ("sba.png", "서울경제진흥원"), ("hansei.png", "한세대학교"), ("hyundai.png", "현대자동차"), ("hrdk.png", "한국산업인력공단"), ("cnu.png", "충남대학교"), ("kia.png", "기아"), ("daejeontp.png", "대전테크노파크"), ("khu.png", "경희대학교"), ("kb.png", "KB"), ("sesac.png", "청년취업사관학교 새싹"), ("dhu.png", "대구한의대학교"), ("koreainvestment.png", "한국투자증권"), ("yeongdeungpo.png", "영등포구"), ("bgf.png", "BGF리테일"), ("seocho.png", "서초구"), ("doosan.png", "두산"), ("ytn.png", "YTN"), ("kgeduone.png", "KG에듀원")]  # (파일, 이름). img/logos/ 에 있는 공식 로고만 넣는다. 색을 바꾸지 않는다.
 
 
+SHOTS = [("suwon", "사회복지사 보수교육", "감성코칭을 통한 번아웃 예방과 극복 · 수원시 평생학습관"),
+         ("forvia", "포레시아코리아", "책임매니저 리더십 워크숍"),
+         ("coaching2", "관리자 코칭 리더십 특강", "제조업 중소기업 관리자 대상"),
+         ("hyundai", "현대자동차 · 기아", "2025 교육 현장"),
+         ("coaching", "코칭 리더십 특강", "리더가 통제할수록 조직 역량은 줄어든다"),
+         ("ideathon", "경희대 NEXUS 의료특화 아이디어톤", "대상 수상")]
+SHOTS_TEAM = [("parkms", "박미선 이사", "직무 탐색 강의"), ("lee", "이범석 교수", "코칭 워크숍")]
+
+
+def shots(items=SHOTS, cls=""):
+    return f'<ul class="shots {cls}">' + "".join(
+        f'<li><img src="img/field/{f}.jpg" alt="{t} 현장 사진" loading="lazy" width="1200" height="800"><b>{t}</b><span>{d}</span></li>' for f, t, d in items) + "</ul>"
+
+
 def logo_marquee():
     if not LOGOS:
         return ""
@@ -332,6 +346,11 @@ def build_home():
       </ul>
     </div>
     {logo_marquee()}
+  </section>
+
+  <section class="rail wrap" id="field">
+    <div class="rail-head"><div><h2>강의 현장</h2><p>기업 연수원, 공공 교육장, 대학에서 직접 진행한 교육입니다. 참가자 얼굴은 가렸습니다.</p></div></div>
+    {shots()}
   </section>
 
   <section class="rail wrap" id="people">
@@ -621,6 +640,10 @@ def build_people():
     body += f'''  <section class="rail wrap" id="team">
     <div class="rail-head"><div><h2>강사진</h2></div></div>
     {pro_list()}
+  </section>
+  <section class="rail wrap" id="field">
+    <div class="rail-head"><div><h2>강의 현장</h2></div></div>
+    {shots(SHOTS_TEAM + SHOTS[:1], "c3")}
   </section>
   <section class="rail wrap" id="books">
     <div class="rail-head"><div><h2>도서</h2><p>현장에서 가르치는 내용을 책으로 냈습니다.</p></div></div>

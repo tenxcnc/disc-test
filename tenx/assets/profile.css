@@ -47,6 +47,7 @@
 .pf2-areas li b{display:block;font-size:15.5px;font-weight:700}
 .pf2-areas li span{display:block;font-size:14px;color:var(--ink-2);line-height:1.55;margin-top:2px}
 .pf2-areas time{flex:none;font-size:13px;font-weight:600;color:var(--mut);padding-top:2px;white-space:nowrap}
+.pf2-shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 18px}.pf2-shots img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:16px}.pf2-shots b{display:block;font-size:16px;margin-top:12px}.pf2-shots span{display:block;font-size:14px;color:var(--ink-2);margin-top:2px}
 .pf2-cv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 64px}
 .pf2-cv h3,.pf2-acts h3,.pf2-certs h3,.pf2-clients h3{font-size:14px;font-weight:800;color:var(--ac);letter-spacing:.04em;margin-bottom:14px}
 .pf2-cv ul{border-top:2px solid var(--ink)}
@@ -74,6 +75,7 @@
   .pf2-facts ul{grid-template-columns:1fr 1fr}.pf2-facts li{padding:22px 12px 22px 0;margin-right:12px}.pf2-facts li:nth-child(2n){border-right:0;margin-right:0}
   .pf2-facts li:nth-child(-n+2){border-bottom:1px solid var(--line)}.pf2-facts b{font-size:26px}
   .pf2-sec{padding:60px 0}.pf2-h{margin-bottom:28px}
+  .pf2-shots{grid-template-columns:1fr 1fr;gap:16px 10px}.pf2-shots b{font-size:14.5px}
   .pf2-areas,.pf2-cv{grid-template-columns:1fr}.pf2-cv{gap:34px}.pf2-areas article{padding:22px}
   .pf2-certs{grid-template-columns:1fr 1fr}.pf2-acts{grid-template-columns:1fr;gap:28px}
   .pf2-clients>div{grid-template-columns:1fr;gap:10px}.pf2-clients h3{margin:0}
