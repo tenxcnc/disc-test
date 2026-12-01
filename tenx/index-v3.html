@@ -12,7 +12,7 @@
 <link rel="icon" href="img/favicon.png" type="image/png">
 <link rel="stylesheet" href="assets/v3.css">
 </head>
-<body>
+<body class="home">
 <header class="top">
   <div class="wrap top-in">
     <a class="brand" href="index-v3.html" aria-label="텐엑스 코칭컨설팅 홈"><img src="img/logo-mark-light.png" alt="" width="157" height="89"><b>TENX</b></a>
@@ -60,8 +60,17 @@
     </nav>
   </div>
 
-  <section class="rail wrap" id="free">
-    <div class="rail-head"><div><h2>무료로 먼저 써 보세요</h2><p>부담 없이 시작할 수 있는 것부터 모았습니다.</p></div><a href="free.html">모두 보기 →</a></div>
+  <section class="aud wrap" id="first" aria-label="대상별 안내">
+    <h2>어떤 도움이 필요하신가요?</h2>
+    <div class="who3">
+      <a class="a-corp" href="corporate.html"><small><i></i>회사 교육 담당자</small><b>우리 회사에 맞는 교육을 찾고 있어요</b><p>AI 실무, 리더십, 조직문화 과정을 보고 제안서를 받아 보세요.</p><em>기업교육 보기 →</em></a>
+      <a class="a-coach" href="coaching.html"><small><i></i>코치 · 코치 준비생</small><b>코칭을 더 깊이 배우고 싶어요</b><p>자격 준비, 멘토 코칭, 수퍼비전 클래스를 준비하고 있습니다.</p><em>코칭 보기 →</em></a>
+      <a class="a-career" href="career.html"><small><i></i>취업 준비생 · 이직 준비</small><b>포트폴리오와 면접이 막막해요</b><p>한 사람씩 만나 포트폴리오부터 면접까지 같이 준비합니다.</p><em>취업 · 커리어 보기 →</em></a>
+    </div>
+  </section>
+
+  <section class="rail wrap a-free" id="free">
+    <div class="rail-head"><div><p class="lab"><i></i>무료 자료</p><h2>무료로 먼저 써 보세요</h2><p>부담 없이 시작할 수 있는 것부터 모았습니다.</p></div><a href="free.html">모두 보기 →</a></div>
     <div class="cards ">
       <a class="card" href="../index.html"><span class="thumb sky"><span class="t">3분이면 나오는<br>내 행동 유형</span><span class="badge">무료</span></span><small>온라인 진단</small><h3>DISC 행동유형 진단</h3><p>24문항에 답하면 내 유형과 직장에서의 소통 방식을 바로 보여 줍니다.</p><span class="meta"><span class="free">무료</span><span>3분</span></span></a>
       <a class="card" href="free.html#ai4"><span class="thumb mint"><span class="t">경기도 기업이라면<br>AI 교육 4시간 무료</span><span class="badge">무료</span></span><small>한세대학교 앵커사업단 · 텐엑스 운영</small><h3>재직자 AI 실무교육</h3><p>회의록, 주간 보고처럼 매주 하는 일로 실습합니다. 교재와 수료증을 드립니다.</p><span class="meta"><span class="free">무료</span><span>4시간</span><span>경기도 소재 기업</span></span></a>
@@ -70,8 +79,8 @@
     </div>
   </section>
 
-  <section class="rail wrap" id="corp">
-    <div class="rail-head"><div><h2>회사에서 가장 많이 찾는 교육</h2><p>강사가 회사로 갑니다. 귀사 업무 사례로 교안을 새로 만듭니다.</p></div><a href="corporate.html">기업교육 모두 보기 →</a></div>
+  <section class="rail wrap alt a-corp" id="corp">
+    <div class="rail-head"><div><p class="lab"><i></i>기업교육</p><h2>회사에서 가장 많이 찾는 교육</h2><p>강사가 회사로 갑니다. 귀사 업무 사례로 교안을 새로 만듭니다.</p></div><a href="corporate.html">기업교육 모두 보기 →</a></div>
     <div class="cards ">
       <a class="card" href="tenx-ai/index.html"><span class="thumb sky"><span class="t">하루 만에 끝내는<br>AI 첫걸음</span><img class="who" src="img/p-kwak.jpg" alt="" loading="lazy"></span><small>박세연 · 곽자향</small><h3>비전공자도 그날 업무에 붙이는 AI 기초</h3><p>ChatGPT, Claude, Gemini를 직접 써 봅니다. 인공지능기본법 내용도 다룹니다.</p><span class="meta"><span>출강</span><span>4~8시간</span></span></a>
       <a class="card" href="tenx-ai/index.html"><span class="thumb mint"><span class="t">보고서 · 회의록,<br>AI한테 맡기는 법</span><img class="who" src="img/park.jpg" alt="" loading="lazy"></span><small>박세연</small><h3>AI 업무 생산성 워크숍</h3><p>보고서, 회의록, 이메일, 엑셀 정리를 실습으로 끝냅니다. M365 Copilot 과정도 있습니다.</p><span class="meta"><span>출강</span><span>포레시아코리아 4회</span></span></a>
@@ -80,18 +89,18 @@
     </div>
   </section>
 
-  <section class="rail wrap" id="coach">
-    <div class="rail-head"><div><h2>코치를 위한 심화 클래스</h2><p>이범석 교수와 함께 준비하고 있습니다. 제목과 일정은 바뀔 수 있습니다.</p></div><a href="coaching.html">코칭 모두 보기 →</a></div>
+  <section class="rail wrap a-coach" id="coach">
+    <div class="rail-head"><div><p class="lab"><i></i>코칭</p><h2>코치를 위한 심화 클래스</h2><p>이범석 교수와 함께 준비하고 있습니다. 제목과 일정은 바뀔 수 있습니다.</p></div><a href="coaching.html">코칭 모두 보기 →</a></div>
     <div class="cards ">
-      <a class="card" href="coaching.html#class"><span class="thumb lav"><span class="t">ICF 핵심 역량,<br>내 코칭에 적용하기</span><img class="who" src="img/p-lee.jpg" alt="" loading="lazy"><span class="badge soon">오픈 예정</span></span><small>이범석 교수 · ICF MCC</small><h3>핵심 역량으로 다시 보는 코칭 대화</h3><p>역량 기준이 실제 대화에서 어떻게 들리는지 사례로 짚습니다.</p><span class="meta"><span class="soon">오픈 예정</span><span>온라인</span></span></a>
-      <a class="card" href="coaching.html#class"><span class="thumb sky"><span class="t">내 코칭 녹음으로<br>받는 피드백</span><img class="who" src="img/park.jpg" alt="" loading="lazy"><span class="badge soon">오픈 예정</span></span><small>박세연 · ICF PCC</small><h3>자격 준비를 위한 멘토 코칭</h3><p>코칭 녹음을 함께 듣고 역량 기준에 맞춰 무엇을 고칠지 알려 드립니다.</p><span class="meta"><span class="soon">오픈 예정</span><span>1:1 · 그룹</span></span></a>
-      <a class="card" href="coaching.html#class"><span class="thumb mint"><span class="t">코칭 수퍼비전,<br>처음 받아 보기</span><span class="badge soon">오픈 예정</span></span><small>이범석 교수 · 박세연</small><h3>활동 중인 코치를 위한 수퍼비전</h3><p>혼자 풀기 어려웠던 사례를 함께 돌아봅니다.</p><span class="meta"><span class="soon">오픈 예정</span><span>소그룹</span></span></a>
+      <a class="card" href="coaching.html#class"><span class="thumb lav"><span class="t">ICF 핵심 역량,<br>내 코칭에 적용하기</span><img class="who" src="img/p-lee.jpg" alt="" loading="lazy"><span class="badge soon">오픈 예정</span></span><small>이범석 교수 · ICF MCC</small><h3>핵심 역량으로 다시 보는 코칭 대화</h3><p>역량 기준이 실제 대화에서 어떻게 들리는지 사례로 짚습니다.</p><span class="meta"><span class="soon">오픈 예정</span><span>ICF 핵심 역량 기준</span><span>온라인</span></span></a>
+      <a class="card" href="coaching.html#class"><span class="thumb sky"><span class="t">내 코칭 녹음으로<br>받는 피드백</span><img class="who" src="img/park.jpg" alt="" loading="lazy"><span class="badge soon">오픈 예정</span></span><small>박세연 · ICF PCC</small><h3>자격 준비를 위한 멘토 코칭</h3><p>코칭 녹음을 함께 듣고 역량 기준에 맞춰 무엇을 고칠지 알려 드립니다.</p><span class="meta"><span class="soon">오픈 예정</span><span>ICF 자격 준비</span><span>1:1 · 그룹</span></span></a>
+      <a class="card" href="coaching.html#class"><span class="thumb mint"><span class="t">코칭 수퍼비전,<br>처음 받아 보기</span><span class="badge soon">오픈 예정</span></span><small>이범석 교수 · 박세연</small><h3>활동 중인 코치를 위한 수퍼비전</h3><p>혼자 풀기 어려웠던 사례를 함께 돌아봅니다.</p><span class="meta"><span class="soon">오픈 예정</span><span>활동 코치 대상</span><span>소그룹</span></span></a>
       <a class="card" href="coaching.html#one"><span class="thumb peach"><span class="t">리더에게 필요한<br>일대일 코칭</span></span><small>박세연 · ICF PCC</small><h3>리더십 · 비즈니스 코칭</h3><p>CEO, 임원, 팀장이 스스로 답을 찾도록 돕습니다. 지금 신청할 수 있습니다.</p><span class="meta"><span>1:1</span><span>상담 후 진행</span></span></a>
     </div>
   </section>
 
-  <section class="rail wrap" id="career">
-    <div class="rail-head"><div><h2>취업 준비, 혼자 하지 마세요</h2><p>IT 직무 취업과 전환을 한 사람씩 만나 준비합니다.</p></div><a href="career.html">취업 · 커리어 모두 보기 →</a></div>
+  <section class="rail wrap alt a-career" id="career">
+    <div class="rail-head"><div><p class="lab"><i></i>취업 · 커리어</p><h2>취업 준비, 혼자 하지 마세요</h2><p>IT 직무 취업과 전환을 한 사람씩 만나 준비합니다.</p></div><a href="career.html">취업 · 커리어 모두 보기 →</a></div>
     <div class="cards ">
       <a class="card" href="career.html#portfolio"><span class="thumb sky"><span class="t">끝까지 읽히는<br>포트폴리오</span><img class="who" src="img/park.jpg" alt="" loading="lazy"></span><small>박세연</small><h3>1:1 포트폴리오 컨설팅</h3><p>프로젝트를 문제, 내 역할, 과정, 결과 순서로 다시 씁니다. 개발 · 데이터 · AI 기획 · 마케팅.</p><span class="meta"><span>1:1</span><span>부트캠프 150명 컨설팅</span></span></a>
       <a class="card" href="career.html#consult"><span class="thumb mint"><span class="t">IT 직무로<br>옮기고 싶을 때</span></span><small>박세연</small><h3>1:1 커리어 컨설팅</h3><p>진로 설정부터 기업 분석, 이력서, 자기소개서까지 순서대로 준비합니다.</p><span class="meta"><span>1:1</span><span>청년취업사관학교 전담</span></span></a>
@@ -100,8 +109,8 @@
     </div>
   </section>
 
-  <section class="rail wrap" id="make">
-    <div class="rail-head"><div><h2>만들어 드립니다</h2><p>교육에서 끝내지 않고 결과물까지 만듭니다.</p></div><a href="make.html">제작 모두 보기 →</a></div>
+  <section class="rail wrap a-make" id="make">
+    <div class="rail-head"><div><p class="lab"><i></i>제작</p><h2>만들어 드립니다</h2><p>교육에서 끝내지 않고 결과물까지 만듭니다.</p></div><a href="make.html">제작 모두 보기 →</a></div>
     <div class="cards ">
       <a class="card" href="make.html#profile"><span class="thumb peach"><img src="img/seocho/collage.jpg" alt="" loading="lazy"></span><small>인터뷰 · 원고 · 디자인</small><h3>회사소개서 제작</h3><p>서초구 기업 열 곳의 소개서를 인터뷰부터 인쇄 파일까지 만들었습니다. 눌러서 미리 볼 수 있습니다.</p><span class="meta"><span>서초구 10곳</span><span class="free">미리보기</span></span></a>
       <a class="card" href="make.html#web"><span class="thumb sky"><span class="t">문의가 들어오는<br>홈페이지</span></span><small>기획 · 문구 · 디자인</small><h3>홈페이지 · 랜딩페이지 제작</h3><p>소개 페이지, 과정 상세페이지, 문의 접수 폼까지 만듭니다.</p><span class="meta"><span>문의 폼 연동</span></span></a>
@@ -113,7 +122,7 @@
   <section class="band sky">
     <div class="wrap">
       <h2>한 번 한 곳이 다시 찾습니다</h2>
-      <p class="sub">숫자는 모두 실제로 진행한 일입니다.</p>
+      <p class="sub">숫자는 모두 실제로 진행한 일입니다. 2026년 12월 기준.</p>
       <ul class="facts">
         <li><b>포레시아코리아,<br><i>올해 네 번</i></b><p>6월 팀장, 8월 책임매니저, 10월 G1·G2 매니저, 11월 G3 책임매니저. 같은 주제로 직급을 넓혀 가며 진행했습니다.</p></li>
         <li><b>청년취업사관학교,<br><i>2022년부터 전담</i></b><p>금천캠퍼스 1~6기, 성북캠퍼스 1~5기. 헬스케어 서비스기획자 부트캠프 교육생 150명을 1:1로 만났습니다.</p></li>
@@ -123,17 +132,8 @@
     </div>
   </section>
 
-  <section class="rail wrap" id="first">
-    <div class="rail-head"><div><h2>텐엑스가 처음이라면</h2><p>어디서부터 볼지 모르겠다면 여기서 고르세요.</p></div></div>
-    <div class="guide">
-      <a href="corporate.html"><small>회사 교육 담당자</small><b>우리 회사에 맞는 교육을 찾고 있어요</b><p>AI 실무, 리더십, 조직문화 과정을 보고 제안서를 받아 보세요.</p><em>기업교육 보기 →</em></a>
-      <a href="coaching.html"><small>코치 · 코치 준비생</small><b>코칭을 더 깊이 배우고 싶어요</b><p>자격 준비, 멘토 코칭, 수퍼비전 클래스를 준비하고 있습니다.</p><em>코칭 보기 →</em></a>
-      <a href="career.html"><small>취업 준비생 · 이직 준비</small><b>포트폴리오와 면접이 막막해요</b><p>한 사람씩 만나 포트폴리오부터 면접까지 같이 준비합니다.</p><em>취업 · 커리어 보기 →</em></a>
-    </div>
-  </section>
-
-  <section class="rail wrap" id="people">
-    <div class="rail-head"><div><h2>가르치는 사람들</h2><p>주제마다 그 분야에서 일해 온 사람이 맡습니다.</p></div><a href="people.html">강사 · 도서 모두 보기 →</a></div>
+  <section class="rail wrap a-people" id="people">
+    <div class="rail-head"><div><p class="lab"><i></i>강사진</p><h2>누가 가르치나요?</h2><p>주제마다 그 분야에서 일해 온 사람이 맡습니다.</p></div><a href="people.html">강사 · 도서 모두 보기 →</a></div>
     <div class="lead">
       <img src="img/park.jpg" alt="박세연 대표" width="640" height="800">
       <div>

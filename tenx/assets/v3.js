@@ -36,6 +36,15 @@
     vImg.addEventListener('touchend',function(e){if(vx===null)return;var d=e.changedTouches[0].clientX-vx;vx=null;if(Math.abs(d)>40)show(pi+(d<0?1:-1))});
   }
 
+  // 탭 : 고른 구역만 보여 준다
+  var tabs=document.getElementById('tabs');
+  if(tabs){
+    var tb=[].slice.call(tabs.querySelectorAll('button'));
+    function pick(t){tb.forEach(function(b){var on=b.dataset.t===t;b.setAttribute('aria-selected',on);var sec=document.getElementById(b.dataset.t);if(sec)sec.hidden=!on})}
+    tb.forEach(function(b){b.addEventListener('click',function(){pick(b.dataset.t)})});
+    var h=location.hash.slice(1);pick(tb.some(function(b){return b.dataset.t===h})?h:tb[0].dataset.t);
+  }
+
   // 휴대폰 메뉴
   var mb=document.getElementById('menuBtn'),nav=document.getElementById('nav');
   if(mb&&nav){

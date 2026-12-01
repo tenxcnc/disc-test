@@ -116,16 +116,46 @@ h1,h2,h3{font-weight:800;line-height:1.3;letter-spacing:-.03em}
 .dots .num{font-size:12.5px;font-weight:600;color:var(--ink-2);margin-left:6px;font-variant-numeric:tabular-nums}
 
 /* 분류 */
-.cats{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;padding-block:28px 6px}
+.cats{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;padding-block:28px 14px}
 .cats a{display:flex;flex-direction:column;align-items:center;gap:9px;text-decoration:none;font-size:14px;font-weight:600;text-align:center;line-height:1.35;padding:6px 2px}
 .cats i{display:grid;place-items:center;width:58px;height:58px;border-radius:18px;background:var(--soft);font-style:normal;font-weight:800;font-size:15px;color:var(--ink);transition:background .15s,color .15s}
 .cats a:hover i,.cats .hot i{background:var(--blue-soft);color:var(--blue)}
 
 /* 진열 줄 */
-.rail{padding-block:46px 0}
-.rail-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px}
-.rail-head h2{font-size:23px}
-.rail-head p{font-size:14.5px;color:var(--ink-3);margin-top:4px}
+/* 구역 : 흰색과 옅은 회색을 번갈아 깔고, 넉넉히 띄운다 */
+.rail{padding-block:78px}
+.rail.alt{background:var(--soft);box-shadow:0 0 0 100vmax var(--soft);clip-path:inset(0 -100vmax)}
+.rail.alt .thumb{background:#fff}
+.rail.alt .thumb.sky{background:var(--t-sky)}
+.rail.alt .people li,.rail.alt .steps li,.rail.alt .quals li,.rail.alt .lead{background:#fff}
+.rail.alt .cv,.rail.alt .pf-btn{background:#fff}
+:root{--a-corp:#3D6BEF;--a-coach:#7A5AF8;--a-career:#1E9E6A;--a-make:#E8792B;--a-free:#3D6BEF;--a-people:#56627A}
+.lab{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--ink-2);margin:0 0 8px}
+.rail-head .lab{font-size:14px;color:var(--ink-2);margin-top:0}
+.lab i,.who3 small i{width:9px;height:9px;border-radius:50%;background:var(--blue);flex:none}
+.a-corp .lab i,.who3 .a-corp i{background:var(--a-corp)}.a-coach .lab i,.who3 .a-coach i{background:var(--a-coach)}
+.a-career .lab i,.who3 .a-career i{background:var(--a-career)}.a-make .lab i{background:var(--a-make)}.a-people .lab i{background:var(--a-people)}
+body.a-corp .rail-head h2::before,body.a-coach .rail-head h2::before,body.a-career .rail-head h2::before,body.a-make .rail-head h2::before,body.a-people .rail-head h2::before,body.a-free .rail-head h2::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:10px;vertical-align:.12em;background:var(--blue)}
+body.a-coach .rail-head h2::before{background:var(--a-coach)}body.a-career .rail-head h2::before{background:var(--a-career)}
+body.a-make .rail-head h2::before{background:var(--a-make)}body.a-people .rail-head h2::before{background:var(--a-people)}
+/* 대상별 3갈래 */
+.aud{padding-block:26px 64px}
+.aud h2{font-size:22px;margin-bottom:16px}
+.who3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.who3 a{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:var(--r);padding:24px 22px;text-decoration:none;background:#fff}
+.who3 .a-corp{border-top-color:var(--a-corp)}.who3 .a-coach{border-top-color:var(--a-coach)}.who3 .a-career{border-top-color:var(--a-career)}
+.who3 a:hover{box-shadow:0 8px 24px rgba(27,42,70,.08)}
+.who3 small{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--ink-2)}
+.who3 b{font-size:20px;font-weight:800;line-height:1.4}
+.who3 p{font-size:14.5px;color:var(--ink-2)}
+.who3 em{font-style:normal;font-size:14.5px;font-weight:700;color:var(--blue);margin-top:auto;padding-top:8px}
+/* 탭 */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;padding-block:28px 0}
+.tabs button{min-height:44px;padding:0 18px;border:1px solid var(--line-2);border-radius:999px;background:#fff;font:700 15px/1 var(--font);color:var(--ink-2);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.rail-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:26px}
+.rail-head h2{font-size:30px}
+.rail-head p{font-size:15.5px;color:var(--ink-3);margin-top:6px}
 .rail-head a{flex:none;font-size:14.5px;font-weight:600;color:var(--blue);text-decoration:none;padding-block:12px}
 .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 18px}
 .cards.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -151,9 +181,9 @@ h1,h2,h3{font-weight:800;line-height:1.3;letter-spacing:-.03em}
 .price small{font-size:13px;font-weight:500;color:var(--ink-3);margin:0 0 0 6px}
 
 /* 옅은 띠 */
-.band{background:var(--soft);margin-top:56px;padding-block:50px}
+.band{background:var(--soft);margin-top:0;padding-block:78px}
 .band.sky{background:var(--t-sky)}
-.band h2{font-size:24px}
+.band h2{font-size:30px}
 .band .sub{color:var(--ink-2);font-size:15px;margin-top:6px}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
 .facts li{background:#fff;border-radius:var(--r);padding:24px 22px}
@@ -196,7 +226,7 @@ h1,h2,h3{font-weight:800;line-height:1.3;letter-spacing:-.03em}
 .page-head .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:s}
 .steps li{counter-increment:s;border:1px solid var(--line);border-radius:var(--r);padding:20px}
-.steps li::before{content:counter(s) "단계";font-size:13px;font-weight:700;color:var(--blue)}
+.steps li::before{content:"STEP 0" counter(s);font-size:12.5px;font-weight:800;letter-spacing:.06em;color:var(--blue)}
 .steps b{display:block;font-size:17.5px;margin-top:6px}
 .steps p{font-size:14.5px;color:var(--ink-2);margin-top:6px}
 .list{border-top:1px solid var(--line-2)}
@@ -253,7 +283,9 @@ h1,h2,h3{font-weight:800;line-height:1.3;letter-spacing:-.03em}
 .works p{font-size:13.5px;color:var(--ink-2);margin-top:5px;line-height:1.5}
 
 /* 문의 */
-.ask{background:var(--soft);margin-top:60px;padding-block:52px}
+.ask{background:var(--ink);color:#fff;margin-top:0;padding-block:72px}
+.ask .sub{color:#B9C3D6!important}
+.ask-grid a,.ask-grid div{color:var(--ink)}
 .ask h2{font-size:26px}
 .ask .sub{color:var(--ink-2);margin-top:6px}
 .ask-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
@@ -308,13 +340,17 @@ footer{border-top:1px solid var(--line);font-size:13.5px;color:var(--ink-3);marg
   .cats{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 4px;padding-block:22px 0}
   .cats a{font-size:13px}
   .cats i{width:52px;height:52px}
-  .rail{padding-block:36px 0}
-  .rail-head h2{font-size:20px}
+  .rail{padding-block:52px}
+  .rail-head h2{font-size:23px}
+  .rail-head{margin-bottom:18px}
+  .aud{padding-block:18px 44px}.aud h2{font-size:19px}.who3{grid-template-columns:1fr;gap:10px}.who3 a{padding:18px}.who3 b{font-size:17.5px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tabs button{flex:none}
   .cards,.cards.c3{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px;scrollbar-width:none;padding-bottom:4px}
   .cards::-webkit-scrollbar{display:none}
   .card{flex:0 0 70%;scroll-snap-align:start}
   .cards.stack{display:grid;grid-template-columns:1fr;margin-inline:0;padding-inline:0;overflow:visible}
-  .band{padding-block:40px;margin-top:44px}
+  .band{padding-block:52px;margin-top:0}
+  .band h2{font-size:23px}
   .facts,.guide,.ask-grid,.two,.quals{grid-template-columns:1fr}
   .facts b{font-size:19px}
   .people{grid-template-columns:1fr}
@@ -330,7 +366,7 @@ footer{border-top:1px solid var(--line);font-size:13.5px;color:var(--ink-3);marg
   .page-head .wrap{padding-block:30px 34px}
   .page-head p{font-size:15.5px}
   .page-head .btns .btn{flex:1 1 100%}
-  .ask{padding-block:40px;margin-top:44px}
+  .ask{padding-block:52px;margin-top:0}
   .ask h2{font-size:22px}
   body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
   .mbar{display:grid;grid-template-columns:1fr 2fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:19;padding:8px max(12px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));background:#fff;border-top:1px solid var(--line);transition:transform .2s ease}

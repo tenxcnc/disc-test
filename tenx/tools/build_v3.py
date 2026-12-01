@@ -34,7 +34,35 @@ def face(name, cls=""):
     return f'<span class="ini" aria-hidden="true">{name[0]}</span>'
 
 
+HOME_LABS = {"free": ("free", "무료 자료"), "corp": ("corp", "기업교육"), "coach": ("coach", "코칭"),
+             "career": ("career", "취업 · 커리어"), "make": ("make", "제작"), "people": ("people", "강사진")}
+AREA = {"corporate.html": "corp", "coaching.html": "coach", "career.html": "career", "make.html": "make",
+        "people.html": "people", "free.html": "free"}
+
+
+def dress(body, home):
+    """구역(rail)을 흰색과 옅은 회색으로 번갈아 깔고, 홈에서는 구역 머리에 영역 라벨을 붙인다."""
+    import re
+    out, i = [], 0
+    for part in re.split(r'(<section class="(?:rail wrap|band[^"]*)"[^>]*>)', body):
+        if part.startswith('<section class="band'):
+            i = 0
+        elif part.startswith('<section class="rail wrap"'):
+            m = re.search(r'id="([^"]+)"', part)
+            lab = HOME_LABS.get(m.group(1)) if (home and m) else None
+            part = part.replace('class="rail wrap"', 'class="rail wrap%s%s"' % (" alt" if i % 2 else "", " a-" + lab[0] if lab else ""))
+            if lab:
+                part += "<!--lab:%s-->" % lab[1]
+            i += 1
+        out.append(part)
+    body = "".join(out)
+    body = re.sub(r'<!--lab:([^>]+)-->(\s*<div class="rail-head"><div>)', r'\2<p class="lab"><i></i>\1</p>', body)
+    return re.sub(r'<!--lab:[^>]+-->', '', body)
+
+
 def page(fname, title, desc, body, current=""):
+    body = dress(body, fname == "index-v3.html")
+    area = AREA.get(current, "")
     nav = "".join(
         f'<a href="{h}"{" class=\"free\"" if h == "free.html" else ""}{" aria-current=\"page\"" if h == current else ""}>{t}</a>'
         for h, t in NAV)
@@ -52,7 +80,7 @@ def page(fname, title, desc, body, current=""):
 <link rel="icon" href="img/favicon.png" type="image/png">
 <link rel="stylesheet" href="assets/v3.css">
 </head>
-<body>
+<body class="{("a-" + area) if area else "home"}">
 <header class="top">
   <div class="wrap top-in">
     <a class="brand" href="index-v3.html" aria-label="텐엑스 코칭컨설팅 홈"><img src="img/logo-mark-light.png" alt="" width="157" height="89"><b>TENX</b></a>
@@ -123,9 +151,9 @@ CORP = [
     card("tenx-biz/index.html", "lav", "신입사원,<br>빨리 자리 잡게", "박세연", "신입사원 온보딩 과정", "자기 이해, 협업 도구, AI 활용까지. 일하는 방식에 빨리 적응하도록 돕습니다.", [("출강", ""), ("신입 · 주니어", "")]),
 ]
 COACH = [
-    card("coaching.html#class", "lav", "ICF 핵심 역량,<br>내 코칭에 적용하기", "이범석 교수 · ICF MCC", "핵심 역량으로 다시 보는 코칭 대화", "역량 기준이 실제 대화에서 어떻게 들리는지 사례로 짚습니다.", [S_, ("온라인", "")], badge="오픈 예정", who="이범석"),
-    card("coaching.html#class", "sky", "내 코칭 녹음으로<br>받는 피드백", "박세연 · ICF PCC", "자격 준비를 위한 멘토 코칭", "코칭 녹음을 함께 듣고 역량 기준에 맞춰 무엇을 고칠지 알려 드립니다.", [S_, ("1:1 · 그룹", "")], badge="오픈 예정", who="박세연"),
-    card("coaching.html#class", "mint", "코칭 수퍼비전,<br>처음 받아 보기", "이범석 교수 · 박세연", "활동 중인 코치를 위한 수퍼비전", "혼자 풀기 어려웠던 사례를 함께 돌아봅니다.", [S_, ("소그룹", "")], badge="오픈 예정"),
+    card("coaching.html#class", "lav", "ICF 핵심 역량,<br>내 코칭에 적용하기", "이범석 교수 · ICF MCC", "핵심 역량으로 다시 보는 코칭 대화", "역량 기준이 실제 대화에서 어떻게 들리는지 사례로 짚습니다.", [S_, ("ICF 핵심 역량 기준", ""), ("온라인", "")], badge="오픈 예정", who="이범석"),
+    card("coaching.html#class", "sky", "내 코칭 녹음으로<br>받는 피드백", "박세연 · ICF PCC", "자격 준비를 위한 멘토 코칭", "코칭 녹음을 함께 듣고 역량 기준에 맞춰 무엇을 고칠지 알려 드립니다.", [S_, ("ICF 자격 준비", ""), ("1:1 · 그룹", "")], badge="오픈 예정", who="박세연"),
+    card("coaching.html#class", "mint", "코칭 수퍼비전,<br>처음 받아 보기", "이범석 교수 · 박세연", "활동 중인 코치를 위한 수퍼비전", "혼자 풀기 어려웠던 사례를 함께 돌아봅니다.", [S_, ("활동 코치 대상", ""), ("소그룹", "")], badge="오픈 예정"),
     card("coaching.html#one", "peach", "리더에게 필요한<br>일대일 코칭", "박세연 · ICF PCC", "리더십 · 비즈니스 코칭", "CEO, 임원, 팀장이 스스로 답을 찾도록 돕습니다. 지금 신청할 수 있습니다.", [("1:1", ""), ("상담 후 진행", "")]),
 ]
 CAREER = [
@@ -228,6 +256,15 @@ def build_home():
     </nav>
   </div>
 
+  <section class="aud wrap" id="first" aria-label="대상별 안내">
+    <h2>어떤 도움이 필요하신가요?</h2>
+    <div class="who3">
+      <a class="a-corp" href="corporate.html"><small><i></i>회사 교육 담당자</small><b>우리 회사에 맞는 교육을 찾고 있어요</b><p>AI 실무, 리더십, 조직문화 과정을 보고 제안서를 받아 보세요.</p><em>기업교육 보기 →</em></a>
+      <a class="a-coach" href="coaching.html"><small><i></i>코치 · 코치 준비생</small><b>코칭을 더 깊이 배우고 싶어요</b><p>자격 준비, 멘토 코칭, 수퍼비전 클래스를 준비하고 있습니다.</p><em>코칭 보기 →</em></a>
+      <a class="a-career" href="career.html"><small><i></i>취업 준비생 · 이직 준비</small><b>포트폴리오와 면접이 막막해요</b><p>한 사람씩 만나 포트폴리오부터 면접까지 같이 준비합니다.</p><em>취업 · 커리어 보기 →</em></a>
+    </div>
+  </section>
+
 {rail("free", "무료로 먼저 써 보세요", "부담 없이 시작할 수 있는 것부터 모았습니다.", FREE, ("free.html", "모두 보기"))}
 {rail("corp", "회사에서 가장 많이 찾는 교육", "강사가 회사로 갑니다. 귀사 업무 사례로 교안을 새로 만듭니다.", CORP[:4], ("corporate.html", "기업교육 모두 보기"))}
 {rail("coach", "코치를 위한 심화 클래스", "이범석 교수와 함께 준비하고 있습니다. 제목과 일정은 바뀔 수 있습니다.", COACH, ("coaching.html", "코칭 모두 보기"))}
@@ -236,7 +273,7 @@ def build_home():
   <section class="band sky">
     <div class="wrap">
       <h2>한 번 한 곳이 다시 찾습니다</h2>
-      <p class="sub">숫자는 모두 실제로 진행한 일입니다.</p>
+      <p class="sub">숫자는 모두 실제로 진행한 일입니다. 2026년 12월 기준.</p>
       <ul class="facts">
         <li><b>포레시아코리아,<br><i>올해 네 번</i></b><p>6월 팀장, 8월 책임매니저, 10월 G1·G2 매니저, 11월 G3 책임매니저. 같은 주제로 직급을 넓혀 가며 진행했습니다.</p></li>
         <li><b>청년취업사관학교,<br><i>2022년부터 전담</i></b><p>금천캠퍼스 1~6기, 성북캠퍼스 1~5기. 헬스케어 서비스기획자 부트캠프 교육생 150명을 1:1로 만났습니다.</p></li>
@@ -246,17 +283,8 @@ def build_home():
     </div>
   </section>
 
-  <section class="rail wrap" id="first">
-    <div class="rail-head"><div><h2>텐엑스가 처음이라면</h2><p>어디서부터 볼지 모르겠다면 여기서 고르세요.</p></div></div>
-    <div class="guide">
-      <a href="corporate.html"><small>회사 교육 담당자</small><b>우리 회사에 맞는 교육을 찾고 있어요</b><p>AI 실무, 리더십, 조직문화 과정을 보고 제안서를 받아 보세요.</p><em>기업교육 보기 →</em></a>
-      <a href="coaching.html"><small>코치 · 코치 준비생</small><b>코칭을 더 깊이 배우고 싶어요</b><p>자격 준비, 멘토 코칭, 수퍼비전 클래스를 준비하고 있습니다.</p><em>코칭 보기 →</em></a>
-      <a href="career.html"><small>취업 준비생 · 이직 준비</small><b>포트폴리오와 면접이 막막해요</b><p>한 사람씩 만나 포트폴리오부터 면접까지 같이 준비합니다.</p><em>취업 · 커리어 보기 →</em></a>
-    </div>
-  </section>
-
   <section class="rail wrap" id="people">
-    <div class="rail-head"><div><h2>가르치는 사람들</h2><p>주제마다 그 분야에서 일해 온 사람이 맡습니다.</p></div><a href="people.html">강사 · 도서 모두 보기 →</a></div>
+    <div class="rail-head"><div><h2>누가 가르치나요?</h2><p>주제마다 그 분야에서 일해 온 사람이 맡습니다.</p></div><a href="people.html">강사 · 도서 모두 보기 →</a></div>
     {LEAD}
     {people_list(TEAM[:4])}
   </section>
@@ -274,10 +302,10 @@ def head(tone, crumb, h1, p, btns):
 def build_corporate():
     body = head("sky", "기업교육", "회사로 찾아가서,<br>귀사 업무로 가르칩니다", "기성 과정을 그대로 가져오지 않습니다. 사전 설문으로 참가자를 먼저 파악하고 교안과 실습 자료를 새로 만듭니다.",
                 [("tenx-ai/index.html", "AI 교육 문의하기", "btn-blue"), ("tenx-biz/index.html", "기업교육 문의하기", "btn-line")])
-    body += rail("ai", "AI 실무 교육", "배운 그날부터 업무에 쓰도록 실습 위주로 진행합니다.", CORP[:4], ("tenx-ai/index.html", "AI 교육 문의"))
-    body += rail("lead", "리더십 · 조직", "팀장과 승진자, 신입사원을 위한 과정입니다.", CORP[4:], ("tenx-biz/index.html", "기업교육 문의"))
+    body += rail("ai", "배운 그날부터 업무에 쓰는 AI 교육", "강의는 짧게, 직접 해 보는 시간은 길게 잡습니다.", CORP[:4], ("tenx-ai/index.html", "AI 교육 문의"))
+    body += rail("lead", "팀장과 신입사원을 위한 과정", "리더십, 소통, 조직문화, 온보딩을 다룹니다.", CORP[4:], ("tenx-biz/index.html", "기업교육 문의"))
     body += f'''  <section class="rail wrap" id="how">
-    <div class="rail-head"><div><h2>이렇게 진행합니다</h2><p>문의부터 결과 보고까지 네 단계입니다.</p></div></div>
+    <div class="rail-head"><div><h2>교육은 어떻게 진행되나요?</h2><p>문의부터 결과 보고까지 네 단계입니다.</p></div></div>
     <ol class="steps">
       <li><b>진단</b><p>사전 설문과 담당자 인터뷰로 참가자의 직무와 지금 겪는 과제를 파악합니다.</p></li>
       <li><b>설계</b><p>귀사 업무 사례를 넣어 커리큘럼과 교안, 실습 자료를 새로 만듭니다.</p></li>
@@ -285,15 +313,16 @@ def build_corporate():
       <li><b>결과 보고</b><p>교육 전후 설문을 비교한 보고서로 변화를 확인하고 다음 단계를 제안합니다.</p></li>
     </ol>
   </section>
-  <section class="rail wrap" id="scene">
-    <div class="rail-head"><div><h2>현장은 이렇습니다</h2><p>참가자 얼굴은 가렸습니다.</p></div></div>
-    <div class="two">
-      <figure class="shot"><img src="{SCENE["corp"]}" alt="노트북을 펴고 조별로 실습하는 기업 워크숍 현장" loading="lazy"><figcaption>기업 워크숍. 조별로 앉아 자기 업무로 실습합니다.</figcaption></figure>
-      <figure class="shot"><img src="{SCENE["camp"]}" alt="참가자가 앞에 나와 발표하는 대학 캠프 현장" loading="lazy"><figcaption>대학 캠프. 만든 결과를 직접 발표합니다.</figcaption></figure>
+  <section class="rail wrap" id="case">
+    <div class="rail-head"><div><h2>최근에 진행한 프로젝트</h2><p>현장 사진의 참가자 얼굴은 가렸습니다.</p></div></div>
+    <div class="cards c3 stack">
+      {card("tenx-ai/index.html", "", "", "포레시아코리아 · 2026", "직급별 AI 실무 활용 워크숍", "팀장, 책임매니저, 매니저로 대상을 넓혀 가며 네 번 진행했습니다. 사전 설문으로 수준을 확인하고 자기 업무로 실습했습니다.", [("기업 출강", ""), ("4회", "")], img=SCENE["corp"])}
+      {card("#ask", "", "", "대구한의대학교 · 2026", "아이디어에서 발표까지 캠프", "아이디어를 정리하고 시제품을 만들어 직접 발표하는 과정을 함께했습니다.", [("대학 · 공공", ""), ("캠프", "")], img=SCENE["camp"])}
+      {card("make.html#profile", "", "", "서초구 양성평등기금 사업 · 2026", "기업 열 곳의 회사소개서", "대표를 한 분씩 인터뷰해 업체별 소개서를 만들고 한 권으로 묶었습니다.", [("제작", ""), ("10곳", "")], img="img/seocho/collage.jpg")}
     </div>
   </section>
   <section class="rail wrap" id="record">
-    <div class="rail-head"><div><h2>최근에 한 일</h2><p>대기업, 공공기관, 대학에서 진행했습니다.</p></div></div>
+    <div class="rail-head"><div><h2>어디에서 진행했나요?</h2><p>대기업, 공공기관, 대학에서 진행했습니다.</p></div></div>
     <ul class="list">
       <li><time>2026</time><b>포레시아코리아</b><span>팀장 · 책임매니저 · G1·G2 매니저 AI 실무 활용 워크숍 (6 · 8 · 10 · 11월)</span></li>
       <li><time>2026</time><b>롯데그룹 인재개발원</b><span>GL 공통과정 (의사소통 · 협업 · 혁신), 사내강사 양성</span></li>
@@ -314,9 +343,15 @@ def build_corporate():
 def build_coaching():
     body = head("lav", "코칭", "코치가 코치에게 배우는<br>심화 클래스", "자격을 준비하는 분, 이미 활동하는 분 모두를 위한 과정을 이범석 교수와 함께 준비하고 있습니다. 리더를 위한 1:1 코칭은 지금 신청할 수 있습니다.",
                 [("#ask", "오픈 알림 신청하기", "btn-blue"), ("#one", "1:1 코칭 보기", "btn-line")])
-    body += rail("class", "곧 열리는 클래스", "제목과 일정, 가격은 준비 중이며 바뀔 수 있습니다.", COACH[:3], ("#ask", "오픈 알림 신청"))
+    body += '''  <div class="tabs wrap" id="tabs" role="tablist" aria-label="코칭 프로그램">
+    <button type="button" role="tab" data-t="class" aria-selected="true">곧 열리는 클래스</button>
+    <button type="button" role="tab" data-t="one" aria-selected="false">지금 신청할 수 있는 코칭</button>
+    <button type="button" role="tab" data-t="ladder" aria-selected="false">여는 순서</button>
+  </div>
+'''
+    body += rail("class", "코치를 위한 심화 클래스", "제목과 일정, 시간, 가격은 준비 중이며 바뀔 수 있습니다.", COACH[:3], ("#ask", "오픈 알림 신청"), "c3")
     body += f'''  <section class="rail wrap" id="ladder">
-    <div class="rail-head"><div><h2>이렇게 열 예정입니다</h2><p>부담 없는 것부터 차례로 엽니다.</p></div></div>
+    <div class="rail-head"><div><h2>어떤 순서로 열리나요?</h2><p>부담 없는 것부터 차례로 엽니다.</p></div></div>
     <ol class="steps">
       <li><b>입문 강의</b><p>30~40분짜리 짧은 강의를 무료 또는 990원으로 먼저 올립니다.</p></li>
       <li><b>무료 라이브 특강</b><p>본 과정을 열기 전에 실시간 특강으로 내용을 미리 보여 드립니다.</p></li>
@@ -334,7 +369,7 @@ def build_coaching():
     </div>
   </section>
   <section class="rail wrap" id="qual">
-    <div class="rail-head"><div><h2>가르치는 사람의 자격</h2><p>대표 코치 박세연의 자격입니다.</p></div></div>
+    <div class="rail-head"><div><h2>가르치는 사람은 어떤 자격을 갖고 있나요?</h2><p>대표 코치 박세연의 자격입니다.</p></div></div>
     <ul class="quals">
       <li><small>국제코칭연맹 ICF</small><b>PCC</b><p>코치 교육 125시간 이상, 코칭 실습 500시간 이상을 채우고 평가와 시험을 통과한 코치에게 주는 국제 자격입니다.</p><span>보유 · 2027년 11월까지 유효</span></li>
       <li><small>유럽멘토링코칭협회 EMCC Global</small><b>Senior Practitioner</b><p>코치와 멘토의 실무 수준을 심사하는 개인 인증(EIA) 네 단계 중 세 번째입니다.</p><span>보유</span></li>
@@ -374,7 +409,7 @@ def build_career():
 '''
     body += rail("consult", "함께 준비할 수 있는 것", "필요한 것만 골라서 신청할 수 있습니다.", CAREER, ("#ask", "컨설팅 문의"))
     body += '''  <section class="rail wrap" id="how">
-    <div class="rail-head"><div><h2>이렇게 진행합니다</h2></div></div>
+    <div class="rail-head"><div><h2>컨설팅은 어떻게 진행되나요?</h2></div></div>
     <ol class="steps">
       <li><b>자료 보내기</b><p>지금 가진 포트폴리오와 이력서, 지원하려는 공고를 보내 주세요.</p></li>
       <li><b>1:1 상담</b><p>무엇을 앞에 두고 무엇을 뺄지 함께 정합니다.</p></li>
@@ -384,7 +419,8 @@ def build_career():
   </section>
   <section class="band">
     <div class="wrap">
-      <h2>이런 곳에서 취업 준비생을 만났습니다</h2>
+      <h2>어디에서 취업 준비생을 만났나요?</h2>
+      <p class="sub">2026년 12월 기준.</p>
       <ul class="facts">
         <li><b>청년취업사관학교<br><i>금천 1~6기 · 성북 1~5기</i></b><p>SW · DT · AI 과정 전담 코칭과 컨설팅. AI Agent, 풀스택, 안드로이드, 클라우드, 디지털 마케터 과정 등.</p></li>
         <li><b>헬스케어 서비스기획자 부트캠프<br><i>교육생 150명 1:1</i></b><p>성북캠퍼스 AI 융합 과정에서 특강과 1:1 컨설팅, 프로젝트 코칭을 맡았습니다.</p></li>
