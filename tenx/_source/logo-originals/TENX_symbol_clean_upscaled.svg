@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="2000" height="1100" viewBox="45 45 160 92"
+     preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <linearGradient id="tenxGradient"
+                    gradientUnits="userSpaceOnUse"
+                    x1="55" y1="122" x2="197" y2="55">
+      <stop offset="0%" stop-color="#12B8B1"/>
+      <stop offset="52%" stop-color="#0A8FC0"/>
+      <stop offset="100%" stop-color="#06439E"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Smooth continuous loop + rising diagonal -->
+  <path d="
+    M 132.5 82.5
+    C 119.0 70.0, 105.0 60.0, 91.5 61.5
+    C 73.0 63.0, 58.0 75.0, 58.0 92.0
+    C 58.0 109.5, 73.5 124.5, 91.5 125.0
+    C 108.0 125.5, 120.5 116.0, 134.0 105.0
+    L 187.5 61.5"
+    fill="none"
+    stroke="url(#tenxGradient)"
+    stroke-width="13.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"/>
+
+  <!-- Lower-right branch -->
+  <path d="
+    M 145.7 92.2
+    L 198.0 131.0
+    L 176.0 131.0
+    L 137.0 101.8
+    Z"
+    fill="url(#tenxGradient)"/>
+
+  <!-- Arrow head -->
+  <path d="
+    M 164.0 52.5
+    L 198.5 52.5
+    L 198.5 82.8
+    L 187.1 73.2
+    L 187.1 65.0
+    L 177.8 65.0
+    Z"
+    fill="url(#tenxGradient)"
+    stroke="url(#tenxGradient)"
+    stroke-width="1.0"
+    stroke-linejoin="round"/>
+</svg>
