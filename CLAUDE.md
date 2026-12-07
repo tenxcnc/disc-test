@@ -21,6 +21,15 @@
 | `tenx/_source/` | 예전 작업물과 원본 자료 보관. 목록은 `tenx/_source/MANIFEST.md` |
 | `skills/homepage-master/` | 홈페이지 제작 마스터 스킬 |
 
+## 구글 드라이브 작업 폴더
+
+결과물과 비공개 원본은 대표 구글 드라이브의 **`_텐엑스_홈페이지_작업실`** 폴더(ID 1no2Uz7yyan43KvteNIAPzvFJdxOMz-eJ)에 저장한다.
+- `01_결과물` (1v6AtZL1ZeZJ1rMdOPTgtWy1hOmNetfKk): 새로 만든 PPT, 제안서 등은 여기에도 올린다
+- `02_원본자료` (11xfNH4NV0vZHwbTQzGwm-pioCzcR5tD7) 아래 `문서`, `사진`: 개인정보·얼굴이 있는 원본. 공개 저장소에 넣지 않는다
+- `03_백업` (1aPZuV8Hy8ZeDu0VryARm-XnOWgb7jfjH): 아임웹 백업
+대표가 드라이브에 새 폴더를 만들 때는 이름 앞에 `_`를 붙여 목록 맨 위에 오게 한다.
+드라이브 연결 도구는 Claude가 만든 파일만 고칠 수 있다. 10MB 넘는 파일은 내려받을 수 없다.
+
 ## 만드는 명령 (모두 `tenx` 폴더에서)
 
 ```
