@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>텐엑스 아카데미 | 10배 성장 시스템</title>
+  <meta name="description" content="상위 1%, 여러분의 10배 성장을 완성시키는 곳. 노하우와 인사이트를 전환해 나만의 브랜드로 만듭니다." />
+  <style>
+    :root{
+      --bg:#0b0c10;
+      --card:#12131a;
+      --text:#f4f6fb;
+      --muted:#b8bfcc;
+      --line:rgba(255,255,255,.10);
+      --brand:#ff2d55;
+      --brand2:#7c4dff;
+      --shadow: 0 18px 50px rgba(0,0,0,.35);
+      --radius:18px;
+      --max:1120px;
+      --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", "Apple SD Gothic Neo", Arial, "Helvetica Neue", sans-serif;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:var(--font);
+      color:var(--text);
+      background: radial-gradient(900px 500px at 20% 0%, rgba(124,77,255,.25), transparent 60%),
+                  radial-gradient(900px 500px at 80% 0%, rgba(255,45,85,.18), transparent 60%),
+                  var(--bg);
+      line-height:1.55;
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 20px}
+    .nav{
+      position:sticky; top:0; z-index:50;
+      background:rgba(11,12,16,.65);
+      backdrop-filter: blur(10px);
+      border-bottom:1px solid var(--line);
+    }
+    .nav-inner{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:800; letter-spacing:.2px;
+    }
+    .logo{
+      width:34px; height:34px; border-radius:12px;
+      background: linear-gradient(135deg, var(--brand), var(--brand2));
+      box-shadow: 0 10px 30px rgba(255,45,85,.25);
+    }
+    .menu{display:flex; gap:16px; align-items:center}
+    .menu a{color:var(--muted); font-weight:600; font-size:14px}
+    .menu a:hover{color:var(--text)}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:12px 14px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.04);
+      color:var(--text);
+      font-weight:700;
+      cursor:pointer;
+      transition: transform .08s ease, background .15s ease, border-color .15s ease;
+      user-select:none;
+    }
+    .btn:hover{transform: translateY(-1px); background:rgba(255,255,255,.06)}
+    .btn.primary{
+      border-color: transparent;
+      background: linear-gradient(135deg, var(--brand), var(--brand2));
+      box-shadow: 0 18px 40px rgba(255,45,85,.18);
+    }
+    .btn.primary:hover{filter:saturate(1.05)}
+    .hero{
+      padding:64px 0 40px;
+    }
+    .grid-hero{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:26px;
+      align-items:stretch;
+    }
+    @media (max-width: 940px){
+      .grid-hero{grid-template-columns:1fr}
+      .menu{display:none}
+    }
+    .badge{
+      display:inline-flex; gap:8px; align-items:center;
+      padding:8px 12px; border-radius:999px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.04);
+      color:var(--muted);
+      font-size:13px; font-weight:700;
+    }
+    h1{
+      margin:14px 0 12px;
+      font-size:44px; line-height:1.12;
+      letter-spacing:-.6px;
+    }
+    @media (max-width: 520px){ h1{font-size:36px} }
+    .lead{color:var(--muted); font-size:16px; max-width:60ch}
+    .cta{display:flex; gap:10px; flex-wrap:wrap; margin-top:18px}
+    .hero-card{
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:18px;
+    }
+    .kpis{display:grid; grid-template-columns: repeat(2, 1fr); gap:12px; margin-top:10px}
+    .kpi{
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.03);
+      border-radius:16px;
+      padding:14px;
+    }
+    .kpi b{font-size:18px}
+    section{padding:48px 0}
+    .section-title{
+      display:flex; align-items:flex-end; justify-content:space-between;
+      gap:14px; margin-bottom:18px
+    }
+    .section-title h2{margin:0; font-size:26px; letter-spacing:-.3px}
+    .section-title p{margin:0; color:var(--muted)}
+    .cards{display:grid; grid-template-columns: repeat(3, 1fr); gap:14px}
+    @media (max-width: 940px){ .cards{grid-template-columns:1fr} }
+    .card{
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.03);
+      border-radius: var(--radius);
+      padding:18px;
+    }
+    .card h3{margin:8px 0 8px; font-size:18px}
+    .card p{margin:0; color:var(--muted)}
+    .tag{
+      display:inline-flex; align-items:center;
+      padding:6px 10px; border-radius:999px;
+      border:1px solid var(--line);
+      font-size:12px; color:var(--muted); font-weight:700;
+      background:rgba(255,255,255,.03);
+    }
+    .steps{display:grid; grid-template-columns: repeat(4, 1fr); gap:14px}
+    @media (max-width: 940px){ .steps{grid-template-columns:1fr} }
+    .step{
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.03);
+      border-radius: var(--radius);
+      padding:16px;
+    }
+    .num{
+      width:34px; height:34px; border-radius:12px;
+      display:inline-flex; align-items:center; justify-content:center;
+      background:rgba(255,255,255,.06);
+      border:1px solid var(--line);
+      font-weight:900;
+    }
+    .split{
+      display:grid; grid-template-columns: 1fr 1fr; gap:14px;
+    }
+    @media (max-width: 940px){ .split{grid-template-columns:1fr} }
+    .quote{
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.03);
+      border-radius: var(--radius);
+      padding:18px;
+    }
+    .quote p{margin:0 0 10px; color:var(--text)}
+    .quote small{color:var(--muted)}
+    .pricing{display:grid; grid-template-columns: repeat(3, 1fr); gap:14px}
+    @media (max-width: 940px){ .pricing{grid-template-columns:1fr} }
+    .price{
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.03);
+      border-radius: var(--radius);
+      padding:18px;
+      position:relative;
+      overflow:hidden;
+    }
+    .price.featured{
+      border-color: rgba(255,45,85,.35);
+      box-shadow: 0 24px 60px rgba(255,45,85,.10);
+      background: linear-gradient(180deg, rgba(255,45,85,.12), rgba(255,255,255,.02));
+    }
+    .price ul{margin:12px 0 0; padding-left:18px; color:var(--muted)}
+    .faq{display:grid; grid-template-columns:1fr; gap:10px}
+    details{
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.03);
+      border-radius: var(--radius);
+      padding:14px 16px;
+    }
+    summary{cursor:pointer; font-weight:800}
+    details p{color:var(--muted)}
+    .contact{
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.03);
+      border-radius: var(--radius);
+      padding:18px;
+    }
+    label{display:block; font-size:13px; color:var(--muted); font-weight:700; margin-top:10px}
+    input, select, textarea{
+      width:100%;
+      margin-top:6px;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:rgba(0,0,0,.25);
+      color:var(--text);
+      outline:none;
+    }
+    textarea{min-height:110px; resize:vertical}
+    footer{
+      padding:30px 0 50px;
+      border-top:1px solid var(--line);
+      color:var(--muted);
+    }
+    .foot{
+      display:flex; gap:14px; justify-content:space-between; flex-wrap:wrap;
+    }
+    .links{display:flex; gap:12px; flex-wrap:wrap}
+    .links a{color:var(--muted)}
+    .links a:hover{color:var(--text)}
+    .notice{font-size:12px; opacity:.9; margin-top:10px}
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <div class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="텐엑스 아카데미 홈">
+        <span class="logo" aria-hidden="true"></span>
+        <span>TenX Academy</span>
+      </a>
+
+      <nav class="menu" aria-label="메인 메뉴">
+        <a href="#why">왜 텐엑스</a>
+        <a href="#programs">프로그램</a>
+        <a href="#process">학습 여정</a>
+        <a href="#reviews">후기</a>
+        <a href="#pricing">플랜</a>
+        <a href="#contact">문의</a>
+      </nav>
+
+      <div style="display:flex; gap:10px;">
+        <a class="btn" href="#contact">문의하기</a>
+        <a class="btn primary" href="#programs">무료로 시작하기</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero" id="top">
+    <div class="wrap grid-hero">
+      <div>
+        <div class="badge">상위 1% · 10배 성장 시스템</div>
+        <h1>여러분의<br/>10배 성장을 완성시키는 곳</h1>
+        <p class="lead">
+          새로운 지식만 쌓는 교육이 아니라, <b>내 노하우·인사이트를 ‘나만의 브랜드’로 전환</b>해
+          실제 결과물로 연결합니다.
+        </p>
+        <div class="cta">
+          <a class="btn primary" href="#programs">무료로 시작하기</a>
+          <a class="btn" href="#contact">상담·문의하기</a>
+          <a class="btn" href="#process">어떻게 진행되나요?</a>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="핵심 정보 카드">
+        <b style="font-size:16px;">한 번에 정리</b>
+        <div class="kpis">
+          <div class="kpi"><div class="tag">결과물 중심</div><br/><b>상품/콘텐츠</b><div style="color:var(--muted); font-size:13px;">내가 팔 수 있는 결과로</div></div>
+          <div class="kpi"><div class="tag">실행 파트너</div><br/><b>피드백/코칭</b><div style="color:var(--muted); font-size:13px;">혼자 못하는 구간 보완</div></div>
+          <div class="kpi"><div class="tag">시스템화</div><br/><b>템플릿/체크리스트</b><div style="color:var(--muted); font-size:13px;">바로 써먹는 도구</div></div>
+          <div class="kpi"><div class="tag">성장 추적</div><br/><b>로드맵</b><div style="color:var(--muted); font-size:13px;">진단→설계→실행</div></div>
+        </div>
+
+        <div style="margin-top:14px; border-top:1px solid var(--line); padding-top:14px;">
+          <div style="color:var(--muted); font-size:13px;">빠른 링크</div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;">
+            <a class="btn" href="#programs">대표 프로그램</a>
+            <a class="btn" href="#reviews">수강 후기</a>
+            <a class="btn" href="#pricing">플랜 보기</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <!-- WHY -->
+  <section id="why">
+    <div class="wrap">
+      <div class="section-title">
+        <div>
+          <h2>왜 텐엑스 아카데미인가</h2>
+          <p>“학습”이 아니라, “전환(Transform)”과 “실행(Execution)”을 설계합니다.</p>
+        </div>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <span class="tag">브랜드 전환</span>
+          <h3>노하우를 브랜드/상품으로</h3>
+          <p>내 경험과 인사이트를 콘텐츠·상품·서비스로 바꾸는 구조를 잡습니다.</p>
+        </div>
+        <div class="card">
+          <span class="tag">실행 설계</span>
+          <h3>한 달 안에 “결과물”</h3>
+          <p>막연한 공부 대신, 기간과 산출물을 고정해 실행 속도를 올립니다.</p>
+        </div>
+        <div class="card">
+          <span class="tag">성장 시스템</span>
+          <h3>템플릿·체크리스트 제공</h3>
+          <p>바로 적용 가능한 템플릿(기획/문서/마케팅/세팅)을 제공합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMS -->
+  <section id="programs">
+    <div class="wrap">
+      <div class="section-title">
+        <div>
+          <h2>프로그램</h2>
+          <p>필요한 것부터 시작하고, 다음 단계로 확장합니다.</p>
+        </div>
+        <a class="btn" href="#contact">내게 맞는 과정 문의 →</a>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <span class="tag">Brand</span>
+          <h3>퍼스널브랜딩 & 포지셔닝</h3>
+          <p>타깃·문제·차별점·메시지를 정리해 “한 문장 소개”부터 완성합니다.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Content</span>
+          <h3>콘텐츠 시스템(블로그/유튜브/SNS)</h3>
+          <p>아이디어→스크립트→제작→배포까지, 주간 생산 루틴을 만듭니다.</p>
+        </div>
+        <div class="card">
+          <span class="tag">AI</span>
+          <h3>AI로 업무/제작 가속</h3>
+          <p>기획·문서·이미지·쇼츠 제작 등 생산성을 “체감”하게 만드는 세팅.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Publish</span>
+          <h3>출판(전자책/종이책) 런칭</h3>
+          <p>목차→원고→편집→표지→유통까지 ‘출간’ 목표로 달립니다.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Sales</span>
+          <h3>세일즈 퍼널/랜딩 구조</h3>
+          <p>유입→전환→상담→결제까지, 고객 여정을 설계합니다.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Biz</span>
+          <h3>기업/기관 교육</h3>
+          <p>내부 역량 강화, 실무형 워크숍, 팀 코칭 프로그램을 제안합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="wrap">
+      <div class="section-title">
+        <div>
+          <h2>학습 여정(How it works)</h2>
+          <p>진짜 변화는 “순서”에서 나옵니다.</p>
+        </div>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="num">1</div>
+          <h3>진단</h3>
+          <p style="color:var(--muted); margin:0;">현재 상태, 강점, 목표, 제약 조건을 점검합니다.</p>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <h3>설계</h3>
+          <p style="color:var(--muted); margin:0;">커리큘럼/콘텐츠/상품 구조와 실행 계획을 만듭니다.</p>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <h3>실행</h3>
+          <p style="color:var(--muted); margin:0;">주간 목표와 체크리스트로 꾸준히 “결과물”을 냅니다.</p>
+        </div>
+        <div class="step">
+          <div class="num">4</div>
+          <h3>피드백·확장</h3>
+          <p style="color:var(--muted); margin:0;">피드백→개선→자동화로 성장 루프를 완성합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews">
+    <div class="wrap">
+      <div class="section-title">
+        <div>
+          <h2>후기</h2>
+          <p>실행형 교육은 “체감”이 다릅니다.</p>
+        </div>
+      </div>
+
+      <div class="split">
+        <div class="quote">
+          <p>막연했던 아이디어가 상품 구조로 정리되니까, 무엇부터 해야 할지 명확해졌어요.</p>
+          <small>— 1인 사업자 / 브랜딩 과정</small>
+        </div>
+        <div class="quote">
+          <p>콘텐츠를 ‘꾸준히’ 못하던 이유가 시스템이 없어서였더라고요. 루틴이 생겼습니다.</p>
+          <small>— 직장인 / 콘텐츠 시스템</small>
+        </div>
+        <div class="quote">
+          <p>AI 도구를 업무에 붙이니까 보고서/기획 시간이 확 줄었어요. 바로 실무 적용 가능.</p>
+          <small>— 팀장 / AI 생산성 워크숍</small>
+        </div>
+        <div class="quote">
+          <p>출판이 막막했는데 체크리스트대로 하니까 진도가 나가고, 출시까지 갈 수 있겠다는 확신이 생겼어요.</p>
+          <small>— 강사 / 출판 런칭</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="wrap">
+      <div class="section-title">
+        <div>
+          <h2>플랜</h2>
+          <p>고객 여정에 맞춰 선택하세요. (가격은 예시/플레이스홀더)</p>
+        </div>
+      </div>
+
+      <div class="pricing">
+        <div class="price">
+          <span class="tag">Starter</span>
+          <h3 style="margin:10px 0 6px;">기초 설계</h3>
+          <div style="font-size:28px; font-weight:900;">₩ 0~</div>
+          <div style="color:var(--muted); font-size:13px;">무료 자료/오리엔테이션</div>
+          <ul>
+            <li>기본 로드맵</li>
+            <li>템플릿 일부 제공</li>
+            <li>다음 단계 추천</li>
+          </ul>
+          <div style="margin-top:14px;">
+            <a class="btn" href="#contact">시작하기</a>
+          </div>
+        </div>
+
+        <div class="price featured">
+          <span class="tag">Pro</span>
+          <h3 style="margin:10px 0 6px;">실행 집중</h3>
+          <div style="font-size:28px; font-weight:900;">₩ 000,000</div>
+          <div style="color:var(--muted); font-size:13px;">결과물 1~2개 완성 목표</div>
+          <ul>
+            <li>주간 실행 계획</li>
+            <li>피드백/코칭</li>
+            <li>산출물 리뷰</li>
+          </ul>
+          <div style="margin-top:14px;">
+            <a class="btn primary" href="#contact">상담 신청</a>
+          </div>
+        </div>
+
+        <div class="price">
+          <span class="tag">Team</span>
+          <h3 style="margin:10px 0 6px;">기업/기관</h3>
+          <div style="font-size:28px; font-weight:900;">견적</div>
+          <div style="color:var(--muted); font-size:13px;">워크숍/코칭/교육 제안</div>
+          <ul>
+            <li>목표 기반 커리큘럼</li>
+            <li>실습형 워크숍</li>
+            <li>성과 리포트</li>
+          </ul>
+          <div style="margin-top:14px;">
+            <a class="btn" href="#contact">제안 요청</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-title">
+        <div>
+          <h2>자주 묻는 질문</h2>
+          <p>문의 전에 빠르게 확인하세요.</p>
+        </div>
+      </div>
+
+      <div class="faq">
+        <details>
+          <summary>어떤 사람이 텐엑스 아카데미에 적합한가요?</summary>
+          <p>지식만 쌓기보다, “결과물(콘텐츠/상품/프로그램)”을 만들고 싶은 분에게 적합합니다.</p>
+        </details>
+        <details>
+          <summary>무료로 시작하기는 무엇이 포함되나요?</summary>
+          <p>오리엔테이션/기초 자료/진단 질문지 등으로 시작할 수 있게 구성합니다. (운영 방식에 맞게 수정)</p>
+        </details>
+        <details>
+          <summary>기업교육도 가능한가요?</summary>
+          <p>가능합니다. 조직 목표에 맞춘 실습형 워크숍/코칭 형태로 설계합니다.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="section-title">
+        <div>
+          <h2>문의하기</h2>
+          <p>아래 폼을 보내면 1~2영업일 내로 회신(예시)합니다.</p>
+        </div>
+      </div>
+
+      <div class="split">
+        <div class="contact">
+          <b>상담/문의 폼</b>
+          <form id="leadForm">
+            <label for="name">이름</label>
+            <input id="name" name="name" placeholder="홍길동" required />
+
+            <label for="email">이메일</label>
+            <input id="email" name="email" type="email" placeholder="email@example.com" required />
+
+            <label for="type">문의 유형</label>
+            <select id="type" name="type" required>
+              <option value="">선택해주세요</option>
+              <option>퍼스널브랜딩</option>
+              <option>콘텐츠 시스템</option>
+              <option>AI 활용</option>
+              <option>출판/런칭</option>
+              <option>기업/기관 교육</option>
+              <option>기타</option>
+            </select>
+
+            <label for="msg">메시지</label>
+            <textarea id="msg" name="msg" placeholder="현재 상황/목표/희망 일정 등을 적어주세요." required></textarea>
+
+            <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
+              <button class="btn primary" type="submit">문의 보내기</button>
+              <a class="btn" href="#top">위로</a>
+            </div>
+
+            <p class="notice">※ 이 폼은 데모입니다. 실제 전송은 아래 스크립트의 TODO를 설정해야 합니다.</p>
+          </form>
+        </div>
+
+        <div class="contact">
+          <b>연락 채널</b>
+          <p style="color:var(--muted); margin-top:10px;">
+            아래 정보는 텐엑스 운영 정보로 교체하세요.
+          </p>
+          <div class="cards" style="grid-template-columns:1fr; margin-top:10px;">
+            <div class="card">
+              <span class="tag">Email</span>
+              <h3 style="margin:8px 0 0;">help@tenx-xxxx.com</h3>
+              <p>업무 문의/제안서 요청</p>
+            </div>
+            <div class="card">
+              <span class="tag">Kakao</span>
+              <h3 style="margin:8px 0 0;">오픈채팅 링크</h3>
+              <p>링크를 연결해두면 전환이 좋아요.</p>
+            </div>
+            <div class="card">
+              <span class="tag">Phone</span>
+              <h3 style="margin:8px 0 0;">010-XXXX-XXXX</h3>
+              <p>상담 가능 시간/요일 표기 추천</p>
+            </div>
+          </div>
+
+          <div style="margin-top:14px;">
+            <a class="btn primary" href="#programs">프로그램 다시 보기</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <div>
+          <b style="color:var(--text);">TenX Academy</b><br/>
+          <span>상위 1%, 10배 성장 시스템</span>
+          <div class="notice">© <span id="year"></span> TenX. All rights reserved.</div>
+        </div>
+
+        <div class="links" aria-label="푸터 링크">
+          <a href="#" onclick="alert('개인정보처리방침 페이지 연결'); return false;">개인정보처리방침</a>
+          <a href="#" onclick="alert('이용약관 페이지 연결'); return false;">이용약관</a>
+          <a href="#" onclick="alert('환불규정 페이지 연결'); return false;">환불규정</a>
+          <a href="#contact">문의</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // demo submit (실서비스 연결 포인트)
+    document.getElementById('leadForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      // TODO: 1) 구글폼/폼스파크/노션/슬랙 웹훅/이메일 전송 등으로 연결
+      // 예) fetch("YOUR_WEBHOOK_URL", {method:"POST", headers:{'Content-Type':'application/json'}, body: JSON.stringify({...})})
+      alert("문의가 접수되었습니다(데모). 실제 전송은 Webhook/Google Form 등으로 연결하세요.");
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

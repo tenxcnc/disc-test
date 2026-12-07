@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>디지털 명함 - 박세연</title>
+
+  <style>
+    :root{
+      --bg: #000000;
+      --card: #0b0b0b;
+      --neon: #39ff14;
+      --text: #ffffff;
+      --muted: rgba(255,255,255,.72);
+
+      --neonGlow: 0 0 10px rgba(57,255,20,.55),
+                  0 0 22px rgba(57,255,20,.45),
+                  0 0 44px rgba(57,255,20,.35),
+                  0 0 70px rgba(57,255,20,.22);
+
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body{
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(900px 520px at 25% 15%, rgba(57,255,20,.10) 0%, transparent 55%),
+        radial-gradient(900px 520px at 75% 85%, rgba(57,255,20,.08) 0%, transparent 55%),
+        var(--bg);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans KR", Arial, sans-serif;
+      color: var(--text);
+      padding: 22px;
+    }
+
+    .card{
+      width: min(460px, 100%);
+      background: linear-gradient(180deg, #050505 0%, #0b0b0b 100%);
+      border-radius: var(--radius);
+      padding: 26px 22px 22px;
+      border: 1px solid rgba(57,255,20,.28);
+      text-align: center;
+      position: relative;
+
+      box-shadow:
+        0 18px 60px rgba(0,0,0,.55),
+        0 0 26px rgba(57,255,20,.10);
+
+      transform: translateY(0);
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+      will-change: transform, box-shadow;
+    }
+
+    .card:hover{
+      transform: translateY(-8px);
+      border-color: rgba(57,255,20,.55);
+      box-shadow:
+        0 28px 90px rgba(0,0,0,.62),
+        0 0 36px rgba(57,255,20,.18),
+        var(--neonGlow);
+    }
+
+    /* 모바일 최적화 */
+    @media (max-width: 420px){
+      body{ padding: 16px; }
+      .card{ padding: 22px 16px 18px; border-radius: 20px; }
+      .name{ font-size: 24px; }
+      .role{ font-size: 13px; }
+      .avatar-wrap{ width: 88px; height: 88px; }
+      .row{ grid-template-columns: 64px 1fr; padding: 9px 10px; }
+      .btn{ height: 46px; border-radius: 14px; }
+      .sns a{ width: 42px; height: 42px; }
+    }
+
+    /* 프로필 */
+    .avatar-wrap{
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      border: 2px solid var(--neon);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      background: rgba(57,255,20,.06);
+      box-shadow: var(--neonGlow);
+      position: relative;
+    }
+    .avatar-wrap img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .avatar-fallback{
+      position: absolute;
+      inset: 0;
+      display: none;
+      place-items: center;
+      font-weight: 950;
+      color: var(--neon);
+      text-shadow: var(--neonGlow);
+      background: rgba(0,0,0,.6);
+      letter-spacing: -0.02em;
+    }
+    .avatar-wrap.is-fallback .avatar-fallback{ display: grid; }
+    .avatar-wrap.is-fallback img{ display: none; }
+
+    .name{
+      font-size: 26px;
+      font-weight: 900;
+      margin: 0 0 6px;
+      letter-spacing: -0.03em;
+    }
+
+    .role{
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    /* 내 정보 */
+    .info-box{
+      border: 1.5px solid rgba(57,255,20,.60);
+      border-radius: 18px;
+      padding: 14px;
+      background: rgba(57,255,20,.05);
+      text-align: left;
+      display: grid;
+      gap: 10px;
+      margin-bottom: 12px;
+      box-shadow: inset 0 0 0 1px rgba(57,255,20,.14), 0 0 18px rgba(57,255,20,.10);
+    }
+
+    .row{
+      display: grid;
+      grid-template-columns: 70px 1fr;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(0,0,0,.55);
+      border: 1px solid rgba(57,255,20,.20);
+    }
+
+    .label{
+      font-size: 12px;
+      font-weight: 900;
+      color: rgba(57,255,20,.98);
+      text-shadow: 0 0 10px rgba(57,255,20,.35);
+    }
+
+    .value, .value a{
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 650;
+      word-break: break-word;
+    }
+
+    .value a:hover{
+      text-decoration: underline;
+      color: var(--neon);
+      text-shadow: 0 0 10px rgba(57,255,20,.35);
+    }
+
+    /* 버튼 */
+    .btn{
+      width: 100%;
+      height: 48px;
+      border: 0;
+      border-radius: 16px;
+      background: var(--neon);
+      color: #000;
+      font-weight: 950;
+      cursor: pointer;
+      transition: transform .08s ease, box-shadow .15s ease, filter .15s ease;
+      box-shadow: var(--neonGlow);
+      margin-top: 10px;
+    }
+    .btn:hover{
+      filter: brightness(1.06);
+      box-shadow: var(--neonGlow), 0 18px 40px rgba(57,255,20,.18);
+    }
+    .btn:active{ transform: translateY(1px); }
+
+    .btn.secondary{
+      background: transparent;
+      color: var(--neon);
+      border: 1.5px solid rgba(57,255,20,.55);
+      box-shadow: 0 0 18px rgba(57,255,20,.12);
+    }
+    .btn.secondary:hover{ box-shadow: var(--neonGlow); }
+
+    /* ✅ QR 섹션: 흰 바탕 + 검정 QR (일반 출력 스타일) */
+    .qr-wrap{
+      margin-top: 14px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: #ffffff;
+      padding: 14px 12px 12px;
+      box-shadow: 0 12px 30px rgba(0,0,0,.35);
+    }
+    .qr-title{
+      margin: 0 0 10px;
+      font-size: 13px;
+      font-weight: 900;
+      color: #111;
+      letter-spacing: -0.02em;
+    }
+    #qrcode{
+      display: grid;
+      place-items: center;
+    }
+    .qr-hint{
+      margin: 10px 0 0;
+      font-size: 12px;
+      color: rgba(0,0,0,.65);
+      text-align: center;
+    }
+
+    /* SNS */
+    .sns{
+      margin-top: 14px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .sns a{
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      border: 1px solid rgba(57,255,20,.28);
+      background: rgba(0,0,0,.55);
+      color: var(--neon);
+      text-decoration: none;
+      box-shadow: 0 0 18px rgba(57,255,20,.10);
+      transition: transform .14s ease, box-shadow .14s ease, border-color .14s ease;
+    }
+    .sns a:hover{
+      transform: translateY(-3px);
+      border-color: rgba(57,255,20,.65);
+      box-shadow: var(--neonGlow);
+    }
+    .sns svg{
+      width: 22px;
+      height: 22px;
+      display: block;
+      filter: drop-shadow(0 0 10px rgba(57,255,20,.25));
+    }
+  </style>
+
+  <!-- QR 코드 생성 라이브러리 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+
+<body>
+  <main class="card" aria-label="디지털 명함">
+
+    <!-- 프로필 이미지 -->
+    <div class="avatar-wrap" id="avatarWrap">
+      <img
+        id="profileImg"
+        src="https://drive.google.com/uc?export=view&id=13ILHzy_4MLzr9b04EpBin8a6o5UgYJur"
+        alt="박세연 프로필"
+      />
+      <div class="avatar-fallback">PARK<br/>SEYEON</div>
+    </div>
+
+    <h1 class="name">박세연</h1>
+    <p class="role">텐엑스코칭컨설팅 대표</p>
+
+    <section class="info-box" aria-label="연락처 정보">
+      <div class="row">
+        <span class="label">이메일</span>
+        <span class="value">
+          <a href="mailto:[개인 이메일 삭제]">[개인 이메일 삭제]</a>
+        </span>
+      </div>
+
+      <div class="row">
+        <span class="label">전화</span>
+        <span class="value">
+          <a href="tel:+821032262008">010-3226-2008</a>
+        </span>
+      </div>
+    </section>
+
+    <!-- 카카오톡 오픈채팅 연결 버튼 -->
+    <button class="btn" type="button"
+      onclick="window.open('https://open.kakao.com/me/tenx', '_blank', 'noopener,noreferrer')">
+      카카오톡 오픈채팅으로 연락하기
+    </button>
+
+    <!-- vCard 저장 버튼 -->
+    <button class="btn secondary" type="button" id="saveVcardBtn">
+      연락처 저장하기 (vCard)
+    </button>
+
+    <!-- QR 코드 (흰 바탕/검정 QR) -->
+    <section class="qr-wrap" aria-label="오픈채팅 QR 코드">
+      <p class="qr-title">오픈채팅 QR</p>
+      <div id="qrcode" aria-hidden="true"></div>
+      <p class="qr-hint">카메라로 스캔하면 오픈채팅으로 연결됩니다.</p>
+    </section>
+
+    <!-- SNS 아이콘 -->
+    <nav class="sns" aria-label="SNS 링크">
+      <!-- YouTube -->
+      <a href="https://www.youtube.com/@umust_x1.25" target="_blank" rel="noopener noreferrer" aria-label="유튜브">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M21.6 7.2a3 3 0 0 0-2.1-2.1C17.7 4.6 12 4.6 12 4.6s-5.7 0-7.5.5A3 3 0 0 0 2.4 7.2 31.6 31.6 0 0 0 2 12a31.6 31.6 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.8.5 7.5.5 7.5.5s5.7 0 7.5-.5a3 3 0 0 0 2.1-2.1A31.6 31.6 0 0 0 22 12a31.6 31.6 0 0 0-.4-4.8zM10 15.2V8.8L15.6 12 10 15.2z"/>
+        </svg>
+      </a>
+
+      <!-- Instagram -->
+      <a href="https://www.instagram.com/ssumnsome/" target="_blank" rel="noopener noreferrer" aria-label="인스타그램">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm10 2H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm-5 4.2A3.8 3.8 0 1 1 8.2 12 3.8 3.8 0 0 1 12 8.2zm0 2A1.8 1.8 0 1 0 13.8 12 1.8 1.8 0 0 0 12 10.2zM17.8 6.9a.9.9 0 1 1-.9.9.9.9 0 0 1 .9-.9z"/>
+        </svg>
+      </a>
+
+      <!-- Naver Blog -->
+      <a href="https://blog.naver.com/cpk_foru" target="_blank" rel="noopener noreferrer" aria-label="네이버 블로그(홈페이지)">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M4 4h6.2l3.6 6.3V4H20v16h-6.2l-3.6-6.3V20H4V4z"/>
+        </svg>
+      </a>
+
+      <!-- Kakao OpenChat -->
+      <a href="https://open.kakao.com/me/tenx" target="_blank" rel="noopener noreferrer" aria-label="카카오톡 오픈채팅">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 3C6.9 3 2.8 6.2 2.8 10.2c0 2.6 1.7 4.9 4.3 6.2l-1 3.7c-.1.4.3.8.7.6l4.4-2.9c.6.1 1.2.2 1.8.2 5.1 0 9.2-3.2 9.2-7.2S17.1 3 12 3z"/>
+        </svg>
+      </a>
+    </nav>
+
+  </main>
+
+  <script>
+    // ===== 설정값 =====
+    const OPENCHAT_URL = "https://open.kakao.com/me/tenx";
+
+    // 프로필 이미지 로딩 실패 시 대체 표시
+    const profileImg = document.getElementById("profileImg");
+    const avatarWrap = document.getElementById("avatarWrap");
+    profileImg.addEventListener("error", () => {
+      avatarWrap.classList.add("is-fallback");
+    });
+
+    // ===== 1) QR 코드 자동 생성 (흰 바탕 / 검정 QR) =====
+    new QRCode(document.getElementById("qrcode"), {
+      text: OPENCHAT_URL,
+      width: 170,
+      height: 170,
+      colorDark: "#000000",
+      colorLight: "#ffffff",
+      correctLevel: QRCode.CorrectLevel.M
+    });
+
+    // ===== 2) vCard(.vcf) 생성 후 다운로드 =====
+    const VCARD = {
+      firstName: "세연",
+      lastName: "박",
+      fullName: "박세연",
+      org: "텐엑스코칭컨설팅",
+      title: "대표",
+      phone: "+82-10-3226-2008",
+      email: "[개인 이메일 삭제]",
+      url: "https://blog.naver.com/cpk_foru",
+      note: "카카오톡 오픈채팅: https://open.kakao.com/me/tenx"
+    };
+
+    function buildVCard(data){
+      return [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        `N:${data.lastName};${data.firstName};;;`,
+        `FN:${data.fullName}`,
+        `ORG:${data.org}`,
+        `TITLE:${data.title}`,
+        `TEL;TYPE=CELL:${data.phone}`,
+        `EMAIL;TYPE=INTERNET:${data.email}`,
+        `URL:${data.url}`,
+        `NOTE:${data.note}`,
+        "END:VCARD"
+      ].join("\r\n");
+    }
+
+    document.getElementById("saveVcardBtn").addEventListener("click", () => {
+      const vcfText = buildVCard(VCARD);
+      const blob = new Blob([vcfText], { type: "text/vcard;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "ParkSeYeon_TenX.vcf";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>

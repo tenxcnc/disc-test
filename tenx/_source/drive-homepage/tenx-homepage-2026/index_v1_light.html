@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>텐엑스 코칭컨설팅</title>
+<meta name="description" content="AI 실무 교육과 코칭으로 조직과 개인의 성장 속도를 바꾸는 텐엑스 코칭컨설팅. ICF PCC 국제 인증 코치진이 직무에 맞춰 설계합니다.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Pretendard";font-weight:45 920;font-style:normal;font-display:swap;src:url("fonts/PretendardVariable.woff2") format("woff2-variations"),url("fonts/PretendardVariable.woff2") format("woff2")}
+/* 레이아웃 : 왼쪽 정렬 편집 디자인. 로고의 곡선(무한대+상승 화살표)을 큰 선으로 한 번만 쓰고, 나머지는 활자와 여백으로 정리한다. */
+:root{
+  --paper:#F1F5F8; --surface:#FFFFFF; --ink:#0B1D30; --ink-2:#465A6E; --line:#D3DDE6;
+  --teal:#0C9A95; --blue:#0A7DB0; --deep:#06439E;
+  --band:#0B1D30; --on-band:#EAF1F6; --on-band-2:#9FB3C6; --band-line:#22384D;
+  --photo-veil:rgba(11,29,48,.10);
+  --display:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --body:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --wrap:1180px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#07121D; --surface:#0E1F30; --ink:#E9F0F6; --ink-2:#9DB1C4; --line:#20364A;
+    --teal:#2FCBC4; --blue:#41ADDD; --deep:#78A9F2;
+    --band:#0E1F30; --on-band:#E9F0F6; --on-band-2:#9DB1C4; --band-line:#294158;
+    --photo-veil:rgba(7,18,29,.28); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#07121D; --surface:#0E1F30; --ink:#E9F0F6; --ink-2:#9DB1C4; --line:#20364A;
+  --teal:#2FCBC4; --blue:#41ADDD; --deep:#78A9F2;
+  --band:#0E1F30; --on-band:#E9F0F6; --on-band-2:#9DB1C4; --band-line:#294158;
+  --photo-veil:rgba(7,18,29,.28); color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.7;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+a{color:inherit}
+h1,h2,h3,p,ul,ol,figure,blockquote,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.28;letter-spacing:-.03em;text-wrap:balance}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:2px}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.eyebrow{font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.grad{background:linear-gradient(100deg,var(--teal),var(--blue) 55%,var(--deep));-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;gap:10px;font:500 16px/1 var(--body);padding:16px 24px;border-radius:999px;text-decoration:none;border:1px solid var(--ink);cursor:pointer;transition:transform .15s ease,background .15s ease,color .15s ease}
+.btn-fill{background:var(--ink);color:var(--paper)}
+.btn-line{background:transparent;color:var(--ink)}
+.btn:hover{transform:translateY(-2px)}
+.btn .arr{transition:transform .15s ease}
+.btn:hover .arr{transform:translateX(4px)}
+
+/* 헤더 */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:28px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.brand svg{width:40px;height:40px;flex:none}
+.brand b{font:800 21px/1 var(--mono);letter-spacing:.04em}
+.brand span{font-size:13px;color:var(--ink-2);padding-left:10px;border-left:1px solid var(--line)}
+.nav{display:flex;gap:26px}
+.nav a{font-size:15px;text-decoration:none;color:var(--ink-2);padding-block:6px;border-bottom:1px solid transparent}
+.nav a:hover{color:var(--ink);border-color:var(--ink)}
+.top .btn{padding:12px 18px;font-size:14.5px}
+.menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:999px;color:var(--ink);font:500 14px/1 var(--body);padding:11px 16px;cursor:pointer}
+
+/* 히어로 */
+.hero{position:relative;overflow:hidden}
+.hero-in{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;padding-block:68px 64px;align-items:start}
+.hero h1{font-size:clamp(40px,6.4vw,84px);font-weight:800;line-height:1.16;letter-spacing:-.04em;margin-block:22px 26px}
+.hero .lead{font-size:19px;color:var(--ink-2);max-width:34em}
+.curve{position:absolute;right:-4%;top:-10%;width:min(1100px,96%);height:auto;opacity:.3;pointer-events:none}
+.curve path{stroke-dasharray:1;stroke-dashoffset:0;animation:draw 2.2s cubic-bezier(.6,0,.2,1) both}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.switch{margin-top:38px;border-top:1px solid var(--ink)}
+.tabs{display:flex}
+.tabs button{flex:1;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:16px 0 14px;font:500 16px/1.3 var(--body);color:var(--ink-2);cursor:pointer;position:relative}
+.tabs button small{display:block;font:400 11.5px/1 var(--mono);letter-spacing:.12em;margin-bottom:8px}
+.tabs button[aria-selected="true"]{color:var(--ink)}
+.tabs button[aria-selected="true"]::after{content:"";position:absolute;left:0;right:24px;bottom:-1px;height:3px;background:linear-gradient(100deg,var(--teal),var(--blue),var(--deep))}
+.panel{padding-top:20px;display:grid;gap:18px}
+.panel p{max-width:36em}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero-fig{position:relative}
+.hero-fig{margin-top:8px}
+.hero-fig img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:35% 50%;border-radius:4px}
+.hero-fig::after{content:"";position:absolute;inset:0;background:var(--photo-veil);border-radius:4px;pointer-events:none}
+.hero-fig figcaption,.shots figcaption{font:400 12px/1.5 var(--mono);color:var(--ink-2);margin-top:10px}
+.x10{position:absolute;left:-34px;bottom:54px;z-index:1;background:var(--surface);border:1px solid var(--line);padding:16px 20px 14px;border-radius:4px;max-width:230px}
+.x10 b{display:block;font:800 44px/1 var(--display);letter-spacing:-.03em}
+.x10 span{display:block;font-size:13.5px;line-height:1.5;color:var(--ink-2);margin-top:8px}
+
+/* 숫자 · 고객사 */
+.facts{border-block:1px solid var(--line)}
+.facts dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.facts div{padding:30px 24px 28px 0}
+.facts div+div{padding-left:24px;border-left:1px solid var(--line)}
+.facts dt{font:700 clamp(28px,3.4vw,42px)/1.1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.facts dd{font-size:14.5px;color:var(--ink-2);margin-top:8px}
+.clients{padding-block:26px}
+.clients p{font:400 12px/1 var(--mono);letter-spacing:.12em;color:var(--ink-2);margin-bottom:14px}
+.clients ul{display:flex;flex-wrap:wrap;gap:8px 26px}
+.clients li{font-size:15.5px;font-weight:500}
+
+/* 섹션 공통 */
+.sec{padding-block:104px}
+.sec-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:end;margin-bottom:54px}
+.sec-head h2{font-size:clamp(30px,3.8vw,48px);margin-top:14px}
+.sec-head p{color:var(--ink-2);max-width:36em}
+
+/* 조직 프로그램 */
+.prog{border-top:1px solid var(--ink)}
+.prog li{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1.1fr);gap:28px;padding:28px 0;border-bottom:1px solid var(--line);align-items:start;transition:background .2s ease}
+.prog li:hover{background:color-mix(in srgb,var(--surface) 70%,transparent)}
+.prog .tag{font:400 12px/1.6 var(--mono);letter-spacing:.12em;color:var(--blue);padding-top:7px}
+.prog h3{font-size:24px}
+.prog h3+p{color:var(--ink-2);margin-top:8px;font-size:16px}
+.prog .items{display:flex;flex-wrap:wrap;gap:8px;padding-top:6px}
+.prog .items span{font-size:14px;border:1px solid var(--line);border-radius:999px;padding:5px 13px;background:var(--surface)}
+
+/* 개인 */
+.band{background:var(--band);color:var(--on-band)}
+.band .eyebrow{color:var(--teal)}
+.band .sec-head p{color:var(--on-band-2)}
+.indi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--band-line)}
+.indi article{padding:34px 34px 38px 0;border-bottom:1px solid var(--band-line)}
+.indi article:nth-child(even){padding-left:34px;padding-right:0;border-left:1px solid var(--band-line)}
+.indi h3{font-size:25px;margin-bottom:10px}
+.indi p{color:var(--on-band-2);font-size:16px;max-width:30em}
+.indi small{display:block;font:400 12.5px/1.7 var(--mono);color:var(--teal);margin-top:16px}
+
+/* 진행 방식 */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--ink);counter-reset:s}
+.steps li{padding:26px 24px 8px 0;counter-increment:s}
+.steps li+li{padding-left:24px;border-left:1px solid var(--line)}
+.steps li::before{content:"0" counter(s);font:500 13px/1 var(--mono);color:var(--blue);letter-spacing:.1em}
+.steps h3{font-size:23px;margin-block:14px 10px}
+.steps p{font-size:15.5px;color:var(--ink-2)}
+
+/* 실적 */
+.record{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:start}
+.rec-list{border-top:1px solid var(--ink)}
+.rec-list li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:18px;padding:17px 0;border-bottom:1px solid var(--line)}
+.rec-list time{font:400 13.5px/1.9 var(--mono);color:var(--ink-2);font-variant-numeric:tabular-nums}
+.rec-list b{font-weight:600;display:block}
+.rec-list span{font-size:15px;color:var(--ink-2)}
+.shots{display:grid;gap:14px;position:sticky;top:96px}
+.shots img{display:block;width:100%;border-radius:4px;object-fit:cover}
+.shots .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.shots .two img{aspect-ratio:1/1}
+.shots>img{aspect-ratio:4/3}
+
+/* 대표 */
+.lead-sec{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px;align-items:start}
+.lead-sec img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:4px}
+.lead-sec blockquote{font:600 clamp(22px,2.4vw,31px)/1.55 var(--display);letter-spacing:-.025em;margin-block:18px 30px;text-wrap:pretty}
+.sign{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:26px}
+.sign b{font:700 20px/1 var(--display)}
+.sign span{font-size:14.5px;color:var(--ink-2)}
+.creds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px;border-top:1px solid var(--line)}
+.creds li{padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+
+/* 코치진 */
+.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--ink)}
+.team li{padding:24px 22px 26px 0;border-bottom:1px solid var(--line)}
+.team li:not(:nth-child(4n+1)){padding-left:22px;border-left:1px solid var(--line)}
+.team .role{font:400 11.5px/1.5 var(--mono);letter-spacing:.08em;color:var(--blue)}
+.team h3{font-size:21px;margin-block:10px 6px}
+.team p{font-size:14.5px;color:var(--ink-2);line-height:1.65}
+
+/* 문의 */
+.contact{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px}
+.contact h2{font-size:clamp(32px,4.2vw,54px);margin-block:14px 18px}
+.contact .how{color:var(--on-band-2);max-width:26em}
+.direct{margin-top:34px;border-top:1px solid var(--band-line)}
+.direct div{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid var(--band-line)}
+.direct dt{font:400 12px/1 var(--mono);letter-spacing:.1em;color:var(--on-band-2);margin-bottom:6px}
+.direct dd{font-size:19px;font-weight:500;user-select:all}
+.copy{background:none;border:1px solid var(--band-line);color:var(--on-band);border-radius:999px;font:400 13px/1 var(--body);padding:9px 14px;cursor:pointer;flex:none}
+.copy:hover{border-color:var(--on-band)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}
+.f{display:grid;gap:7px;min-width:0}
+.f.full{grid-column:1/-1}
+label,legend{font-size:14px;color:var(--on-band-2)}
+fieldset{border:0;padding:0;margin:0;grid-column:1/-1;min-width:0}
+.kinds{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.kinds label{position:relative;cursor:pointer}
+.kinds input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.kinds span{display:block;border:1px solid var(--band-line);border-radius:999px;padding:10px 18px;font-size:15px;color:var(--on-band)}
+.kinds input:checked+span{background:var(--on-band);color:var(--band);border-color:var(--on-band)}
+.kinds input:focus-visible+span{outline:2px solid var(--teal);outline-offset:3px}
+input[type=text],input[type=tel],input[type=email],textarea{width:100%;font:400 16px/1.5 var(--body);color:var(--on-band);background:transparent;border:0;border-bottom:1px solid var(--band-line);padding:10px 0;border-radius:0}
+textarea{min-height:110px;resize:vertical}
+input::placeholder,textarea::placeholder{color:var(--on-band-2);opacity:.6}
+input:focus,textarea:focus{outline:0;border-color:var(--teal)}
+.agree{grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--on-band-2);line-height:1.6}
+.agree input{margin-top:5px;accent-color:var(--teal);width:16px;height:16px;flex:none}
+.send{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.send .btn{background:var(--on-band);color:var(--band);border-color:var(--on-band)}
+.send .btn[disabled]{opacity:.5;cursor:default;transform:none}
+.msg{font-size:15px;color:var(--teal)}
+.msg.err{color:var(--on-band)}
+
+footer{background:var(--band);color:var(--on-band-2);border-top:1px solid var(--band-line);font-size:14px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 40px;padding-block:34px 44px}
+.foot b{color:var(--on-band);font:800 17px/1 var(--mono);letter-spacing:.04em}
+.foot p+p{margin-top:4px}
+
+@media (max-width:980px){
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--paper);border-bottom:1px solid var(--line);flex-direction:column;gap:0;padding:8px max(20px,env(safe-area-inset-right,0px)) 16px max(20px,env(safe-area-inset-left,0px))}
+  .nav.open{display:flex}
+  .nav a{padding:13px 0;border-bottom:1px solid var(--line);font-size:16px}
+  .menu-btn{display:block}
+  .brand span{display:none}
+  .hero-in{grid-template-columns:1fr;padding-block:48px 44px;gap:44px}
+  .hero-fig img{aspect-ratio:16/10}
+  .x10{left:14px;bottom:44px}
+  .curve{display:none}
+  .facts dl{grid-template-columns:1fr 1fr}
+  .facts div:nth-child(3){border-left:0;padding-left:0}
+  .facts div:nth-child(n+3){border-top:1px solid var(--line)}
+  .sec{padding-block:72px}
+  .sec-head,.record,.lead-sec,.contact{grid-template-columns:1fr;gap:26px}
+  .sec-head{margin-bottom:36px}
+  .prog li{grid-template-columns:1fr;gap:10px}
+  .prog .tag{padding-top:0}
+  .steps{grid-template-columns:1fr 1fr}
+  .steps li{padding-bottom:26px}
+  .steps li:nth-child(3){border-left:0;padding-left:0}
+  .steps li:nth-child(n+3){border-top:1px solid var(--line)}
+  .team{grid-template-columns:1fr 1fr}
+  .team li:not(:nth-child(4n+1)){padding-left:0;border-left:0}
+  .team li:nth-child(even){padding-left:22px;border-left:1px solid var(--line)}
+  .shots{position:static}
+  .lead-sec img{max-width:320px}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .top .btn{display:none}
+  .indi{grid-template-columns:1fr}
+  .indi article,.indi article:nth-child(even){padding:28px 0;border-left:0}
+  .steps{grid-template-columns:1fr}
+  .steps li,.steps li+li{padding:22px 0;border-left:0;border-top:1px solid var(--line)}
+  .steps li:first-child{border-top:0}
+  .creds{grid-template-columns:1fr}
+  .team{grid-template-columns:1fr}
+  .team li,.team li:nth-child(even),.team li:not(:nth-child(4n+1)){padding:22px 0;border-left:0}
+  form{grid-template-columns:1fr}
+  .rec-list li{grid-template-columns:1fr;gap:2px}
+  .x10{position:static;max-width:none;margin-top:12px}
+  .hero-fig::after{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .curve path{animation:none}
+  .btn,.btn .arr{transition:none}
+}
+</style>
+
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top" aria-label="텐엑스 코칭컨설팅 홈">
+      <svg viewBox="40 3 176 176" aria-hidden="true"><defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="55" y1="122" x2="197" y2="55"><stop offset="0" stop-color="#12B8B1"/><stop offset=".52" stop-color="#0A8FC0"/><stop offset="1" stop-color="#1160C4"/></linearGradient></defs><path d="M132.5 82.5C119 70 105 60 91.5 61.5C73 63 58 75 58 92C58 109.5 73.5 124.5 91.5 125C108 125.5 120.5 116 134 105L187.5 61.5" fill="none" stroke="url(#lg)" stroke-width="13.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M145.7 92.2L198 131L176 131L137 101.8Z" fill="url(#lg)"/><path d="M164 52.5L198.5 52.5L198.5 82.8L187.1 73.2L187.1 65L177.8 65Z" fill="url(#lg)"/></svg>
+      <b>TENX</b><span>텐엑스 코칭컨설팅</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="주 메뉴">
+      <a href="#org">조직의 성장</a>
+      <a href="#person">개인의 성장</a>
+      <a href="#method">진행 방식</a>
+      <a href="#record">수행 실적</a>
+      <a href="#team">코치진</a>
+    </nav>
+    <a class="btn btn-fill" href="#contact">교육 문의 <span class="arr" aria-hidden="true">→</span></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">메뉴</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <svg class="curve" viewBox="40 30 180 120" aria-hidden="true"><defs><linearGradient id="cg" gradientUnits="userSpaceOnUse" x1="55" y1="122" x2="197" y2="55"><stop offset="0" stop-color="#12B8B1"/><stop offset=".52" stop-color="#0A8FC0"/><stop offset="1" stop-color="#1160C4"/></linearGradient></defs><path pathLength="1" d="M132.5 82.5C119 70 105 60 91.5 61.5C73 63 58 75 58 92C58 109.5 73.5 124.5 91.5 125C108 125.5 120.5 116 134 105L210 43" fill="none" stroke="url(#cg)" stroke-width=".7" stroke-linecap="round"/></svg>
+    <div class="wrap hero-in">
+      <div>
+        <p class="eyebrow">Change Your Speed, Change Your Life.</p>
+        <h1>배운 그날부터,<br>일이 <span class="grad">달라집니다</span></h1>
+        <p class="lead">텐엑스 코칭컨설팅은 AI 실무 교육과 코칭으로 조직과 개인의 성장 속도를 바꾸는 교육 전문 기업입니다.</p>
+
+        <div class="switch">
+          <div class="tabs" role="tablist" aria-label="누구의 성장을 찾으시나요">
+            <button type="button" role="tab" id="tab-org" aria-controls="pane-org" aria-selected="true"><small>FOR TEAMS</small>조직의 성장</button>
+            <button type="button" role="tab" id="tab-me" aria-controls="pane-me" aria-selected="false" tabindex="-1"><small>FOR YOU</small>개인의 성장</button>
+          </div>
+          <div class="panel" role="tabpanel" id="pane-org" aria-labelledby="tab-org">
+            <p>다음 날 업무에 바로 쓰는 AI 실무 교육, 팀장과 리더를 위한 코칭, 소통이 살아나는 조직문화 프로그램을 귀사의 직무와 과제에 맞춰 설계합니다.</p>
+            <div class="hero-cta">
+              <a class="btn btn-fill" href="#contact">교육 문의하기 <span class="arr" aria-hidden="true">→</span></a>
+              <a class="btn btn-line" href="#org">교육 영역 보기</a>
+            </div>
+          </div>
+          <div class="panel" role="tabpanel" id="pane-me" aria-labelledby="tab-me" hidden>
+            <p>리더로 서는 분, 커리어 전환을 준비하는 분, 코치와 컨설턴트로 성장하려는 분을 ICF PCC 코치가 일대일로 만납니다.</p>
+            <div class="hero-cta">
+              <a class="btn btn-fill" href="#contact">코칭 상담 신청 <span class="arr" aria-hidden="true">→</span></a>
+              <a class="btn btn-line" href="#person">프로그램 보기</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <figure class="hero-fig">
+        <img src="img/workshop-room.jpg" alt="조별 테이블에 둘러앉아 포스트잇으로 토론하는 워크숍 현장" width="1600" height="768">
+        <div class="x10"><b class="grad">TEN&nbsp;X</b><span>같은 시간에 열 배의 성과를 내도록 일하는 방식을 다시 설계합니다.</span></div>
+        <figcaption>2025. 05 · 우송대학교 퍼실리테이션 워크숍</figcaption>
+      </figure>
+    </div>
+
+    <div class="facts">
+      <dl class="wrap">
+        <div><dt>5,000명+</dt><dd>누적 교육 · 코칭 인원</dd></div>
+        <div><dt>22년+</dt><dd>기업교육 · 코칭 현장 경력</dd></div>
+        <div><dt>30개사+</dt><dd>기업 · 기관 · 대학 수행</dd></div>
+        <div><dt>ICF PCC</dt><dd>국제코칭연맹 인증 코치진</dd></div>
+      </dl>
+    </div>
+    <div class="wrap clients">
+      <p>함께한 기업과 기관</p>
+      <ul>
+        <li>롯데그룹 인재개발원</li><li>포레시아코리아</li><li>삼성중공업</li><li>KG에듀원</li><li>대전테크노파크</li><li>서울경제진흥원</li><li>한국산업인력공단</li><li>농식품인재개발원</li><li>충남대학교</li><li>대구한의대학교</li><li>성동구청</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="org">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow">For Organizations</p><h2>AI를 아는 것과<br>AI로 일하는 것은 다릅니다</h2></div>
+        <p>도구 사용법에서 끝나지 않고 업무 프로세스를 다시 짜는 데까지 갑니다. 기초부터 직무 심화, 리더십과 조직문화까지 단계에 맞춰 설계합니다.</p>
+      </div>
+      <ul class="prog">
+        <li><span class="tag">AI BASIC</span><div><h3>AI 기초 과정</h3><p>비전공자도 하루 만에 AI를 자기 업무에 연결합니다.</p></div><div class="items"><span>ChatGPT · Claude · Gemini 실습</span><span>프롬프트 설계 기초</span><span>정보 검증과 활용 윤리</span></div></li>
+        <li><span class="tag">PRODUCTIVITY</span><div><h3>AI 업무 생산성 향상</h3><p>반복 업무를 줄이고 보고서와 회의에 쓰는 시간을 되찾습니다.</p></div><div class="items"><span>보고서 · 회의록 · 이메일 자동화</span><span>데이터 분석</span><span>워크플로우 설계</span></div></li>
+        <li><span class="tag">JOB SPECIFIC</span><div><h3>부서별 맞춤 AI 교육</h3><p>우리 팀의 실제 업무 사례로 심화 실습을 구성합니다.</p></div><div class="items"><span>마케팅 · 영업 · 기획</span><span>인사 · 총무 · 재무</span><span>품질 · 구매 · 생산</span></div></li>
+        <li><span class="tag">LEADERSHIP</span><div><h3>리더십과 코칭</h3><p>신입사원 온보딩부터 승진자 과정까지 리더의 역량을 키웁니다.</p></div><div class="items"><span>팀장 · 관리자 코칭</span><span>성과관리와 피드백</span><span>신입사원 온보딩</span></div></li>
+        <li><span class="tag">CULTURE</span><div><h3>조직문화 활성화</h3><p>심리적 안전감과 건강한 소통이 자리 잡도록 돕습니다.</p></div><div class="items"><span>소통 · 협업 강화</span><span>세대 간 의사소통</span><span>번아웃 예방과 회복탄력성</span></div></li>
+        <li><span class="tag">CONSULTING</span><div><h3>교육 컨설팅</h3><p>수요 조사부터 설계, 운영, 성과 환류까지 전 과정을 맡습니다.</p></div><div class="items"><span>교육 수요 진단</span><span>산학협력 · 위탁 운영</span><span>성과 분석 보고</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec band" id="person">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow">For Individuals</p><h2>혼자서는 보이지 않던<br>다음 걸음을 함께 찾습니다</h2></div>
+        <p>22년 동안 5,000명 넘는 분의 커리어를 곁에서 지켜봤습니다. 객관적인 진단으로 출발점을 확인하고, 코칭 대화로 방향을 잡습니다.</p>
+      </div>
+      <div class="indi">
+        <article><h3>리더십 · 비즈니스 코칭</h3><p>CEO, 임원, 팀장이 스스로 답을 찾도록 돕는 일대일 코칭입니다. 리더십과 멘탈 관리 주제를 함께 다룹니다.</p><small>ICF PCC · KPC · EMCC Senior Practitioner</small></article>
+        <article><h3>커리어 컨설팅</h3><p>청년 취업, 중장년 전직, IT 직무 전환을 준비하는 분께 서류와 면접, 포트폴리오 전략을 안내합니다.</p><small>서울경제진흥원 청년취업사관학교 IT 분야 전문 컨설턴트</small></article>
+        <article><h3>자기 탐색 진단</h3><p>검사 결과를 해석하는 데서 그치지 않고 강점과 일하는 방식으로 연결해 드립니다.</p><small>버크만 · MBTI · DISC · 회복탄력성(KRQ-53) · 색채심리</small></article>
+        <article><h3>전문가 양성 과정</h3><p>코치, 취업 컨설턴트, AI 강사로 활동하려는 분을 위한 과정을 엽니다.</p><small>IT 취업 컨설턴트 업스킬링 · AI 강사 양성 · KAC 인증 코치 양성</small></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="method">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow">How We Work</p><h2>기성 과정을 가져오지 않고<br>귀사에 맞춰 새로 만듭니다</h2></div>
+        <p>교안과 실습 워크시트, 데이터셋까지 직접 제작합니다. 추가 구독료 부담이 없도록 무료이거나 저렴한 AI 도구를 중심으로 구성합니다.</p>
+      </div>
+      <ol class="steps">
+        <li><h3>진단</h3><p>사전 설문과 담당자 인터뷰로 참가자의 직무와 지금 겪는 과제를 파악합니다.</p></li>
+        <li><h3>설계</h3><p>귀사 업무 사례를 넣어 커리큘럼과 교안, 실습 자료를 새로 만듭니다.</p></li>
+        <li><h3>실습</h3><p>차시마다 25분 안에 이메일, 엑셀 표, 보고서 같은 결과물을 하나씩 완성합니다. 보안을 위해 더미 데이터를 씁니다.</p></li>
+        <li><h3>환류</h3><p>사전 · 사후 설문을 비교한 결과 보고서로 변화를 확인하고 다음 단계를 제안합니다.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="record" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow">Track Record</p><h2>대기업, 공공기관, 대학<br>현장에서 검증했습니다</h2></div>
+        <p>2023년에는 디지털 인재 양성에 기여한 공로로 서울특별시장 표창을 받았습니다.</p>
+      </div>
+      <div class="record">
+        <ul class="rec-list">
+          <li><time>2026</time><div><b>롯데그룹 인재개발원</b><span>GL 공통과정 (의사소통 · 협업 · 혁신)</span></div></li>
+          <li><time>2026</time><div><b>포레시아코리아</b><span>팀장 · 책임매니저 AI 실무 활용 워크숍</span></div></li>
+          <li><time>2026</time><div><b>대전테크노파크</b><span>Gemini AI 활용 10강 시리즈</span></div></li>
+          <li><time>2025–2026</time><div><b>한국산업인력공단</b><span>재직자 AI 활용 기초 · 기본 · 심화 온라인 강좌</span></div></li>
+          <li><time>2025</time><div><b>KG에듀원</b><span>IT뭐하니 재직자 AI 강의 시리즈</span></div></li>
+          <li><time>2024–2025</time><div><b>대구한의대학교 · 영덕군</b><span>RISE 사업 AI 기반 로컬 창업 아이디어 챌린지</span></div></li>
+          <li><time>2024–2025</time><div><b>영등포구청 · 문래동 소공인</b><span>AI 활용 콘텐츠 마케팅 교육</span></div></li>
+          <li><time>2022–</time><div><b>서울경제진흥원 청년취업사관학교</b><span>SW · DT · AI 과정 전담 코칭과 컨설팅</span></div></li>
+          <li><time>2023</time><div><b>서울특별시장 표창</b><span>디지털 인재 양성 기여</span></div></li>
+        </ul>
+        <figure class="shots">
+          <img src="img/workshop-talk.jpg" alt="발표 화면 앞에서 진행 중인 워크숍 전경" width="1200" height="900" loading="lazy">
+          <div class="two">
+            <img src="img/workshop-board.jpg" alt="포스트잇으로 정리한 토론 결과물" width="1000" height="750" loading="lazy">
+            <img src="img/workshop-map.jpg" alt="참가자들이 그린 아이디어 지도" width="1000" height="750" loading="lazy">
+          </div>
+          <figcaption>참가자가 직접 손을 움직여 결과물을 만드는 방식으로 진행합니다.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="ceo" style="padding-top:0">
+    <div class="wrap lead-sec">
+      <img src="img/park.jpg" alt="박세연 대표" width="598" height="800" loading="lazy">
+      <div>
+        <p class="eyebrow">Founder</p>
+        <blockquote>도구와 시장은 빠르게 바뀌지만, 한 사람의 이야기를 귀 기울여 듣는 일의 본질은 바뀌지 않습니다. 그 위에 지금 시대의 도구를 얹는 것이 텐엑스가 하는 일입니다.</blockquote>
+        <div class="sign"><b>박세연</b><span>텐엑스 코칭컨설팅 대표 · 대표 코치</span></div>
+        <ul class="creds">
+          <li>ICF PCC · KPC · EMCC Senior Practitioner</li>
+          <li>경희대학교 경영대학원 코칭사이언스 석사</li>
+          <li>경희대학교 일반대학원 통합의료인문학 박사과정</li>
+          <li>2023 서울특별시장 표창</li>
+          <li>공기업 · 공공기관 면접위원</li>
+          <li>前 한국직업방송 「열려라 성공취업」 전문 패널</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="team" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow">Coaches &amp; Instructors</p><h2>주제마다 그 분야에서<br>일해 온 사람이 맡습니다</h2></div>
+        <p>국제 인증 코치와 분야별 실무 전문가가 함께합니다. 과정의 주제와 대상에 맞춰 강사진을 구성합니다.</p>
+      </div>
+      <ul class="team">
+        <li><p class="role">AI 교육 · HRD</p><h3>곽자향</h3><p>ICF PCC. HRD 경력 19년. 삼성중공업, 포레시아 AI 실무 교육.</p></li>
+        <li><p class="role">전직지원 · 커리어 컨설팅</p><h3>박미선 이사</h3><p>한양대 경영전문대학원 전략프로젝트경영 석사. 제니엘 전직지원팀장, 서초여성가족플라자 경력개발팀장 역임.</p></li>
+        <li><p class="role">비즈니스 코칭 · 리더십</p><h3>김영헌 교수</h3><p>한국코치협회 명예회장. 경희대 코칭사이언스 주임교수.</p></li>
+        <li><p class="role">코칭 자격 · 역량</p><h3>이범석 교수</h3><p>ICF 코칭 전문가. CKA 해설서 저자, 코칭 프로그램 자문.</p></li>
+        <li><p class="role">리더십 · 의사소통</p><h3>정선미 코치</h3><p>롯데 GL 승진자 과정 전문 퍼실리테이터.</p></li>
+        <li><p class="role">AI 콘텐츠 · 영상</p><h3>박민욱</h3><p>AI 이미지와 영상 제작, 업무 자동화 전문.</p></li>
+        <li><p class="role">콘텐츠 · 라이브커머스</p><h3>정진희</h3><p>경영컨설팅 석사. 숏폼과 크리에이터 양성.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec band" id="contact">
+    <div class="wrap contact">
+      <div>
+        <p class="eyebrow">Contact</p>
+        <h2>어떤 변화가<br>필요하신가요</h2>
+        <p class="how">대상과 인원, 원하는 시기만 알려주셔도 됩니다. 1영업일 안에 담당 코치가 직접 연락드립니다.</p>
+        <dl class="direct">
+          <div><div><dt>전화</dt><dd id="c-tel">010-3226-2008</dd></div><button class="copy" type="button" data-copy="c-tel">복사</button></div>
+          <div><div><dt>이메일</dt><dd id="c-mail">tenxcnc@gmail.com</dd></div><button class="copy" type="button" data-copy="c-mail">복사</button></div>
+        </dl>
+      </div>
+      <form id="inq" novalidate>
+        <fieldset>
+          <legend>문의 유형</legend>
+          <div class="kinds">
+            <label><input type="radio" name="kind" id="k-ai" value="AI교육" checked><span>AI 교육</span></label>
+            <label><input type="radio" name="kind" id="k-biz" value="기업교육"><span>리더십 · 조직문화</span></label>
+            <label><input type="radio" name="kind" id="k-me" value="개인코칭"><span>개인 코칭 · 커리어</span></label>
+          </div>
+        </fieldset>
+        <div class="f"><label for="f-name">이름</label><input type="text" id="f-name" autocomplete="name" required></div>
+        <div class="f"><label for="f-company">소속 (회사 · 기관)</label><input type="text" id="f-company" autocomplete="organization"></div>
+        <div class="f"><label for="f-phone">연락처</label><input type="tel" id="f-phone" autocomplete="tel" placeholder="010-0000-0000" required></div>
+        <div class="f"><label for="f-email">이메일</label><input type="email" id="f-email" autocomplete="email"></div>
+        <div class="f full"><label for="f-msg">문의 내용</label><textarea id="f-msg" placeholder="교육 대상, 예상 인원, 희망 시기를 적어주시면 더 빨리 안내해 드릴 수 있습니다."></textarea></div>
+        <label class="agree" for="f-agree"><input type="checkbox" id="f-agree" required><span>상담 안내를 위한 개인정보(이름, 연락처, 이메일) 수집과 이용에 동의합니다. 수집한 정보는 상담 목적으로만 쓰며 상담이 끝나고 1년 뒤 삭제합니다.</span></label>
+        <div class="send">
+          <button class="btn" type="submit" id="f-send">문의 보내기 <span class="arr" aria-hidden="true">→</span></button>
+          <p class="msg" id="f-out" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><b>TENX</b><p style="margin-top:12px">텐엑스 코칭컨설팅 · 대표 박세연</p><p>사업자등록번호 567-21-01356</p></div>
+    <div><p>경기도 부천시 원미구 석천로 13, 광명빌딩 506호</p><p>010-3226-2008 · 0507-1321-2008 · tenxcnc@gmail.com</p><p>© 2026 TENX Coaching &amp; Consulting</p></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // 조직 / 개인 탭
+  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+  function pick(t,focus){
+    tabs.forEach(function(x){
+      var on=x===t; x.setAttribute('aria-selected',on); x.tabIndex=on?0:-1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden=!on;
+    });
+    if(focus)t.focus();
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){pick(t)});
+    t.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();pick(tabs[(i+1)%tabs.length],true)}
+    });
+  });
+  // 개인 프로그램으로 들어온 문의는 유형을 미리 맞춰 둔다
+  document.querySelectorAll('#pane-me a[href="#contact"]').forEach(function(a){
+    a.addEventListener('click',function(){document.getElementById('k-me').checked=true});
+  });
+
+  // 모바일 메뉴
+  var mb=document.getElementById('menuBtn'),nav=document.getElementById('nav');
+  mb.addEventListener('click',function(){var o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.textContent=o?'닫기':'메뉴'});
+  nav.addEventListener('click',function(e){if(e.target.tagName==='A'){nav.classList.remove('open');mb.setAttribute('aria-expanded',false);mb.textContent='메뉴'}});
+
+  // 연락처 복사
+  document.querySelectorAll('.copy').forEach(function(b){
+    b.addEventListener('click',function(){
+      var el=document.getElementById(b.dataset.copy),txt=el.textContent;
+      function sel(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r)}
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(function(){b.textContent='복사됨';setTimeout(function(){b.textContent='복사'},1600)},sel);
+      }else sel();
+    });
+  });
+
+  // 문의 폼 : 기존 텐엑스 문의 시트(구글 앱스스크립트)로 전송
+  var ENDPOINT='https://script.google.com/macros/s/AKfycbxA_dm77ZgPB2rtZ927a9-bOTX6EAyE_1eGX5wtzBqLB0YdhTe8x-upqI_h3uhveXia/exec';
+  var form=document.getElementById('inq'),out=document.getElementById('f-out'),send=document.getElementById('f-send');
+  function v(id){return document.getElementById(id).value.trim()}
+  function say(t,err){out.textContent=t;out.className='msg'+(err?' err':'')}
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!v('f-name')){say('이름을 적어주세요.',1);document.getElementById('f-name').focus();return}
+    if(!v('f-phone')&&!v('f-email')){say('연락처나 이메일 중 하나는 적어주세요.',1);document.getElementById('f-phone').focus();return}
+    if(!document.getElementById('f-agree').checked){say('개인정보 수집과 이용에 동의해 주세요.',1);return}
+    var data={type:form.kind.value,company:v('f-company'),name:v('f-name'),phone:v('f-phone'),email:v('f-email'),
+      position:'',headcount:'',courses:'',target:'',method:'',schedule:'',budget:'',message:v('f-msg'),marketing:'미동의',
+      timestamp:new Date().toLocaleString('ko-KR')};
+    send.disabled=true;say('보내는 중입니다.');
+    fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+      .then(function(){form.reset();say('문의를 보냈습니다. 1영업일 안에 연락드리겠습니다.')})
+      .catch(function(){say('지금은 전송이 되지 않습니다. 왼쪽 전화나 이메일로 연락해 주세요.',1)})
+      .then(function(){send.disabled=false});
+  });
+})();
+</script>
+</body>
+</html>

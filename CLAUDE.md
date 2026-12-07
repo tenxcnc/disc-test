@@ -1,0 +1,66 @@
+# 텐엑스(TENX) 코칭컨설팅 홈페이지 작업 지침
+
+이 저장소에서 텐엑스 회사 홈페이지, 대표 프로필, 제안서를 만든다. 새 세션은 이 파일부터 읽고 시작한다.
+대표는 박세연. 대화는 한국어로 한다. 공개 저장소이므로 개인 연락처나 내부 계획을 커밋하지 않는다.
+
+## 폴더 구조
+
+| 경로 | 내용 |
+|---|---|
+| `index.html` (저장소 루트) | DISC 행동유형 진단. 홈페이지와 별개, 건드리지 않는다 |
+| `tenx/index-v3.html` 외 | **현재 메인 버전(밝은 진열형)**. 직접 고치지 말고 생성기로 만든다 |
+| `tenx/index.html` | 블랙 버전 (순수 #000, 네온 #B4FF39는 글자·버튼에만, 번짐·그라데이션 금지) |
+| `tenx/index-light.html` | 화이트 버전 (강조 #06439E) |
+| `tenx/tenx-ai/`, `tenx/tenx-biz/` | 예전 어두운 문의 페이지. 블랙·화이트 버전 전용 |
+| `tenx/assets/` | `v3.css` 메인 스타일, `v3.js`, `profile.css`, `app.js`·`app-config.js`(회원·결제) |
+| `tenx/img/` | 사이트 이미지. `field/` 현장 사진, `logos/` 고객사 로고, `seocho/` 서초 소개서 |
+| `tenx/tools/` | 생성기 (아래 명령) |
+| `tenx/profile/`, `tenx/proposal/` | 대표 프로필 PPT, 제안서 템플릿 3종 |
+| `tenx/setup/` | Supabase SQL, 회원·결제 연결 안내 |
+| `tenx/netlify/functions/` | 결제 승인 함수 (토스페이먼츠) |
+| `tenx/_source/` | 예전 작업물과 원본 자료 보관. 목록은 `tenx/_source/MANIFEST.md` |
+| `skills/homepage-master/` | 홈페이지 제작 마스터 스킬 |
+
+## 만드는 명령 (모두 `tenx` 폴더에서)
+
+```
+python3 tools/build_v3.py                              # 밝은 버전 전 페이지 (index-v3, corporate, coaching, career, make, people, free, inquiry, privacy, terms, login, signup, mypage, admin, checkout, pay-*)
+PYTHONPATH=tools python3 tools/build_profile_web.py    # profile.html, card.html, park-seyeon.vcf
+PYTHONPATH=tools python3 tools/build_profile_ppt.py    # profile/박세연_강사프로필_2026.12.pptx
+python3 tools/build_proposals.py                       # proposal/ 제안서 템플릿 3종
+```
+대표 프로필 내용은 `tools/profile_data.py` 한 곳에서 고치면 웹·명함·PPT에 모두 반영된다.
+강사진 소개는 `build_v3.py`의 `TEAM`(짧은 카드)과 `PRO`(강사·도서 페이지 상세)를 함께 고친다.
+
+미리보기: https://claude.ai/artifact/V4xjBxZqNm4yi8uiP4jNQd (밝은 버전), https://claude.ai/artifact/6uoB6pfXsmu6W695s687Vt (블랙·화이트)
+미리보기용 복사본은 `index-v3.html`을 `index.html`로, `../index.html`을 `free.html`로 바꿔 올린다.
+
+## 반드시 지킬 것
+
+- **로고 색은 절대 바꾸지 않는다.** 배경 제거와 크기 조정만 한다. 어두운 바탕에는 흰 칩 위에 올린다.
+- **사진 속 참가자 얼굴은 모두 흐리게 처리한다.** 강사 본인만 예외. 수어 통역사 등 제3자는 잘라낸다.
+- **없는 숫자·후기·실적을 만들지 않는다.** 근거 없는 수치(예: 누적 수강생 5,000+)는 빼고, 모르는 것은 "오픈 예정"·"출간 준비 중"처럼 사실대로 적는다.
+- 제안·방향 질문은 의견을 먼저 내고 승인 후 진행한다. 직접 지시는 바로 실행한다.
+- 새 CSS 클래스는 기존 이름과 겹치는지 먼저 확인한다 (`.band`, `.who`, `.faces` 충돌 전례).
+- 글은 쉬운 한국어, AI 티 나는 표현 금지. `word-break: keep-all`.
+- 변경 후 `tools` QA(가로 넘침, 깨진 이미지·링크)를 PC 1360px, 모바일 390px에서 확인한다.
+
+## 확정된 사실
+
+- 주소는 **경기도 부천시 원미구 석천로 13, 광명빌딩 506호**로 통일 (브로셔 이미지의 장말로 137은 원본 수정 필요).
+- 사업자등록번호 567-21-01356, 연락처 010-3226-2008, tenxcnc@gmail.com
+- 박세연 자격: ICF PCC(2027.11까지), **ICF CSS 보유(2026.12 인증, 2029.11까지)**, **ICF MCS 심사 중**, KPC, EMCC Senior Practitioner. 경력 23년(2002~).
+- 한국코치협회 2026 올해의 코칭 도서상 비즈니스·리더십 부문 최우수상은 **곽자향 『스스로 움직이는 팀』에만** 해당 (교보 링크).
+- 『현장이 말하게 하라』(민선규·곽자향)는 **출간 준비 중**. 『단단한 삶』(정선미 외)은 알라딘 링크.
+- 강사진: 박세연(대표), 이범석 교수, 김영헌 교수, 곽자향 교육이사, 박미선 이사, 정선미 코치, 민선규 파트너 코치. **박민욱·전의진·김이화는 목록에서 제외.**
+- 헤더 단체 사진은 `img/team.webp` 유지 (가운데 남성은 이범석 교수).
+- 고객사 로고 띠에 포레시아(정식 로고 미확보), 성동구, 한국직업방송은 아직 없음.
+
+## 진행 중 · 대표 확인 필요
+
+- 회원·결제: Supabase와 토스페이먼츠 키를 받아야 동작. 비밀 키는 Netlify 환경 변수에만 넣는다. 순서는 `tenx/setup/README.md`.
+- 통신판매업 신고번호, 이용약관·환불 규정 확정, 개인정보처리방침에 회원·결제 항목 추가.
+- 강사 한마디(이범석·김영헌·박미선·정선미)는 초안. 본인 확인 필요.
+- 고객사 로고, 서초 10개사 소개서, 포레시아 사례의 게시 허락.
+- 배포: Netlify 주소로 먼저 열고 도메인은 나중에 연결. 어느 버전을 `index.html`로 할지 미정.
+- 예전 아임웹 사이트는 호스팅 만료. 내용은 대표가 어사이드로 백업해 올려 주기로 함.

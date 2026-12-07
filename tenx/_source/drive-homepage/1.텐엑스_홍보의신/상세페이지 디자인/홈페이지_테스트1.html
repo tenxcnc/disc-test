@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>세연 | 코칭 & 컨설팅 · 교육</title>
+  <meta name="description" content="코칭·컨설팅·교육 프로그램 및 포트폴리오 소개. 기업/기관 특강, 워크숍, 리더십 코칭." />
+
+  <style>
+    :root{
+      --bg: #0b0d12;
+      --surface: #111524;
+      --text: #e9ecf5;
+      --muted: #a6afc3;
+      --line: rgba(255,255,255,.10);
+      --accent: #7c5cff;
+      --accent2:#22c55e;
+      --shadow: 0 12px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+      --max: 1120px;
+    }
+    [data-theme="light"]{
+      --bg:#ffffff;
+      --surface:#f5f7ff;
+      --text:#101223;
+      --muted:#5a647a;
+      --line: rgba(0,0,0,.10);
+      --shadow: 0 12px 30px rgba(10,20,60,.12);
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", Arial, "Apple SD Gothic Neo";
+      background: radial-gradient(1200px 600px at 20% -10%, rgba(124,92,255,.25), transparent 60%),
+                  radial-gradient(900px 500px at 90% 10%, rgba(34,197,94,.20), transparent 55%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      overflow-x:hidden;
+    }
+
+    a{color:inherit; text-decoration:none}
+    .container{max-width:var(--max); margin:0 auto; padding:0 18px}
+
+    /* Header */
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: color-mix(in oklab, var(--bg) 75%, transparent);
+      border-bottom:1px solid var(--line);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      height:64px;
+    }
+    .brand{
+      display:flex; gap:10px; align-items:center; font-weight:800;
+      letter-spacing:-.02em;
+    }
+    .dot{
+      width:10px; height:10px; border-radius:50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 0 6px color-mix(in oklab, var(--accent) 20%, transparent);
+    }
+    nav ul{
+      list-style:none; display:flex; gap:14px; padding:0; margin:0;
+      align-items:center;
+    }
+    nav a{
+      padding:10px 10px; border-radius:12px; color:var(--muted);
+      font-weight:650;
+    }
+    nav a:hover{background: color-mix(in oklab, var(--surface) 65%, transparent); color:var(--text)}
+    .actions{display:flex; gap:10px; align-items:center}
+    .btn{
+      border:1px solid var(--line);
+      background: color-mix(in oklab, var(--surface) 75%, transparent);
+      padding:10px 12px; border-radius:14px;
+      box-shadow: var(--shadow);
+      font-weight:700;
+      cursor:pointer;
+    }
+    .btn.primary{
+      border-color: transparent;
+      background: linear-gradient(135deg, var(--accent), color-mix(in oklab, var(--accent2) 45%, var(--accent)));
+      color:white;
+    }
+    .btn.ghost{box-shadow:none; background:transparent}
+    .toggle{display:flex; gap:8px; align-items:center; color:var(--muted); font-weight:700}
+    .toggle input{accent-color: var(--accent)}
+
+    /* Hero */
+    .hero{
+      padding:72px 0 30px;
+    }
+    .hero-grid{
+      display:grid; grid-template-columns: 1.15fr .85fr; gap:24px;
+      align-items:stretch;
+    }
+    .card{
+      background: color-mix(in oklab, var(--surface) 85%, transparent);
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .hero-main{padding:28px}
+    .kicker{
+      display:inline-flex; gap:8px; align-items:center;
+      color: var(--muted);
+      border:1px solid var(--line);
+      padding:8px 12px; border-radius:999px;
+      background: color-mix(in oklab, var(--surface) 70%, transparent);
+      font-weight:700;
+    }
+    h1{
+      margin:14px 0 10px;
+      font-size: clamp(28px, 4vw, 44px);
+      letter-spacing:-.04em;
+      line-height:1.12;
+    }
+    .lead{color:var(--muted); font-size:16px; margin:0 0 18px}
+    .hero-ctas{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px}
+    .stats{
+      display:flex; gap:10px; flex-wrap:wrap; margin-top:18px;
+    }
+    .pill{
+      border:1px solid var(--line);
+      padding:10px 12px; border-radius:14px;
+      color:var(--muted);
+      background: color-mix(in oklab, var(--surface) 60%, transparent);
+      font-weight:700;
+    }
+    .hero-side{padding:22px; display:flex; flex-direction:column; gap:12px}
+    .side-title{font-weight:900; letter-spacing:-.02em}
+    .side-item{
+      padding:14px; border-radius:16px;
+      border:1px dashed color-mix(in oklab, var(--line) 70%, transparent);
+      color:var(--muted);
+      background: color-mix(in oklab, var(--surface) 55%, transparent);
+    }
+
+    /* Sections */
+    section{padding:52px 0}
+    .section-title{
+      display:flex; align-items:flex-end; justify-content:space-between;
+      gap:12px; margin-bottom:16px;
+    }
+    .section-title h2{
+      margin:0; font-size:24px; letter-spacing:-.03em;
+    }
+    .section-title p{margin:0; color:var(--muted)}
+    .grid{
+      display:grid; grid-template-columns: repeat(12, 1fr); gap:14px;
+    }
+    .col-4{grid-column: span 4}
+    .col-6{grid-column: span 6}
+    .col-12{grid-column: span 12}
+    .item{padding:18px}
+    .item h3{margin:0 0 8px; letter-spacing:-.02em}
+    .item p{margin:0; color:var(--muted)}
+    .tagrow{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px}
+    .tag{
+      font-size:12px; font-weight:750;
+      border:1px solid var(--line);
+      padding:6px 10px; border-radius:999px;
+      color:var(--muted);
+      background: color-mix(in oklab, var(--surface) 60%, transparent);
+    }
+
+    /* Portfolio list */
+    .work{padding:18px}
+    .workhead{display:flex; justify-content:space-between; gap:12px; align-items:center}
+    .worktitle{font-weight:900}
+    .workmeta{color:var(--muted); font-size:13px}
+    .workdesc{color:var(--muted); margin:10px 0 0}
+    .work a.btn{display:inline-block; margin-top:12px}
+
+    /* FAQ */
+    details{
+      border:1px solid var(--line);
+      border-radius:16px;
+      background: color-mix(in oklab, var(--surface) 70%, transparent);
+      padding:14px 16px;
+    }
+    details summary{
+      cursor:pointer; font-weight:850; color:var(--text);
+      list-style:none;
+    }
+    details summary::-webkit-details-marker{display:none}
+    details p{color:var(--muted); margin:10px 0 0}
+
+    /* Contact */
+    form{display:grid; gap:10px}
+    input, textarea{
+      width:100%;
+      border:1px solid var(--line);
+      background: color-mix(in oklab, var(--surface) 60%, transparent);
+      border-radius:14px;
+      padding:12px 12px;
+      color:var(--text);
+      outline:none;
+    }
+    textarea{min-height:120px; resize:vertical}
+    .two{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+
+    footer{padding:26px 0 40px; border-top:1px solid var(--line); color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width: 880px){
+      .hero-grid{grid-template-columns: 1fr}
+      nav ul{display:none}
+      .col-4{grid-column: span 12}
+      .col-6{grid-column: span 12}
+      .two{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+
+<body data-theme="dark">
+  <header>
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="#top" aria-label="홈으로">
+          <span class="dot"></span>
+          <span>세연 · Coaching & Consulting</span>
+        </a>
+
+        <nav aria-label="주요 메뉴">
+          <ul>
+            <li><a href="#about">소개</a></li>
+            <li><a href="#services">서비스</a></li>
+            <li><a href="#work">포트폴리오</a></li>
+            <li><a href="#reviews">후기</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">문의</a></li>
+          </ul>
+        </nav>
+
+        <div class="actions">
+          <label class="toggle" title="다크/라이트 모드">
+            <input id="themeToggle" type="checkbox" checked />
+            <span>Dark</span>
+          </label>
+          <a class="btn primary" href="#contact">상담/문의</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="card hero-main">
+            <span class="kicker">현장형 코칭 · 교육 · 컨설팅</span>
+            <h1>
+              조직과 개인의 “실행”을<br/>
+              끝까지 만들어내는 코칭/교육
+            </h1>
+            <p class="lead">
+              리더십 · 커뮤니케이션 · 프로그램 기획 · AI 활용까지.<br/>
+              말로 끝내지 않고, <b>결과물</b>로 남게 설계합니다.
+            </p>
+
+            <div class="hero-ctas">
+              <a class="btn primary" href="#contact">지금 문의하기</a>
+              <a class="btn" href="#work">사례/포트폴리오 보기</a>
+              <a class="btn ghost" href="#services">프로그램 확인</a>
+            </div>
+
+            <div class="stats">
+              <span class="pill">경력: 20+년(예시)</span>
+              <span class="pill">강의/워크숍: 000회(예시)</span>
+              <span class="pill">대상: 기업·기관·개인</span>
+            </div>
+          </div>
+
+          <div class="card hero-side">
+            <div class="side-title">빠른 안내</div>
+            <div class="side-item">✅ 기업/기관 특강 · 워크숍 (맞춤형)</div>
+            <div class="side-item">✅ 리더/팀 커뮤니케이션 코칭</div>
+            <div class="side-item">✅ 교육 프로그램 기획 & 제안서 코칭</div>
+            <div class="side-item">✅ AI 기반 콘텐츠/업무 효율 워크숍</div>
+            <div class="side-item" style="font-weight:800; color:var(--text);">
+              “원하는 결과”를 적어주세요. 그에 맞춰 설계합니다.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="container">
+        <div class="section-title">
+          <h2>소개</h2>
+          <p>누구를 위해 · 무엇을 · 어떻게</p>
+        </div>
+
+        <div class="grid">
+          <div class="card item col-6">
+            <h3>저는 이런 문제를 해결합니다</h3>
+            <p>
+              (예시) 조직 안에서 말이 안 통하고, 실행이 안 되고, 교육이 “행사”로 끝나는 문제를
+              <b>현장 적용</b> 중심으로 바꿉니다.
+            </p>
+            <div class="tagrow">
+              <span class="tag">리더십</span><span class="tag">커뮤니케이션</span>
+              <span class="tag">퍼실리테이션</span><span class="tag">코칭</span>
+              <span class="tag">AI 활용</span>
+            </div>
+          </div>
+
+          <div class="card item col-6">
+            <h3>일하는 방식</h3>
+            <p>
+              (예시) 진단 → 설계 → 실습 → 결과물 도출 → 현장 적용 체크.<br/>
+              “좋았다”가 아니라 <b>남는 변화</b>를 만듭니다.
+            </p>
+            <div class="tagrow">
+              <span class="tag">사전 설문</span><span class="tag">실습 중심</span>
+              <span class="tag">자료 제공</span><span class="tag">사후 피드백</span>
+            </div>
+          </div>
+
+          <div class="card item col-4">
+            <h3>강점 1</h3>
+            <p>(예시) 복잡한 내용을 쉽게 구조화해서 전달</p>
+          </div>
+          <div class="card item col-4">
+            <h3>강점 2</h3>
+            <p>(예시) 참여형 진행으로 몰입과 실행을 끌어냄</p>
+          </div>
+          <div class="card item col-4">
+            <h3>강점 3</h3>
+            <p>(예시) 교육/코칭 결과물을 문서/템플릿으로 남김</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="container">
+        <div class="section-title">
+          <h2>서비스</h2>
+          <p>카드 클릭 대신, 바로 “문의”로 이어지는 구조</p>
+        </div>
+
+        <div class="grid">
+          <div class="card item col-4">
+            <h3>기업·기관 특강/워크숍</h3>
+            <p>대상·목표에 맞춰 커리큘럼 커스터마이징</p>
+            <div class="tagrow">
+              <span class="tag">2~8시간</span><span class="tag">맞춤 설계</span>
+            </div>
+          </div>
+
+          <div class="card item col-4">
+            <h3>리더십·커뮤니케이션 코칭</h3>
+            <p>리더/팀의 실제 대화·회의·피드백을 바꾸는 코칭</p>
+            <div class="tagrow">
+              <span class="tag">1:1/그룹</span><span class="tag">현장 적용</span>
+            </div>
+          </div>
+
+          <div class="card item col-4">
+            <h3>프로그램 기획/제안서 코칭</h3>
+            <p>돌봄·교육·조직 프로그램을 “제안 가능한 문서”로 완성</p>
+            <div class="tagrow">
+              <span class="tag">템플릿 제공</span><span class="tag">실습</span>
+            </div>
+          </div>
+
+          <div class="card item col-6">
+            <h3>AI 활용 교육(업무/콘텐츠)</h3>
+            <p>ChatGPT 등 도구를 “업무 흐름”에 붙여 성과로 연결</p>
+            <div class="tagrow">
+              <span class="tag">실습형</span><span class="tag">자동화</span><span class="tag">생산성</span>
+            </div>
+          </div>
+
+          <div class="card item col-6">
+            <h3>개인 브랜딩 & 콘텐츠 전략</h3>
+            <p>유튜브/블로그/랜딩페이지까지 “지속 가능한 구조” 설계</p>
+            <div class="tagrow">
+              <span class="tag">퍼널</span><span class="tag">SEO</span><span class="tag">콘텐츠</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:14px">
+          <a class="btn primary" href="#contact">서비스 문의하기</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK / PORTFOLIO -->
+    <section id="work">
+      <div class="container">
+        <div class="section-title">
+          <h2>포트폴리오</h2>
+          <p>사례는 “결과 중심”으로 짧게</p>
+        </div>
+
+        <div class="grid">
+          <div class="card work col-4">
+            <div class="workhead">
+              <div class="worktitle">사례 01</div>
+              <div class="workmeta">기업 워크숍</div>
+            </div>
+            <p class="workdesc">(예시) 갈등이 잦던 팀의 회의 구조를 재설계 → 실행률 상승</p>
+            <a class="btn" href="#contact">이 방식 문의</a>
+          </div>
+
+          <div class="card work col-4">
+            <div class="workhead">
+              <div class="worktitle">사례 02</div>
+              <div class="workmeta">교육 프로그램</div>
+            </div>
+            <p class="workdesc">(예시) 4시간 실습형 과정으로 기획서 70% 이상 완성</p>
+            <a class="btn" href="#contact">커리큘럼 요청</a>
+          </div>
+
+          <div class="card work col-4">
+            <div class="workhead">
+              <div class="worktitle">사례 03</div>
+              <div class="workmeta">AI 활용</div>
+            </div>
+            <p class="workdesc">(예시) 콘텐츠 제작 프로세스 표준화 → 제작 시간 단축</p>
+            <a class="btn" href="#contact">적용 가능성 문의</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section id="reviews">
+      <div class="container">
+        <div class="section-title">
+          <h2>후기</h2>
+          <p>신뢰는 짧고 선명하게</p>
+        </div>
+
+        <div class="grid">
+          <div class="card item col-4">
+            <h3>“바로 써먹었습니다.”</h3>
+            <p>(예시) 실습 후 현장 적용까지 이어져서 만족도가 높았습니다.</p>
+          </div>
+          <div class="card item col-4">
+            <h3>“조직 분위기가 달라졌어요.”</h3>
+            <p>(예시) 대화 방식이 바뀌니 팀 갈등이 줄어들었습니다.</p>
+          </div>
+          <div class="card item col-4">
+            <h3>“결과물이 남는 교육”</h3>
+            <p>(예시) 템플릿과 자료가 남아 내부 확산이 쉬웠습니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-title">
+          <h2>FAQ</h2>
+          <p>문의 전에 가장 많이 묻는 것들</p>
+        </div>
+
+        <div class="grid">
+          <div class="col-6">
+            <details open>
+              <summary>비용은 어떻게 정해지나요?</summary>
+              <p>대상/시간/인원/맞춤 설계 범위에 따라 견적이 달라집니다. 목표와 상황을 알려주시면 제안서 형태로 안내합니다.</p>
+            </details>
+          </div>
+          <div class="col-6">
+            <details>
+              <summary>온라인/오프라인 모두 가능한가요?</summary>
+              <p>가능합니다. 온라인은 실습 동선(자료/링크/과제)을 미리 설계해 몰입도를 유지합니다.</p>
+            </details>
+          </div>
+          <div class="col-6">
+            <details>
+              <summary>맞춤형 커리큘럼도 되나요?</summary>
+              <p>가능합니다. 사전 설문/인터뷰 기반으로 조직의 실제 이슈에 맞춰 구성합니다.</p>
+            </details>
+          </div>
+          <div class="col-6">
+            <details>
+              <summary>결과물(문서/템플릿) 제공되나요?</summary>
+              <p>네. 현장 적용을 위해 템플릿·체크리스트·가이드 문서를 제공하는 방식으로 설계할 수 있습니다.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-title">
+          <h2>문의</h2>
+          <p>필요한 결과를 적어주시면, 그에 맞춰 설계해드릴게요.</p>
+        </div>
+
+        <div class="grid">
+          <div class="card item col-6">
+            <h3>연락 채널</h3>
+            <p>
+              이메일: <a href="mailto:your@email.com">your@email.com</a><br/>
+              전화: <a href="tel:01000001234">010-0000-1234</a><br/>
+              오픈채팅/인스타/유튜브/블로그 링크 영역(추가 예정)
+            </p>
+            <div class="tagrow">
+              <span class="tag">24h 내 회신(예시)</span>
+              <span class="tag">기업/기관 환영</span>
+            </div>
+          </div>
+
+          <div class="card item col-6">
+            <h3>문의 폼</h3>
+            <form id="contactForm">
+              <div class="two">
+                <input name="name" placeholder="이름" required />
+                <input name="org" placeholder="소속/기관명" />
+              </div>
+              <div class="two">
+                <input name="phone" placeholder="연락처" />
+                <input name="email" type="email" placeholder="이메일" />
+              </div>
+              <textarea name="message" placeholder="원하는 결과/상황/희망 일정 등을 적어주세요" required></textarea>
+              <button class="btn primary" type="submit">문의 제출</button>
+              <p style="margin:0; color:var(--muted); font-size:12px;">
+                ※ 현재는 데모입니다. (추후 이메일 전송/노션 DB 연동 가능)
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <div style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+          <div>© <span id="year"></span> 세연. All rights reserved.</div>
+          <div>Powered by HTML Starter · 추후 디자인 확장 예정</div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        const id = a.getAttribute('href');
+        if(!id || id === '#') return;
+        const el = document.querySelector(id);
+        if(el){
+          e.preventDefault();
+          el.scrollIntoView({behavior:'smooth', block:'start'});
+        }
+      });
+    });
+
+    // Theme toggle
+    const toggle = document.getElementById('themeToggle');
+    const root = document.body;
+    const saved = localStorage.getItem('theme');
+    if(saved){
+      root.setAttribute('data-theme', saved);
+      toggle.checked = saved !== 'light';
+    }
+    toggle.addEventListener('change', ()=>{
+      const next = toggle.checked ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+
+    // Contact form demo
+    document.getElementById('contactForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      alert('문의가 제출되었습니다(데모). 실제 전송은 추후 연동해드릴게요!');
+      e.target.reset();
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
