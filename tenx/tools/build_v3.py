@@ -362,8 +362,20 @@ def build_home():
     page("index-v3.html", "텐엑스 코칭컨설팅", "회사로 찾아가는 AI 실무 교육, 코치를 위한 심화 클래스, 1:1 포트폴리오 컨설팅. 텐엑스 코칭컨설팅.", body)
 
 
+# 분야별 헤더 사진 (참가자 얼굴은 흐림 처리된 파일만 쓴다)
+HEAD_IMG = {"기업교육": ("img/field/forvia.jpg", "center 35%"), "코칭": ("img/field/coaching2.jpg", "center 30%"),
+            "취업 · 커리어": ("img/scene-camp.jpg", "center 40%"), "제작": ("img/seocho/collage.jpg", "center"),
+            "강사 · 도서": ("img/field/suwon.jpg", "center 30%"), "무료 자료": ("img/hdr-free.jpg", "center"),
+            "교육 문의": ("img/scene-corp.jpg", "center 40%")}
+
+
 def head(tone, crumb, h1, p, btns):
-    b = "".join(f'<a class="btn {c}" href="{h}">{t}</a>' for h, t, c in btns)
+    img = HEAD_IMG.get(crumb)
+    b = "".join(f'<a class="btn {c if not (img and c == "btn-line") else "btn-ghost"}" href="{h}">{t}</a>' for h, t, c in btns)
+    if img:
+        return (f'  <section class="page-head ph-hero" style="background-image:url({img[0]});background-position:{img[1]}"><div class="wrap">'
+                f'<p class="crumb"><a href="index-v3.html">홈</a> › <b>{crumb}</b></p>'
+                f'<h1>{h1}</h1><p>{p}</p><div class="btns">{b}</div></div></section>\n')
     return (f'  <section class="page-head {tone}"><div class="wrap"><p class="crumb"><a href="index-v3.html">홈</a> › {crumb}</p>'
             f'<h1>{h1}</h1><p>{p}</p><div class="btns">{b}</div></div></section>\n')
 
