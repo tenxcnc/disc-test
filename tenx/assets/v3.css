@@ -498,3 +498,19 @@ body.a-corp .page-head.ph-hero{--a:#8FB0FF}body.a-coach .page-head.ph-hero{--a:#
 .btn-ghost{background:transparent;border-color:rgba(255,255,255,.6);color:#fff}
 .btn-ghost:hover{background:#fff;color:var(--ink)}
 @media (max-width:760px){.page-head.ph-hero .wrap{min-height:0;padding-block:44px 48px}.page-head.ph-hero::before{background:linear-gradient(180deg,rgba(11,18,34,.75),rgba(11,18,34,.82))}.page-head.ph-hero .crumb{margin-bottom:18px}.page-head.ph-hero h1{font-size:25px}.page-head.ph-hero p{font-size:15px}}
+/* 사람들 페이지 : 짧은 카드, 높이를 맞춘다 */
+.ptabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.ptabs button{border:1px solid var(--line-2);background:#fff;border-radius:999px;padding:9px 18px;font:700 14.5px var(--font);color:var(--ink-2);cursor:pointer}
+.ptabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.crew{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.crew>li{display:flex;gap:16px;align-items:flex-start;border:1px solid var(--line);border-radius:var(--r);padding:20px;background:#fff;min-height:150px}
+.crew>li[hidden]{display:none}
+.crew img,.crew .ini{flex:none;width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:top;background:var(--soft);display:grid;place-items:center;font-weight:800;font-size:20px;color:var(--blue)}
+.crew small{display:block;font-size:12.5px;font-weight:700;color:var(--blue)}
+.crew b{display:block;font-size:18px;margin-top:2px}
+.crew b em{font-style:normal;font-size:14px;font-weight:600;color:var(--ink-3);margin-left:6px}
+.crew ul{margin-top:8px;display:grid;gap:3px}
+.crew ul li{font-size:13.5px;color:var(--ink-2);line-height:1.5;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.crew ul li.tbd{color:var(--ink-3)}
+@media (max-width:1000px){.crew{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.crew{grid-template-columns:1fr;gap:10px}.crew>li{min-height:0;padding:16px}.crew ul li{-webkit-line-clamp:2}}

@@ -3,7 +3,7 @@
 
 머리(메뉴)와 꼬리(푸터), 문의 영역이 모든 페이지에 똑같이 들어가므로
 여기서 한 번만 고치고 `python3 tools/build_v3.py` 를 실행하면 7개 페이지가 다시 만들어진다.
-만들어지는 파일: index-v3.html, corporate.html, coaching.html, career.html, make.html, people.html, free.html
+만들어지는 파일: index-v3.html, corporate.html, coaching.html, career.html, make.html, people.html, books.html, free.html
 """
 import os, html
 
@@ -24,7 +24,7 @@ PHOTO = {  # 사람 사진. 없으면 이름 첫 글자로 대신한다
 SCENE = {"career": "", "corp": "img/scene-corp.jpg", "camp": "img/scene-camp.jpg"}  # 현장 사진 (얼굴 가림 처리한 것만)
 
 NAV = [("corporate.html", "기업교육"), ("coaching.html", "코칭"), ("career.html", "취업 · 커리어"),
-       ("make.html", "제작"), ("people.html", "강사 · 도서"), ("free.html", "무료 자료")]
+       ("make.html", "제작"), ("people.html", "사람들"), ("books.html", "도서"), ("free.html", "무료 자료")]
 
 
 def face(name, cls=""):
@@ -37,7 +37,7 @@ def face(name, cls=""):
 HOME_LABS = {"free": ("free", "무료 자료"), "corp": ("corp", "기업교육"), "coach": ("coach", "코칭"),
              "career": ("career", "취업 · 커리어"), "make": ("make", "제작"), "people": ("people", "강사진")}
 AREA = {"corporate.html": "corp", "coaching.html": "coach", "career.html": "career", "make.html": "make",
-        "people.html": "people", "free.html": "free"}
+        "people.html": "people", "books.html": "people", "free.html": "free"}
 
 
 def dress(body, home):
@@ -183,42 +183,43 @@ TEAM = [("코칭 자격 · 역량", "이범석", "이범석 교수", "ICF 최상
         ("파트너 코치 · 현장 리더십", "민선규", "민선규 코치", "자동차 산업 현장 25년, 경영자이자 코치.")]
 
 # 강사 · 도서 페이지용 : 한 줄 소개, 개조식 이력, 한마디
-PRO = [
-    ("박세연", "대표 · 대표 코치", "박세연", "기업 교육과 코칭, 취업 컨설팅을 23년째 하는 텐엑스 대표.",
-     ["ICF PCC · CSS(코칭 수퍼바이저), KPC, EMCC Senior Practitioner", "경희대 경영대학원 코칭사이언스 석사, 일반대학원 통합의료인문학 박사과정",
-      "롯데그룹 사내강사 양성과정, 포레시아코리아 AI 역량강화 워크숍 (2026)", "서울시 청년취업사관학교 전담 컨설턴트 (2022~)", "공기업 · 공공기관 면접위원, 2023 서울특별시장 표창"],
-     "성장하고 싶으시다면, 우리는 꼭 만나야 합니다. 객관적 진단과 실전 전략으로 개인과 조직의 성장을 확실하게 만듭니다."),
-    ("이범석", "코칭 자격 · 역량", "이범석 교수", "ICF 최상위 자격 MCC를 가진 코치들의 코치.",
-     ["ICF MCC, MCS(멘토 코치), CSS(코칭 수퍼바이저)", "EMCC Senior Practitioner", "사이코드라마 전문가 1급, 임상 1,000시간 이상", "ICF 지식 평가(CKA) 해설서 저자"],
-     "좋은 코치는 답을 주는 사람이 아니라, 상대가 자기 답을 듣게 하는 사람입니다."),
-    ("김영헌", "비즈니스 코칭 · 리더십", "김영헌 교수", "한국코치협회 명예회장, 비즈니스 코칭을 가르치는 교수.",
-     ["한국코치협회 명예회장", "경희대학교 경영대학원 코칭사이언스 주임교수", "비즈니스 코칭 · 리더십 과정 자문"],
-     "리더가 질문을 바꾸면 조직의 대화가 바뀝니다."),
-    ("곽자향", "AI 교육 · HRD", "곽자향 교육이사", "AI를 가르치기보다 AI로 직접 만드는 강사.",
-     ["ICF PCC, KPC, EMCC Senior Practitioner", "HRD · 커리어 컨설팅 19년, 경희대 일반대학원 박사과정", "현대엔지니어링, 롯데쇼핑, 코레일유통 현장 출신", "농식품인재개발원 24시간 과정, 삼성중공업, 건축공간연구원 AI 교육 (2026)",
-      "배우고, 만들고, 적용하는 자체 학습 방법 AI Learning Loop", "《스스로 움직이는 팀》 저자 · 2026 올해의 코칭 도서상 최우수상"],
-     "사람의 가능성을 발견하고, 그 가능성이 길이 되도록 돕습니다."),
-    ("박미선", "전직지원 · 커리어", "박미선 이사", "전직과 재취업 현장에서 20년 넘게 일한 커리어 전문가.",
-     ["한양대 경영전문대학원 전략프로젝트경영 석사, 사회복지사 1급", "제니엘 전직지원팀장, 서초여성가족플라자 경력개발팀장 역임",
-      "고용노동부 구직자 취업역량 · 기업 전직 프로그램 운영 (2020~)", "한국고용정보원 신중년 직업정보 개발 자문"],
-     "기회를 연결하고, 성장을 현실로 만듭니다."),
-    ("정선미", "리더십 · 의사소통", "정선미 코치", "승진자와 팀장의 대화를 바꾸는 퍼실리테이터.",
-     ["롯데그룹 GL 승진자 과정 전문 퍼실리테이터", "리더십 · 의사소통 · 협업 과정 진행", "《단단한 삶》 공저 (2025)"],
-     "교육이 끝난 다음 날, 팀장의 첫마디가 달라져야 합니다."),
-    ("민선규", "파트너 코치 · 현장 리더십", "민선규 코치", "자동차 산업 현장 25년, 경영자이자 코치.",
-     ["포레시아(FORVIA) 한국 구매본부장", "연구개발, 프로젝트 관리, 구매, 조직 운영 약 25년", "ICF PCC, KPC, EMCC Senior Practitioner",
-      "경희대 경영대학원 석사, 일반대학원 박사과정", "《현장이 말하게 하라》 공저 (출간 준비 중)"],
-     "현장은 이미 답을 알고 있습니다."),
+# 사람들 페이지 : (사진 키, 이름, 직함, 분야, 탭, 대표 이력 2~3줄). 상세 프로필은 넣지 않고 카드 높이를 맞춘다.
+CREW = [
+    ("박세연", "박세연", "대표 · 대표 코치", "리더십 코칭 · AI 교육 · 취업 컨설팅", ["강사", "코치"],
+     ["ICF PCC · CSS, KPC, EMCC Senior Practitioner", "롯데그룹 · 포레시아코리아 리더십 · AI 교육", "서울시 청년취업사관학교 전담 컨설턴트"]),
+    ("이범석", "이범석", "교수", "코칭 자격 · 역량", ["강사", "코치"],
+     ["ICF MCC · MCS · CSS", "EMCC Senior Practitioner", "ICF 지식 평가(CKA) 해설서 저자"]),
+    ("김영헌", "김영헌", "교수", "비즈니스 코칭 · 리더십", ["강사", "코치"],
+     ["한국코치협회 명예회장", "경희대 경영대학원 코칭사이언스 주임교수"]),
+    ("곽자향", "곽자향", "교육이사", "AI 교육 · HRD", ["강사", "코치"],
+     ["ICF PCC, KPC, EMCC Senior Practitioner", "HRD · 커리어 컨설팅 19년", "《스스로 움직이는 팀》 저자"]),
+    ("박미선", "박미선", "이사", "전직지원 · 커리어", ["강사"],
+     ["제니엘 전직지원팀장, 서초여성가족플라자 경력개발팀장", "고용노동부 구직자 취업역량 · 기업 전직 프로그램"]),
+    ("정선미", "정선미", "코치", "리더십 · 의사소통", ["강사", "코치"],
+     ["롯데그룹 GL 승진자 과정 퍼실리테이터", "《단단한 삶》 공저"]),
+    ("민선규", "민선규", "파트너 코치", "현장 리더십", ["코치", "파트너"],
+     ["포레시아(FORVIA) 한국 구매본부장", "ICF PCC, KPC, EMCC Senior Practitioner", "《현장이 말하게 하라》 공저 (출간 준비 중)"]),
+    ("정진희", "정진희", "강사", "콘텐츠 · 라이브커머스", ["강사"],
+     ["경영컨설팅 석사", "숏폼 콘텐츠와 크리에이터 양성"]),
+    ("김하늘", "김하늘", "강사", "라이브커머스 · MD", ["강사"], []),
+    ("신해성", "신해성", "강사", "", ["강사"], []),
+    ("지주환", "지주환", "강사", "", ["강사"], []),
 ]
+CREW_TABS = ["전체", "강사", "코치", "파트너"]
 
 
-def pro_list():
+def crew_list():
     out = ""
-    for k, role, name, one, items, say in PRO:
-        lis = "".join(f"<li>{i}</li>" for i in items)
-        out += (f'<li><div class="pro-h">{face(k)}<div><small>{role}</small><b>{name}</b></div></div>'
-                f'<p class="one">{one}</p><ul>{lis}</ul><blockquote>{say}</blockquote></li>')
-    return f'<ul class="pros">{out}</ul>'
+    for k, name, title, field, tags, lines in CREW:
+        lis = "".join(f"<li>{l}</li>" for l in lines) or '<li class="tbd">소개를 준비하고 있습니다</li>'
+        out += (f'<li data-tags="{" ".join(tags)}">{face(k)}<div><small>{field or " · ".join(tags)}</small>'
+                f'<b>{name}<em>{title}</em></b><ul>{lis}</ul></div></li>')
+    tabs = "".join(f'<button type="button" data-f="{t}" aria-pressed="{str(i == 0).lower()}">{t}</button>' for i, t in enumerate(CREW_TABS))
+    return (f'<div class="ptabs" role="group" aria-label="분류">{tabs}</div><ul class="crew" id="crew">{out}</ul>'
+            '<script>(function(){var b=document.querySelectorAll(".ptabs button"),l=document.querySelectorAll("#crew>li");'
+            '[].forEach.call(b,function(x){x.addEventListener("click",function(){var f=x.dataset.f;'
+            '[].forEach.call(b,function(y){y.setAttribute("aria-pressed",y===x)});'
+            '[].forEach.call(l,function(i){i.hidden=!(f==="전체"||i.dataset.tags.split(" ").indexOf(f)>-1)})})})})()</script>')
 
 
 def people_list(items=TEAM):
@@ -291,7 +292,7 @@ def build_home():
         <div class="slide-art"><img class="team-img" src="img/team.webp" alt="텐엑스 코칭컨설팅 강사진" width="1390" height="782"></div>
       </div></div>
       <div class="slide peach"><div class="wrap slide-in">
-        <div><span class="tag">도서</span><h2>한국코치협회 올해의 코칭 도서<br>최우수상을 받았습니다</h2><p>곽자향 코치의 《스스로 움직이는 팀》. 2026 올해의 코칭 도서상 비즈니스·리더십 부문 최우수상 수상작입니다.</p><a class="btn btn-blue" href="people.html#books">책 소개 보기</a></div>
+        <div><span class="tag">도서</span><h2>한국코치협회 올해의 코칭 도서<br>최우수상을 받았습니다</h2><p>곽자향 코치의 《스스로 움직이는 팀》. 2026 올해의 코칭 도서상 비즈니스·리더십 부문 최우수상 수상작입니다.</p><a class="btn btn-blue" href="books.html">책 소개 보기</a></div>
         <div class="slide-art">{book_art()}</div>
       </div></div>
       <div class="slide mint"><div class="wrap slide-in">
@@ -314,7 +315,7 @@ def build_home():
       <a href="corporate.html#lead"><i>리더</i>리더십 · 조직</a>
       <a href="coaching.html"><i>코칭</i>코칭 심화</a>
       <a href="career.html"><i>취업</i>포트폴리오</a>
-      <a href="people.html#books"><i>도서</i>책 · 강사진</a>
+      <a href="books.html"><i>도서</i>책 · 글</a>
       <a href="make.html"><i>제작</i>소개서 · 홈페이지</a>
       <a href="#ask"><i>문의</i>교육 문의</a>
     </nav>
@@ -354,7 +355,7 @@ def build_home():
   </section>
 
   <section class="rail wrap" id="people">
-    <div class="rail-head"><div><h2>누가 가르치나요?</h2><p>주제마다 그 분야에서 일해 온 사람이 맡습니다.</p></div><a href="people.html">강사 · 도서 모두 보기 →</a></div>
+    <div class="rail-head"><div><h2>누가 가르치나요?</h2><p>주제마다 그 분야에서 일해 온 사람이 맡습니다.</p></div><a href="people.html">사람들 모두 보기 →</a></div>
     {LEAD}
     {people_list(TEAM[:4])}
   </section>
@@ -365,7 +366,7 @@ def build_home():
 # 분야별 헤더 사진 (참가자 얼굴은 흐림 처리된 파일만 쓴다)
 HEAD_IMG = {"기업교육": ("img/field/forvia.jpg", "center 35%"), "코칭": ("img/field/coaching2.jpg", "center 30%"),
             "취업 · 커리어": ("img/scene-camp.jpg", "center 40%"), "제작": ("img/seocho/collage.jpg", "center"),
-            "강사 · 도서": ("img/hdr-books.jpg", "70% center"), "무료 자료": ("img/hdr-free.jpg", "center"),
+            "사람들": ("img/field/suwon.jpg", "center 30%"), "도서": ("img/hdr-books.jpg", "70% center"), "무료 자료": ("img/hdr-free.jpg", "center"),
             "교육 문의": ("img/scene-corp.jpg", "center 40%")}
 
 
@@ -753,19 +754,25 @@ def build_member():
 
 # ---------------------------------------------------------------- 강사 · 도서
 def build_people():
-    cov = f'<img src="{BOOK["cover"]}" alt="{BOOK["title"]} 표지" style="display:block;width:100%;border-radius:8px">' if BOOK["cover"] else f'<div class="book" style="width:100%">{"<b>"+BOOK["title"]+"</b><small>"+BOOK["authors"]+"</small>"}</div>'
-    body = head("gray", "강사 · 도서", "가르치는 사람들과<br>그들이 쓴 책", "국제 인증 코치와 분야별 실무 전문가가 함께합니다. 과정의 주제와 대상에 맞춰 강사진을 구성합니다.",
-                [("#books", "도서 보기", "btn-blue"), ("#ask", "강의 문의하기", "btn-line")])
+    body = head("gray", "사람들", "현장에서 일해 온 사람이<br>직접 가르칩니다", "국제 인증 코치와 분야별 실무 전문가가 함께합니다. 과정의 주제와 대상에 맞춰 강사진을 구성합니다.",
+                [("#ask", "강의 문의하기", "btn-blue"), ("books.html", "도서 보기", "btn-line")])
     body += f'''  <section class="rail wrap" id="team">
-    <div class="rail-head"><div><h2>강사진</h2></div></div>
-    {pro_list()}
+    <div class="rail-head"><div><h2>함께하는 사람들</h2><p>강사, 코치, 파트너를 분야별로 모았습니다.</p></div></div>
+    {crew_list()}
   </section>
   <section class="rail wrap" id="field">
     <div class="rail-head"><div><h2>강의 현장</h2></div></div>
     {shots(SHOTS_TEAM + SHOTS[:1], "c3")}
   </section>
-  <section class="rail wrap" id="books">
-    <div class="rail-head"><div><h2>도서</h2><p>현장에서 가르치는 내용을 책으로 냈습니다.</p></div></div>
+'''
+    page("people.html", "사람들 | 텐엑스 코칭컨설팅", "텐엑스 코칭컨설팅과 함께하는 강사, 코치, 파트너.", body, "people.html")
+
+
+def build_books():
+    body = head("gray", "도서", "현장에서 가르치는 내용을<br>책으로 냈습니다", "한국코치협회 2026 올해의 코칭 도서상 최우수상 수상작과 출간 예정 도서, 기사와 연재 글을 모았습니다.",
+                [("#books", "도서 보기", "btn-blue"), ("people.html", "저자 만나 보기", "btn-line")])
+    body += f'''  <section class="rail wrap" id="books">
+    <div class="rail-head"><div><h2>도서</h2></div></div>
     <ul class="books">
       <li><p class="rib win">한국코치협회 2026 올해의 코칭 도서상 · 비즈니스·리더십 부문 최우수상</p>
         <a class="cv" href="https://product.kyobobook.co.kr/detail/S000219855375" target="_blank" rel="noopener" aria-label="스스로 움직이는 팀 구매 페이지로 이동"><img class="mock" src="img/book-team.jpg" alt="스스로 움직이는 팀 표지" loading="lazy"></a>
@@ -804,7 +811,7 @@ def build_people():
     </div>
   </section>
 '''
-    page("people.html", "강사 · 도서 | 텐엑스 코칭컨설팅", "텐엑스 코칭컨설팅의 강사진과 저서. 한국코치협회 2026 올해의 코칭 도서상 최우수상 수상작을 소개합니다.", body, "people.html")
+    page("books.html", "도서 | 텐엑스 코칭컨설팅", "텐엑스 코칭컨설팅 강사들의 책. 한국코치협회 2026 올해의 코칭 도서상 최우수상 수상작 『스스로 움직이는 팀』.", body, "books.html")
 
 
 # ---------------------------------------------------------------- 무료 자료
@@ -831,6 +838,6 @@ def build_free():
 
 
 if __name__ == "__main__":
-    for fn in (build_home, build_corporate, build_coaching, build_career, build_make, build_people, build_free, build_inquiry, build_privacy, build_member):
+    for fn in (build_home, build_corporate, build_coaching, build_career, build_make, build_people, build_books, build_free, build_inquiry, build_privacy, build_member):
         fn()
-    print("built 17 pages")
+    print("built 18 pages")
