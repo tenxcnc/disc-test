@@ -365,7 +365,7 @@ def build_home():
 # 분야별 헤더 사진 (참가자 얼굴은 흐림 처리된 파일만 쓴다)
 HEAD_IMG = {"기업교육": ("img/field/forvia.jpg", "center 35%"), "코칭": ("img/field/coaching2.jpg", "center 30%"),
             "취업 · 커리어": ("img/scene-camp.jpg", "center 40%"), "제작": ("img/seocho/collage.jpg", "center"),
-            "강사 · 도서": ("img/field/suwon.jpg", "center 30%"), "무료 자료": ("img/hdr-free.jpg", "center"),
+            "강사 · 도서": ("img/hdr-books.jpg", "70% center"), "무료 자료": ("img/hdr-free.jpg", "center"),
             "교육 문의": ("img/scene-corp.jpg", "center 40%")}
 
 
