@@ -375,7 +375,7 @@ def head(tone, crumb, h1, p, btns):
     if img:
         return (f'  <section class="page-head ph-hero" style="background-image:url({img[0]});background-position:{img[1]}"><div class="wrap">'
                 f'<p class="crumb"><a href="index-v3.html">홈</a> › <b>{crumb}</b></p>'
-                f'<h1>{h1}</h1><p>{p}</p><div class="btns">{b}</div></div></section>\n')
+                f'<h1>{h1.replace("<br>", "<br><em>", 1) + ("</em>" if "<br>" in h1 else "")}</h1><p>{p}</p><div class="btns">{b}</div></div></section>\n')
     return (f'  <section class="page-head {tone}"><div class="wrap"><p class="crumb"><a href="index-v3.html">홈</a> › {crumb}</p>'
             f'<h1>{h1}</h1><p>{p}</p><div class="btns">{b}</div></div></section>\n')
 
