@@ -91,7 +91,7 @@ h1,h2,h3{font-weight:800;line-height:1.3;letter-spacing:-.03em}
 .books li{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff}
 .books .rib{display:flex;align-items:center;justify-content:center;min-height:58px;padding:8px 14px;font-size:13px;font-weight:700;line-height:1.4;text-align:center}
 .books .rib.win{background:var(--blue);color:#fff}
-.books .rib.soon{background:var(--ink);color:#fff}
+.books .rib.soon{background:#E8792B;color:#fff}
 .books .rib.none{background:var(--soft);color:var(--ink-2)}
 .books .cv{display:grid;place-items:center;height:300px;background:var(--soft);padding:22px}
 .books .cv img{display:block;max-height:256px;max-width:100%;width:auto;border-radius:3px;box-shadow:0 10px 24px rgba(27,42,70,.16)}

@@ -198,7 +198,7 @@ CREW = [
     ("정선미", "정선미", "코치", "리더십 · 의사소통", ["강사", "코치"],
      ["롯데그룹 GL 승진자 과정 퍼실리테이터", "《단단한 삶》 공저"]),
     ("민선규", "민선규", "파트너 코치", "현장 리더십", ["코치", "파트너"],
-     ["포레시아(FORVIA) 한국 구매본부장", "ICF PCC, KPC, EMCC Senior Practitioner", "《현장이 말하게 하라》 공저 (출간 준비 중)"]),
+     ["포레시아(FORVIA) 한국 구매본부장", "ICF PCC, KPC, EMCC Senior Practitioner", "《현장이 말하게 하라》 공저 (2026)"]),
     ("정진희", "정진희", "강사", "콘텐츠 · 라이브커머스", ["강사"],
      ["경영컨설팅 석사", "숏폼 콘텐츠와 크리에이터 양성"]),
     ("김하늘", "김하늘", "강사", "라이브커머스 · MD", ["강사"], []),
@@ -269,7 +269,7 @@ def logo_marquee():
 def book_art():
     return ('<div class="covers">'
             '<figure class="won"><div class="seal">2026<br>올해의 코칭 도서<br>최우수상</div><img src="img/book-team.jpg" alt="스스로 움직이는 팀 표지" width="391" height="457"><figcaption>스스로 움직이는 팀 · 곽자향</figcaption></figure>'
-            '<figure><img class="flat" src="img/book-field.jpg" alt="현장이 말하게 하라 표지" width="440" height="651"><figcaption>현장이 말하게 하라 · <b>출간 준비 중</b></figcaption></figure>'
+            '<figure><img class="flat" src="img/book-field.jpg" alt="현장이 말하게 하라 표지" width="440" height="651"><figcaption>현장이 말하게 하라 · <b>신간</b></figcaption></figure>'
             '</div>')
 
 
@@ -779,11 +779,11 @@ def build_books():
         <div class="bk"><b>스스로 움직이는 팀</b><small>곽자향 지음 · 이담북스 · 2026</small>
         <p>지시 없이도 굴러가는 조직의 비밀. 20년 가까이 인재개발과 코칭 현장에서 일한 저자가 팀이 스스로 움직이게 되는 조건을 풀어 씁니다.</p>
         <a class="buy" href="https://product.kyobobook.co.kr/detail/S000219855375" target="_blank" rel="noopener">교보문고에서 구매하기 →</a></div></li>
-      <li><p class="rib soon">출간 준비 중</p>
-        <div class="cv"><img src="img/book-field.jpg" alt="현장이 말하게 하라 표지" loading="lazy"></div>
-        <div class="bk"><b>현장이 말하게 하라</b><small>민선규 · 곽자향 지음 · 이담북스</small>
-        <p>침묵하는 조직을 바꾸는 코칭 리더십. 회의에서 의견을 물으면 "없습니다"가 돌아오는 이유를, 자동차 부품 현장 구성원 219명의 데이터로 찾았습니다.</p>
-        <span class="buy off">출간되면 구매 링크를 올리겠습니다</span></div></li>
+      <li><p class="rib soon">신간 · 2026년 12월 출간</p>
+        <a class="cv" href="https://product.kyobobook.co.kr/detail/S000222193115" target="_blank" rel="noopener" aria-label="현장이 말하게 하라 구매 페이지로 이동"><img src="img/book-field.jpg" alt="현장이 말하게 하라 표지" loading="lazy"></a>
+        <div class="bk"><b>현장이 말하게 하라</b><small>민선규 · 곽자향 지음 · 이담북스 · 2026</small>
+        <p>침묵하는 조직을 바꾸는 코칭리더십. 회의에서 의견을 물으면 "없습니다"가 돌아오는 이유를, 자동차 부품 중소기업 구성원 219명의 데이터로 찾았습니다. 신뢰가 심리적 안정감으로, 다시 건설적 발언으로 이어지는 과정과 팀장이 바로 쓸 질문과 대화를 담았습니다.</p>
+        <a class="buy" href="https://product.kyobobook.co.kr/detail/S000222193115" target="_blank" rel="noopener">교보문고에서 구매하기 →</a></div></li>
       <li><p class="rib none">공저</p>
         <a class="cv" href="https://aladin.kr/p/PE638" target="_blank" rel="noopener" aria-label="단단한 삶 구매 페이지로 이동"><img src="img/book-life.jpg" alt="단단한 삶 표지" loading="lazy"></a>
         <div class="bk"><b>단단한 삶</b><small>정선미 외 10명 지음 · 그린씨드 · 2025</small>
