@@ -514,3 +514,4 @@ body.a-corp .page-head.ph-hero{--a:#8FB0FF}body.a-coach .page-head.ph-hero{--a:#
 .crew ul li.tbd{color:var(--ink-3)}
 @media (max-width:1000px){.crew{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.crew{grid-template-columns:1fr;gap:10px}.crew>li{min-height:0;padding:16px}.crew ul li{-webkit-line-clamp:2}}
+.foot .sns{font-weight:700;color:var(--ink);text-decoration:none}.foot .sns:hover{color:var(--blue)}

@@ -87,7 +87,7 @@ html = HEAD.format(title=f"{D.NAME} 프로필 | 텐엑스 코칭컨설팅", desc
   <section class="pf2-end"><div class="pf2-w">
     <h2>강의와 코칭이 필요하시면<br>편하게 연락 주세요.</h2>
     <div class="pf2-btns"><a class="b1" href="inquiry.html">강의 문의하기</a><a class="b2" href="card.html">웹 명함 보기</a><a class="b2" href="profile/박세연_강사프로필_2026.12.pptx" download>PPT 프로필 받기</a></div>
-    <p>{D.PHONE} · {D.EMAIL} · {D.ADDR}</p><p>2026년 12월 기준</p>
+    <p>{D.PHONE} · {D.EMAIL} · {D.ADDR}</p><p><a href="https://www.instagram.com/tenxcnc/" target="_blank" rel="noopener" style="color:inherit">인스타그램 @tenxcnc ↗</a></p><p>2026년 12월 기준</p>
   </div></section>
 </main>
 </body>
@@ -124,7 +124,7 @@ card = HEAD.format(title=f"{D.NAME} | TENX 코칭컨설팅", desc=f"{D.NAME} {D.
     </div>
     <a class="btn btn-dark vc-save" href="park-seyeon.vcf" download>연락처에 저장하기</a>
     <dl class="vc-info"><div><dt>휴대폰</dt><dd>{D.PHONE}</dd></div><div><dt>이메일</dt><dd>{D.EMAIL}</dd></div><div><dt>주소</dt><dd>{D.ADDR}</dd></div></dl>
-    <div class="vc-links"><a href="profile.html">강사 프로필 보기 →</a><a href="index-v3.html">홈페이지 →</a><a href="inquiry.html">교육 문의 →</a></div>
+    <div class="vc-links"><a href="profile.html">강사 프로필 보기 →</a><a href="index-v3.html">홈페이지 →</a><a href="inquiry.html">교육 문의 →</a><a href="https://www.instagram.com/tenxcnc/" target="_blank" rel="noopener">인스타그램 @tenxcnc →</a></div>
     <button class="vc-share" id="share" type="button">이 명함 공유하기</button>
   </div>
 </main>
