@@ -21,6 +21,30 @@
     go(0);label();restart();
   }
 
+  // 홈 첫 화면 : 큰 사진이 천천히 바뀐다. 점, 이전·다음, 멈춤, 손가락으로 밀기
+  var xs=document.getElementById('xs');
+  if(xs){
+    var ss=[].slice.call(xs.children),xc=document.getElementById('xctl'),xk=0,xt=null,xp=reduce;
+    var xd=ss.map(function(s,i){var b=document.createElement('button');b.type='button';b.className='dot';b.setAttribute('aria-label',(i+1)+'번째 화면');b.addEventListener('click',function(){xshow(i);xrs()});xc.appendChild(b);return b});
+    var xn=document.createElement('span');xn.className='num';xc.appendChild(xn);
+    function xmk(t,l,f,cl){var b=document.createElement('button');b.type='button';b.className=cl;b.textContent=t;b.setAttribute('aria-label',l);b.addEventListener('click',f);xc.appendChild(b);return b}
+    xmk('‹','이전 화면',function(){xshow(xk-1);xrs()},'arr');xmk('›','다음 화면',function(){xshow(xk+1);xrs()},'arr');
+    var xpp=xmk('','자동 넘김 켜고 끄기',function(){xp=!xp;xpl();xrs()},'pp');
+    function xpl(){xpp.textContent=xp?'재생':'멈춤'}
+    function xshow(i){xk=(i+ss.length)%ss.length;ss.forEach(function(s,j){s.classList.toggle('on',j===xk);s.setAttribute('aria-hidden',j!==xk)});xd.forEach(function(b,j){b.setAttribute('aria-current',j===xk)});xn.textContent='0'+(xk+1)+' / 0'+ss.length}
+    function xrs(){clearInterval(xt);if(!xp)xt=setInterval(function(){xshow(xk+1)},6000)}
+    var xx=null;xs.addEventListener('touchstart',function(e){xx=e.touches[0].clientX},{passive:true});
+    xs.addEventListener('touchend',function(e){if(xx===null)return;var d=e.changedTouches[0].clientX-xx;xx=null;if(Math.abs(d)>40){xshow(xk+(d<0?1:-1));xrs()}});
+    xshow(0);xpl();xrs();
+  }
+  // 하는 일 타일 : 고른 타일에 맞춰 뒤 사진이 바뀐다
+  var xti=document.getElementById('xtiles');
+  if(xti){
+    var xbg=[].slice.call(document.querySelectorAll('.x-bg i')),xts=[].slice.call(xti.children);
+    function xact(i){xts.forEach(function(a,j){a.classList.toggle('on',j===i)});xbg.forEach(function(b,j){b.classList.toggle('on',j===i)})}
+    xts.forEach(function(a,i){a.addEventListener('mouseenter',function(){xact(i)});a.addEventListener('focus',function(){xact(i)})});
+  }
+
   // 소개서 미리보기 : 표지를 누르면 네 쪽을 넘겨 본다
   var vw=document.getElementById('viewer');
   if(vw&&vw.showModal){

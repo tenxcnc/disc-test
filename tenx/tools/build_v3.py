@@ -23,8 +23,12 @@ PHOTO = {  # 사람 사진. 없으면 이름 첫 글자로 대신한다
 }
 SCENE = {"career": "", "corp": "img/scene-corp.jpg", "camp": "img/scene-camp.jpg"}  # 현장 사진 (얼굴 가림 처리한 것만)
 
-NAV = [("corporate.html", "기업교육"), ("coaching.html", "코칭"), ("career.html", "취업 · 커리어"),
-       ("make.html", "제작"), ("people.html", "사람들"), ("books.html", "도서"), ("free.html", "무료 자료")]
+NAV = [("company.html", "회사 소개"), ("corporate.html", "기업교육"), ("coaching.html", "코칭"), ("career.html", "취업 · 커리어"),
+       ("make.html", "제작"), ("lab.html", "TENX LAB"), ("people.html", "사람들"), ("books.html", "도서"), ("free.html", "무료 자료")]
+# 상단 메뉴 : 링크스타트처럼 묶고, 마우스를 올리면 아래 메뉴가 열린다. 휴대폰에서는 모두 펼쳐 보인다
+NAVG = [("회사 소개", "company.html", [("company.html", "텐엑스 소개"), ("company.html#mission", "미션 · 비전"), ("people.html", "사람들"), ("books.html", "도서"), ("company.html#map", "오시는 길")]),
+        ("서비스", "corporate.html", [("corporate.html", "기업교육"), ("coaching.html", "코칭"), ("career.html", "취업 · 커리어"), ("make.html", "제작")]),
+        ("TENX LAB", "lab.html", []), ("무료 자료", "free.html", [])]
 
 
 def face(name, cls=""):
@@ -37,7 +41,8 @@ def face(name, cls=""):
 HOME_LABS = {"free": ("free", "무료 자료"), "corp": ("corp", "기업교육"), "coach": ("coach", "코칭"),
              "career": ("career", "취업 · 커리어"), "make": ("make", "제작"), "people": ("people", "강사진")}
 AREA = {"corporate.html": "corp", "coaching.html": "coach", "career.html": "career", "make.html": "make",
-        "people.html": "people", "books.html": "people", "free.html": "free"}
+        "people.html": "people", "books.html": "people", "free.html": "free",
+        "company.html": "people", "lab.html": "coach"}
 
 
 def dress(body, home):
@@ -63,9 +68,12 @@ def dress(body, home):
 def page(fname, title, desc, body, current=""):
     body = dress(body, fname == "index-v3.html")
     area = AREA.get(current, "")
-    nav = "".join(
-        f'<a href="{h}"{" class=\"free\"" if h == "free.html" else ""}{" aria-current=\"page\"" if h == current else ""}>{t}</a>'
-        for h, t in NAV)
+    def grp(name, href, subs):
+        on = current == href or any(h.split("#")[0] == current for h, _ in subs)
+        top = f'<a class="ng-top{" free" if href == "free.html" else ""}" href="{href}"{" aria-current=\"page\"" if on else ""}>{name}</a>'
+        sub = ('<div class="ng-sub">' + "".join(f'<a href="{h}">{s}</a>' for h, s in subs) + "</div>") if subs else ""
+        return f'<div class="ng{" has" if subs else ""}">{top}{sub}</div>'
+    nav = "".join(grp(*g) for g in NAVG)
     doc = f'''<!doctype html>
 <html lang="ko">
 <head>
@@ -278,97 +286,194 @@ def scene(key, alt):
     return f'<div class="photo"><img src="{SCENE[key]}" alt="{alt}"></div>' if SCENE.get(key) else ""
 
 
-# ---------------------------------------------------------------- 홈
+# ---------------------------------------------------------------- 홈 (2026.12 링크스타트형 개편: 큰 사진 화면을 차례로 보여 준다)
+FACTS = [("2002년부터", "교육 현장 경력", "23년"), ("박세연 대표", "국제코칭연맹 인증", "ICF PCC"),
+         ("2026 올해의 코칭 도서", "곽자향 『스스로 움직이는 팀』", "최우수상")]
+MISSION = "일하는 사람이 가진 힘을 더 크게 쓰도록 돕습니다."
+VISION = "배운 다음 날 바로 쓰이는 교육과 코칭으로, 사람과 조직이 함께 자라는 곳을 늘려 갑니다."
+VALUES = [("img/stock/v-field.jpg", "FIELD", "현장에서 시작합니다", "교안은 그 회사의 실제 업무로 새로 만듭니다. 참가자가 매일 하는 일이 곧 실습 과제입니다."),
+          ("img/stock/v-together.jpg", "COACHING", "묻고 끝까지 듣습니다", "강사가 정답을 말하는 시간보다 참가자가 생각하고 말하는 시간을 길게 잡습니다. 스스로 찾은 답이 오래 갑니다."),
+          ("img/stock/v-action.jpg", "ACTION", "결과물을 남깁니다", "교육이 끝나면 바로 쓸 문서와 도구가 손에 남게 합니다. 배운 내용은 다음 날 업무에서 확인됩니다.")]
+BIZ = [("corporate.html", "기업교육", "AI 실무, 리더십, 조직문화. 회사로 찾아가 귀사 업무로 가르칩니다.", "img/field/forvia.jpg"),
+       ("coaching.html", "코칭", "코치를 위한 심화 클래스, 멘토 코칭, 수퍼비전, 리더 코칭.", "img/field/coaching2.jpg"),
+       ("career.html", "취업 · 커리어", "포트폴리오, 이력서, 면접. 한 사람씩 만나 같이 준비합니다.", "img/scene-camp.jpg"),
+       ("make.html", "제작", "회사소개서, 홈페이지, 온라인 강의, 교안. 생각한 것을 현실로 만듭니다.", "img/seocho/collage.jpg"),
+       ("lab.html", "TENX LAB", "텐엑스가 직접 만든 AI 서비스. 오늘의 운세부터 자소서 정리까지.", "img/stock/lab-code.jpg")]
+CASES = [("inquiry.html?type=ai", "포레시아코리아 · 2026", "직급에 맞춘 AI 실무 교육", "직급별 · 직무 맞춤형으로 설계했습니다. AI 리터러시, 생성형 AI와 보안, 업무 위임, 리서치 스킬 등 현업에 꼭 필요한 내용을 다뤘습니다.", ("기업 · 재직자", "AI 교육"), SCENE["corp"]),
+         ("#ask", "대구한의대학교 GLOCAP · 2026", "펫 시장에서 찾은 창업 아이템", "2026 펫페어에 참가한 뒤, 펫 시장을 바탕으로 창업 아이템을 고르고 피치덱까지 만들었습니다.", ("대학 · 공공", "아이디어 · 창업 캠프"), SCENE["camp"]),
+         ("make.html#profile", "서초구 로컬혁신기업 · 2026", "로컬혁신기업 브랜드 컨설팅", "아이온컴퍼니, 베리라이트, 벨레나, 제니의작은도서관 등 로컬혁신기업의 브랜드 컨설팅과 포지셔닝, 홍보 마케팅 실전 교육, 회사소개서 제작 대행을 함께했습니다.", ("기업", "브랜드 컨설팅 · 홍보 대행"), "img/seocho/collage.jpg")]
+LABS = [("자시골목", "사주 · 운세", "매일 바뀌는 오늘의 운세를 무료로 봅니다. 하루를 시작할 때 가볍게 들러 보세요.", "연결 준비 중", ""),
+        ("자소서뚝딱 (가칭)", "취업", "지원 회사와 내 경험을 적으면 자기소개서 초안을 만들어 줍니다.", "오픈 예정", ""),
+        ("포폴뚝딱 (가칭)", "취업", "프로젝트를 문제, 내 역할, 과정, 결과 순서로 정리해 포트폴리오 뼈대를 만듭니다.", "오픈 예정", ""),
+        ("김원장 앱", "서비스", "곧 소개합니다.", "오픈 예정", ""),
+        ("넣기전에", "서비스", "곧 소개합니다.", "오픈 예정", "")]
+
+
+def cases_html():
+    return "".join(card(h, "", "", by, t, p, [(m[0], ""), (m[1], "")], img=im) for h, by, t, p, m, im in CASES)
+
+
+def facts_html(cls="x-facts"):
+    return f'<ul class="{cls}">' + "".join(f'<li><span><small>{a}</small><b>{b}</b></span><strong>{c}</strong></li>' for a, b, c in FACTS) + "</ul>"
+
+
+def values_html():
+    return '<ul class="x-values">' + "".join(
+        f'<li><img src="{im}" alt="" loading="lazy" width="1000" height="667"><div><b><em>{en[0]}</em>{en[1:]}</b><h3>{h}</h3><p>{p}</p></div></li>'
+        for im, en, h, p in VALUES) + "</ul>"
+
+
+def logo_grid():
+    return '<ul class="x-logos">' + "".join(f'<li><img src="img/logos/{f}" alt="{n}" loading="lazy"></li>' for f, n in LOGOS) + "</ul>"
+
+
+def lab_cards():
+    return '<ul class="lab-grid">' + "".join(
+        f'<li><small>{k}</small><h3>{n}</h3><p>{d}</p><span class="lab-st">{s}</span>'
+        + (f'<a class="btn btn-blue" href="{u}" target="_blank" rel="noopener">바로 가기</a>' if u else "") + "</li>"
+        for n, k, d, s, u in LABS) + "</ul>"
+
+
 def build_home():
-    faces = "".join(f'<figure>{face(k)}<figcaption>{n}<small>{r}</small></figcaption></figure>'
-                    for k, n, r in [("박세연", "박세연", "대표 · ICF PCC"), ("이범석", "이범석 교수", "ICF MCC"),
-                                    ("곽자향", "곽자향", "AI 교육 · HRD"), ("김영헌", "김영헌 교수", "비즈니스 코칭")])
-    career_art = scene("career", "취업 컨설팅 현장") or '''<div class="tiles"><span><em>포트폴리오</em><b>문제, 내 역할, 과정, 결과로 다시 쓰기</b></span><span><em>이력서 · 자소서</em><b>포트폴리오와 이어지게</b></span><span><em>면접</em><b>면접위원이 보는 눈으로</b></span><span><em>진단</em><b>버크만 · MBTI · DISC</b></span></div>'''
-    body = f'''  <section class="banner" aria-roledescription="carousel" aria-label="주요 안내">
-    <div class="track" id="track">
-      <div class="slide team"><div class="wrap slide-in">
-        <div><span class="tag">강사진</span><h1>현장에서 23년,<br>국제 인증 코치가 직접 가르칩니다</h1><p>기업 교육, 코칭, 취업 컨설팅. 주제마다 그 분야에서 일해 온 사람이 맡습니다.</p>
-          <ul class="trust"><li>ICF PCC · MCC 코치진</li><li>EMCC Senior Practitioner</li><li>한국코치협회 KPC</li><li>2023 서울특별시장 표창</li></ul>
-          <a class="btn btn-blue" href="people.html">강사진 만나 보기</a></div>
-        <div class="slide-art"><img class="team-img" src="img/team.webp" alt="텐엑스 코칭컨설팅 강사진" width="1390" height="782"></div>
-      </div></div>
-      <div class="slide peach"><div class="wrap slide-in">
-        <div><span class="tag">도서</span><h2>한국코치협회 올해의 코칭 도서<br>최우수상을 받았습니다</h2><p>곽자향 코치의 《스스로 움직이는 팀》. 2026 올해의 코칭 도서상 비즈니스·리더십 부문 최우수상 수상작입니다.</p><a class="btn btn-blue" href="books.html">책 소개 보기</a></div>
-        <div class="slide-art">{book_art()}</div>
-      </div></div>
-      <div class="slide mint"><div class="wrap slide-in">
-        <div><span class="tag">무료 자료</span><h2>부담 없이,<br>무료로 먼저 써 보세요</h2><p>3분 DISC 진단부터 경기도 기업 대상 AI 교육 4시간까지. 코칭 입문 강의도 준비하고 있습니다.</p><a class="btn btn-blue" href="free.html">무료 자료 보러 가기</a></div>
-        <div class="slide-art"><div class="tiles"><span><em>무료 · 3분</em><b>DISC 행동유형 진단</b></span><span><em>무료 · 4시간</em><b>재직자 AI 실무교육</b></span><span><em>오픈 예정</em><b>코칭 입문 강의</b></span><span><em>무료</em><b>교육 과정 브로셔</b></span></div></div>
-      </div></div>
-      <div class="slide lav"><div class="wrap slide-in">
-        <div><span class="tag">취업 준비</span><h2>열심히 한 프로젝트,<br>포트폴리오에서는 왜 안 보일까요</h2><p>채용 담당자가 끝까지 읽게 다시 씁니다. 청년취업사관학교 전담 컨설턴트가 한 사람씩 봅니다.</p><a class="btn btn-blue" href="career.html">취업 준비 페이지로</a></div>
-        <div class="slide-art">{career_art}</div>
-      </div></div>
-    </div>
-    <div class="dots"><div class="wrap" id="dots"></div></div>
+    slides = [("img/stock/hero-clouds.jpg", "TENX Coaching &amp; Consulting", '<span class="x-out">텐엑스</span>', "사람과 조직이 스스로 움직이게 돕는 코칭 · 교육 회사"),
+              ("img/stock/hero-city.jpg", "기업교육", "배운 다음 날,<br>바로 씁니다", "회사 업무 사례로 새로 짜는 AI · 리더십 교육"),
+              ("img/stock/hero-night.jpg", "코칭 · 취업 · 제작", "혼자 하지 않게,<br>한 팀이 함께합니다", "국제 인증 코치와 각 분야 실무자가 끝까지 같이 갑니다")]
+    sl = "".join(f'<div class="x-slide" style="background-image:url({im})"><div class="wrap"><p class="x-kick">{k}</p><h{"1" if i == 0 else "2"} class="x-h">{h}</h{"1" if i == 0 else "2"}><p class="x-sub">{s}</p></div></div>'
+                 for i, (im, k, h, s) in enumerate(slides))
+    quick = "".join(f'<a href="{h}"><b>{t}</b><span>{d.split(".")[0]}</span></a>' for h, t, d, im in BIZ)
+    bg = "".join(f'<i style="background-image:url({im})"{" class=\"on\"" if i == 0 else ""}></i>' for i, (h, t, d, im) in enumerate(BIZ))
+    tiles = "".join(f'<a href="{h}" data-i="{i}"{" class=\"on\"" if i == 0 else ""}><b>{t}</b><p>{d}</p><span aria-hidden="true">→</span></a>' for i, (h, t, d, im) in enumerate(BIZ))
+    body = f'''  <section class="x-hero" aria-roledescription="carousel" aria-label="텐엑스 소개">
+    <div class="x-slides" id="xs">{sl}</div>
+    <div class="wrap x-ctl" id="xctl"></div>
+    <nav class="x-quick" aria-label="서비스 바로 가기"><div class="wrap">{quick}</div></nav>
   </section>
-  <div class="with"><div class="wrap"><b>함께한 곳</b><ul>{"".join(f"<li>{c}</li>" for c in CLIENTS)}</ul></div></div>
 
-  <div class="wrap">
-    <nav class="cats" aria-label="분야 바로 가기">
-      <a class="hot" href="free.html"><i>무료</i>무료 자료</a>
-      <a href="corporate.html"><i>AI</i>AI 실무 교육</a>
-      <a href="corporate.html#lead"><i>리더</i>리더십 · 조직</a>
-      <a href="coaching.html"><i>코칭</i>코칭 심화</a>
-      <a href="career.html"><i>취업</i>포트폴리오</a>
-      <a href="books.html"><i>도서</i>책 · 글</a>
-      <a href="make.html"><i>제작</i>소개서 · 홈페이지</a>
-      <a href="#ask"><i>문의</i>교육 문의</a>
-    </nav>
-  </div>
+  <section class="x-about" style="background-image:url(img/stock/about-path.jpg)">
+    <div class="wrap">
+      <div><p class="x-kick">About us</p><h2>텐엑스</h2><p class="x-lead">현장에서 배우고, 현장으로 돌려줍니다</p>
+        <p>텐엑스 코칭컨설팅은 기업교육, 코칭, 취업 컨설팅, 제작을 하는 회사입니다. 박세연 대표가 2002년부터 교육 현장에서 일해 왔고, 국제 인증 코치와 각 분야 실무자가 함께 가르칩니다.</p>
+        <a class="btn btn-ghost" href="company.html">회사 소개 보기</a></div>
+      {facts_html()}
+    </div>
+  </section>
 
-  <section class="aud wrap" id="first" aria-label="대상별 안내">
-    <h2>어떤 도움이 필요하신가요?</h2>
-    <div class="who3">
-      <a class="a-corp" href="corporate.html"><small><i></i>회사 교육 담당자</small><b>우리 회사에 맞는 교육을 찾고 있어요</b><p>AI 실무, 리더십, 조직문화 과정을 보고 제안서를 받아 보세요.</p><em>기업교육 보기 →</em></a>
-      <a class="a-coach" href="coaching.html"><small><i></i>코치 · 코치 준비생</small><b>코칭을 더 깊이 배우고 싶어요</b><p>자격 준비, 멘토 코칭, 수퍼비전 클래스를 준비하고 있습니다.</p><em>코칭 보기 →</em></a>
-      <a class="a-career" href="career.html"><small><i></i>취업 준비생 · 이직 준비</small><b>포트폴리오와 면접이 막막해요</b><p>한 사람씩 만나 포트폴리오부터 면접까지 같이 준비합니다.</p><em>취업 · 커리어 보기 →</em></a>
+  <section class="x-sec x-ident" id="mission">
+    <div class="wrap">
+      <p class="x-kick">Company Identity</p><h2>텐엑스가 일하는 방식</h2>
+      <dl class="x-mv"><div><dt>미션</dt><dd>{MISSION}</dd></div><div><dt>비전</dt><dd>{VISION}</dd></div></dl>
+      {values_html()}
+    </div>
+  </section>
+
+  <section class="x-biz" id="biz">
+    <div class="x-bg" aria-hidden="true">{bg}</div>
+    <div class="wrap">
+      <p class="x-kick">Core Business</p><h2>텐엑스가 하는 일</h2>
+      <p class="x-lead2">교육, 코칭, 취업, 제작, 그리고 직접 만든 AI 서비스까지. 필요한 곳으로 바로 들어가세요.</p>
+      <div class="x-tiles" id="xtiles">{tiles}</div>
+    </div>
+  </section>
+
+  <section class="x-sec" id="now">
+    <div class="wrap">
+      <div class="x-head2"><div><p class="x-kick">TENX NOW</p><h2>요즘 현장에서 하는 일</h2></div><a href="corporate.html#case">사례 더 보기 →</a></div>
+      <div class="cards c3 stack">{cases_html()}</div>
     </div>
   </section>
 
 {rail("free", "무료로 먼저 써 보세요", "부담 없이 시작할 수 있는 것부터 모았습니다.", FREE, ("free.html", "모두 보기"))}
-{rail("corp", "회사에서 가장 많이 찾는 교육", "강사가 회사로 갑니다. 귀사 업무 사례로 교안을 새로 만듭니다.", CORP[:4], ("corporate.html", "기업교육 모두 보기"))}
-{rail("coach", "코치를 위한 심화 클래스", "이범석 교수와 함께 준비하고 있습니다. 제목과 일정은 바뀔 수 있습니다.", COACH, ("coaching.html", "코칭 모두 보기"))}
-{rail("career", "취업 준비, 혼자 하지 마세요", "IT 직무 취업과 전환을 한 사람씩 만나 준비합니다.", CAREER, ("career.html", "취업 · 커리어 모두 보기"))}
-{rail("make", "MAKE IT REAL", "개인, 기업, 기관이 원하는 것을 현실로 만듭니다.", MAKE, ("make.html", "제작 모두 보기"))}
-  <section class="band partners" id="with">
+  <section class="x-sec x-with" id="with">
     <div class="wrap">
-      <h2>텐엑스와 함께한 사람들</h2>
-      <p class="sub">기업과 공공기관, 학교, 그리고 혼자 찾아오신 분들까지. 여러 곳에서 텐엑스를 찾습니다.</p>
-      <ul class="kinds4">
-        <li><b>기업</b>임직원 AI 교육, 리더십 과정</li>
-        <li><b>기관</b>재직자 교육, 취업 지원 사업</li>
-        <li><b>학교</b>캠프, 특강, 교수 연수</li>
-        <li><b>개인</b>코칭, 포트폴리오 컨설팅</li>
-      </ul>
+      <p class="x-kick">With us</p><h2>텐엑스와 함께한 곳</h2>
+      <p class="x-lead2">기업과 공공기관, 학교에서 텐엑스를 찾습니다.</p>
+      {logo_grid()}
     </div>
-    {logo_marquee()}
-  </section>
-
-  <section class="rail wrap" id="field">
-    <div class="rail-head"><div><h2>강의 현장</h2><p>기업 연수원, 공공 교육장, 대학에서 직접 진행한 교육입니다.</p></div></div>
-    {shots()}
   </section>
 
   <section class="rail wrap" id="people">
     <div class="rail-head"><div><h2>누가 가르치나요?</h2><p>주제마다 그 분야에서 일해 온 사람이 맡습니다.</p></div><a href="people.html">사람들 모두 보기 →</a></div>
-    {LEAD}
     {people_list(TEAM[:4])}
   </section>
+
+  <section class="x-split">
+    <a href="https://www.instagram.com/tenxcnc/" target="_blank" rel="noopener" style="background-image:url(img/stock/split-cafe.jpg)"><b>텐엑스 Instagram</b><p>강의 현장과 새 소식을 인스타그램에 올립니다.</p><span>바로 가기 →</span></a>
+    <a href="lab.html" style="background-image:url(img/stock/road.jpg)"><b>TENX LAB</b><p>오늘의 운세부터 자소서 정리까지, 텐엑스가 만든 서비스.</p><span>둘러보기 →</span></a>
+  </section>
 '''
-    page("index-v3.html", "텐엑스 코칭컨설팅", "회사로 찾아가는 AI 실무 교육, 코치를 위한 심화 클래스, 1:1 포트폴리오 컨설팅. 텐엑스 코칭컨설팅.", body)
+    page("index-v3.html", "텐엑스 코칭컨설팅", "사람과 조직이 스스로 움직이게 돕는 코칭 · 교육 회사. 기업교육, 코칭, 취업 컨설팅, 제작, TENX LAB.", body)
+
+
+def build_company():
+    rows = "".join(f'<li><a href="{h}"><b>{t}</b><span>{d}</span><em>→</em></a></li>' for h, t, d, im in BIZ)
+    addr = "경기도 부천시 원미구 석천로 13"
+    body = head("", "회사 소개", "현장에서 배우고,<br>현장으로 돌려줍니다", "텐엑스 코칭컨설팅은 기업교육, 코칭, 취업 컨설팅, 제작을 하는 회사입니다. 2002년부터 교육 현장에서 일해 온 박세연 대표가 이끕니다.",
+                [("#ask", "문의하기", "btn-blue"), ("people.html", "사람들 보기", "btn-line")])
+    body += f'''  <section class="x-sec" id="about">
+    <div class="wrap x-two">
+      <div><p class="x-kick">About us</p><h2>텐엑스는 이런 회사입니다</h2>
+        <p class="x-body">회사에서 실제로 하는 일을 가지고 가르칩니다. 교육 전에 참가자를 먼저 파악하고, 교안과 실습 자료를 그 회사 사례로 새로 만듭니다. 코칭은 국제코칭연맹(ICF) 인증 코치들이 맡고, 취업과 제작은 그 분야에서 일해 온 실무자가 맡습니다.</p></div>
+      {facts_html("x-facts light")}
+    </div>
+  </section>
+  <section class="x-sec x-ident" id="mission">
+    <div class="wrap">
+      <p class="x-kick">Mission &amp; Vision</p><h2>미션과 비전</h2>
+      <dl class="x-mv"><div><dt>미션</dt><dd>{MISSION}</dd></div><div><dt>비전</dt><dd>{VISION}</dd></div></dl>
+      <h3 class="x-h3">핵심 가치</h3>
+      {values_html()}
+    </div>
+  </section>
+  <section class="x-sec" id="biz">
+    <div class="wrap"><p class="x-kick">Core Business</p><h2>하는 일</h2><ul class="x-rows">{rows}</ul></div>
+  </section>
+  <section class="x-sec x-with" id="with">
+    <div class="wrap"><p class="x-kick">With us</p><h2>함께한 곳</h2><p class="x-lead2">기업과 공공기관, 학교에서 텐엑스를 찾습니다.</p>{logo_grid()}</div>
+  </section>
+  <section class="x-sec" id="map">
+    <div class="wrap">
+      <p class="x-kick">Location</p><h2>오시는 길</h2>
+      <div class="cmap">
+        <iframe title="텐엑스 코칭컨설팅 위치 지도" src="https://maps.google.com/maps?q={addr}&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div><h3>텐엑스 코칭컨설팅</h3>
+          <dl><dt>주소</dt><dd>경기도 부천시 원미구 석천로 13, 광명빌딩 506호</dd><dt>전화</dt><dd>010-3226-2008 · 0507-1321-2008</dd><dt>이메일</dt><dd>tenxcnc@gmail.com</dd></dl>
+          <p class="cmap-btns"><a class="btn btn-line" href="https://map.naver.com/p/search/{addr}" target="_blank" rel="noopener">네이버 지도</a><a class="btn btn-line" href="https://map.kakao.com/?q={addr}" target="_blank" rel="noopener">카카오맵</a></p>
+          <p class="note">방문 상담은 미리 연락 주시면 시간을 맞춰 드립니다.</p></div>
+      </div>
+    </div>
+  </section>
+'''
+    page("company.html", "회사 소개 | 텐엑스 코칭컨설팅", "텐엑스 코칭컨설팅의 미션과 비전, 핵심 가치, 하는 일, 함께한 곳, 오시는 길.", body, "company.html")
+
+
+def build_lab():
+    body = head("", "TENX LAB", "TENX LAB<br>텐엑스가 만든 AI 서비스", "매일 들러 보는 오늘의 운세부터 자소서, 포트폴리오 정리까지. 텐엑스가 직접 만들고 운영하는 서비스를 모았습니다.",
+                [("#ask", "서비스 제작 문의", "btn-blue"), ("make.html", "제작 보기", "btn-line")])
+    body += f'''  <section class="x-sec" id="apps">
+    <div class="wrap">
+      <p class="x-kick">Services</p><h2>서비스 목록</h2>
+      <p class="x-lead2">문을 연 서비스부터 차례로 연결합니다. 이름에 (가칭)이 붙은 것은 이름이 바뀔 수 있습니다.</p>
+      {lab_cards()}
+    </div>
+  </section>
+  <section class="x-sec x-ident">
+    <div class="wrap x-two">
+      <div><p class="x-kick">Make with us</p><h2>필요한 서비스가 있다면</h2>
+        <p class="x-body">교육 현장에서 반복되는 일을 덜어 주는 도구를 직접 만들어 왔습니다. 회사나 기관에 필요한 작은 앱, 신청 페이지, 업무 자동화도 같이 기획하고 만듭니다.</p>
+        <p style="margin-top:22px"><a class="btn btn-blue" href="#ask">제작 문의하기</a></p></div>
+      <img class="x-pic" src="img/stock/v-action.jpg" alt="" loading="lazy" width="1000" height="667">
+    </div>
+  </section>
+'''
+    page("lab.html", "TENX LAB | 텐엑스 코칭컨설팅", "텐엑스가 만든 AI 서비스 모음. 자시골목 오늘의 운세, 자소서뚝딱, 포폴뚝딱.", body, "lab.html")
 
 
 # 분야별 헤더 사진 (참가자 얼굴은 흐림 처리된 파일만 쓴다)
 HEAD_IMG = {"기업교육": ("img/field/forvia.jpg", "center 35%"), "코칭": ("img/field/coaching2.jpg", "center 30%"),
             "취업 · 커리어": ("img/scene-camp.jpg", "center 40%"), "제작": ("img/seocho/collage.jpg", "center"),
             "사람들": ("img/field/suwon.jpg", "center 30%"), "도서": ("img/hdr-books.jpg", "70% center"), "무료 자료": ("img/hdr-free.jpg", "center"),
-            "교육 문의": ("img/scene-corp.jpg", "center 40%")}
+            "교육 문의": ("img/scene-corp.jpg", "center 40%"),
+            "회사 소개": ("img/stock/biz-office.jpg", "center"), "TENX LAB": ("img/stock/lab-code.jpg", "center 30%")}
 
 
 def head(tone, crumb, h1, p, btns):
@@ -399,10 +504,7 @@ def build_corporate():
   </section>
   <section class="rail wrap" id="case">
     <div class="rail-head"><div><h2>TENX NOW</h2><p>요즘 텐엑스가 현장에서 하고 있는 일입니다.</p></div></div>
-    <div class="cards c3 stack">
-      {card("inquiry.html?type=ai", "", "", "포레시아코리아 · 2026", "직급에 맞춘 AI 실무 교육", "직급별 · 직무 맞춤형으로 설계했습니다. AI 리터러시, 생성형 AI와 보안, 업무 위임, 리서치 스킬 등 현업에 꼭 필요한 내용을 다뤘습니다.", [("기업 · 재직자", ""), ("AI 교육", "")], img=SCENE["corp"])}
-      {card("#ask", "", "", "대구한의대학교 GLOCAP · 2026", "펫 시장에서 찾은 창업 아이템", "2026 펫페어에 참가한 뒤, 펫 시장을 바탕으로 창업 아이템을 고르고 피치덱까지 만들었습니다.", [("대학 · 공공", ""), ("아이디어 · 창업 캠프", "")], img=SCENE["camp"])}
-      {card("make.html#profile", "", "", "서초구 로컬혁신기업 · 2026", "로컬혁신기업 브랜드 컨설팅", "아이온컴퍼니, 베리라이트, 벨레나, 제니의작은도서관 등 로컬혁신기업의 브랜드 컨설팅과 포지셔닝, 홍보 마케팅 실전 교육, 회사소개서 제작 대행을 함께했습니다.", [("기업", ""), ("브랜드 컨설팅 · 홍보 대행", "")], img="img/seocho/collage.jpg")}
+    <div class="cards c3 stack">{cases_html()}
     </div>
   </section>
 '''
@@ -839,6 +941,6 @@ def build_free():
 
 
 if __name__ == "__main__":
-    for fn in (build_home, build_corporate, build_coaching, build_career, build_make, build_people, build_books, build_free, build_inquiry, build_privacy, build_member):
+    for fn in (build_home, build_company, build_lab, build_corporate, build_coaching, build_career, build_make, build_people, build_books, build_free, build_inquiry, build_privacy, build_member):
         fn()
-    print("built 18 pages")
+    print("built 20 pages")

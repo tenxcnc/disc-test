@@ -13,7 +13,7 @@
 | `tenx/index-light.html` | 화이트 버전 (강조 #06439E) |
 | `tenx/tenx-ai/`, `tenx/tenx-biz/` | 예전 어두운 문의 페이지. 블랙·화이트 버전 전용 |
 | `tenx/assets/` | `v3.css` 메인 스타일, `v3.js`, `profile.css`, `app.js`·`app-config.js`(회원·결제) |
-| `tenx/img/` | 사이트 이미지. `field/` 현장 사진, `logos/` 고객사 로고, `seocho/` 서초 소개서 |
+| `tenx/img/` | 사이트 이미지. `field/` 현장 사진, `logos/` 고객사 로고, `seocho/` 서초 소개서, `stock/` Unsplash 무료 사진(2026.12 개편 홈·회사 소개·LAB) |
 | `tenx/tools/` | 생성기 (아래 명령) |
 | `tenx/profile/`, `tenx/proposal/` | 대표 프로필 PPT, 제안서 템플릿 3종 |
 | `tenx/setup/` | Supabase SQL, 회원·결제 연결 안내 |
