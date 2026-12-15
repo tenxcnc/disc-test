@@ -515,3 +515,7 @@ body.a-corp .page-head.ph-hero{--a:#8FB0FF}body.a-coach .page-head.ph-hero{--a:#
 @media (max-width:1000px){.crew{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.crew{grid-template-columns:1fr;gap:10px}.crew>li{min-height:0;padding:16px}.crew ul li{-webkit-line-clamp:2}}
 .foot .sns{font-weight:700;color:var(--ink);text-decoration:none}.foot .sns:hover{color:var(--blue)}
+.ig-btn{display:inline-grid;place-items:center;width:40px;height:40px;border:1px solid var(--line-2);border-radius:50%;color:var(--ink);margin-right:-14px;flex:none}
+.ig-btn:hover{border-color:var(--ink);background:var(--soft)}
+.nav-ig{display:none}
+@media (max-width:860px){.ig-btn{display:none}.nav.open .nav-ig{display:block}}

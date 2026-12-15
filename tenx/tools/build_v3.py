@@ -84,7 +84,8 @@ def page(fname, title, desc, body, current=""):
 <header class="top">
   <div class="wrap top-in">
     <a class="brand" href="index-v3.html" aria-label="텐엑스 코칭컨설팅 홈"><img src="img/logo-mark-light.png" alt="" width="157" height="89"><b>TENX</b></a>
-    <nav class="nav" id="nav" aria-label="주 메뉴">{nav}<a class="nav-cta" href="#ask">문의하기</a></nav>
+    <nav class="nav" id="nav" aria-label="주 메뉴">{nav}<a class="nav-ig" href="https://www.instagram.com/tenxcnc/" target="_blank" rel="noopener">인스타그램 @tenxcnc</a><a class="nav-cta" href="#ask">문의하기</a></nav>
+    <a class="ig-btn" href="https://www.instagram.com/tenxcnc/" target="_blank" rel="noopener" aria-label="텐엑스 인스타그램 (새 창)" title="인스타그램 @tenxcnc"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a>
     <a class="btn btn-blue" href="#ask">문의하기</a>
     <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">메뉴</button>
   </div>
@@ -142,28 +143,28 @@ F, S_ = ("무료", "free"), ("오픈 예정", "soon")
 # ---------------------------------------------------------------- 카드 묶음
 CORP = [
     card("inquiry.html?type=ai", "sky", "하루 만에 끝내는<br>AI 첫걸음", "박세연 · 곽자향", "비전공자도 그날 업무에 붙이는 AI 기초", "ChatGPT, Claude, Gemini를 직접 써 봅니다. 인공지능기본법 내용도 다룹니다.", [("출강", ""), ("4~8시간", "")], who="곽자향"),
-    card("inquiry.html?type=ai", "mint", "보고서 · 회의록,<br>AI한테 맡기는 법", "박세연", "AI 업무 생산성 워크숍", "보고서, 회의록, 이메일, 엑셀 정리를 실습으로 끝냅니다. M365 Copilot 과정도 있습니다.", [("출강", ""), ("포레시아코리아 4회", "")], who="박세연"),
+    card("inquiry.html?type=ai", "mint", "보고서 · 회의록,<br>AI한테 맡기는 법", "박세연", "AI 업무 생산성 워크숍", "보고서, 회의록, 이메일, 엑셀 정리를 실습으로 끝냅니다. M365 Copilot 과정도 있습니다.", [("출강", ""), ("포레시아코리아", "")], who="박세연"),
     card("inquiry.html?type=ai", "lav", "우리 부서 일로<br>배우는 맞춤 AI", "직무별 전문 강사", "부서 · 직무별 맞춤 AI 교육", "마케팅, 영업, 인사, 재무, 품질, 생산. 부서마다 실제 업무로 실습을 짭니다.", [("출강", ""), ("직무 맞춤", "")]),
     card("inquiry.html?type=ai", "peach", "코딩 몰라도 만드는<br>업무 도구", "박세연", "바이브코딩 · 프로토타입 만들기", "AI와 대화하면서 웹페이지와 간단한 업무 도구를 직접 만들어 봅니다.", [("출강", ""), ("실습형", "")]),
     card("inquiry.html?type=biz", "yel", "팀장이 달라지면<br>팀이 달라집니다", "박세연 · 정선미", "리더십 · 의사소통 · 협업 과정", "승진자와 팀장을 위한 코칭 리더십, 성과관리와 피드백, 세대 간 소통을 다룹니다.", [("출강", ""), ("롯데그룹 인재개발원", "")]),
     card("inquiry.html?type=biz", "sky", "말 꺼내기 편한<br>팀 만들기", "박세연", "조직문화 · 커뮤니케이션 워크숍", "사전 설문으로 소통 상태를 먼저 확인하고, 심리적 안전감과 번아웃 예방을 다룹니다.", [("출강", ""), ("사전 설문", "")]),
-    card("inquiry.html?type=biz", "mint", "사내강사를<br>키워 드립니다", "박세연", "사내강사 양성 과정 (TTT)", "교안과 진행 스크립트를 넘겨 드리고, 직접 강의할 수 있을 때까지 훈련합니다.", [("출강", ""), ("교안 제공", "")]),
+    card("inquiry.html?type=biz", "mint", "사내강사,<br>회사 안에서 키웁니다", "박세연", "사내강사 양성 과정 (TTT)", "교안과 진행 스크립트를 넘겨 드리고, 직접 강의할 수 있을 때까지 훈련합니다.", [("출강", ""), ("교안 제공", "")]),
     card("inquiry.html?type=biz", "lav", "신입사원,<br>빨리 자리 잡게", "박세연", "신입사원 온보딩 과정", "자기 이해, 협업 도구, AI 활용까지. 일하는 방식에 빨리 적응하도록 돕습니다.", [("출강", ""), ("신입 · 주니어", "")]),
 ]
 COACH = [
     card("coaching.html#class", "lav", "ICF 핵심 역량,<br>내 코칭에 적용하기", "이범석 교수 · ICF MCC", "핵심 역량으로 다시 보는 코칭 대화", "역량 기준이 실제 대화에서 어떻게 들리는지 사례로 짚습니다.", [S_, ("ICF 핵심 역량 기준", ""), ("온라인", "")], badge="오픈 예정", who="이범석"),
-    card("coaching.html#class", "sky", "내 코칭 녹음으로<br>받는 피드백", "박세연 · ICF PCC", "자격 준비를 위한 멘토 코칭", "코칭 녹음을 함께 듣고 역량 기준에 맞춰 무엇을 고칠지 알려 드립니다.", [S_, ("ICF 자격 준비", ""), ("1:1 · 그룹", "")], badge="오픈 예정", who="박세연"),
+    card("coaching.html#class", "sky", "내 코칭 녹음으로<br>받는 피드백", "박세연 · ICF PCC", "자격 준비를 위한 멘토 코칭", "코칭 녹음을 함께 듣고 역량 기준에 맞춰 무엇을 고칠지 짚습니다.", [S_, ("ICF 자격 준비", ""), ("1:1 · 그룹", "")], badge="오픈 예정", who="박세연"),
     card("coaching.html#class", "mint", "코칭 수퍼비전,<br>처음 받아 보기", "이범석 교수 · 박세연", "활동 중인 코치를 위한 수퍼비전", "혼자 풀기 어려웠던 사례를 함께 돌아봅니다.", [S_, ("활동 코치 대상", ""), ("소그룹", "")], badge="오픈 예정"),
     card("coaching.html#one", "peach", "리더에게 필요한<br>일대일 코칭", "박세연 · ICF PCC", "리더십 · 비즈니스 코칭", "CEO, 임원, 팀장이 스스로 답을 찾도록 돕습니다. 지금 신청할 수 있습니다.", [("1:1", ""), ("상담 후 진행", "")]),
 ]
 CAREER = [
     card("career.html#portfolio", "sky", "끝까지 읽히는<br>포트폴리오", "박세연", "1:1 포트폴리오 컨설팅", "프로젝트를 문제, 내 역할, 과정, 결과 순서로 다시 씁니다. 개발 · 데이터 · AI 기획 · 마케팅.", [("1:1", ""), ("부트캠프 150명 컨설팅", "")], who="박세연"),
     card("career.html#consult", "mint", "IT 직무로<br>옮기고 싶을 때", "박세연", "1:1 커리어 컨설팅", "진로 설정부터 기업 분석, 이력서, 자기소개서까지 순서대로 준비합니다.", [("1:1", ""), ("청년취업사관학교 전담", "")]),
-    card("career.html#consult", "lav", "면접관이 알려 주는<br>면접 준비", "박세연 · 공공기관 면접위원", "면접 컨설팅", "면접위원으로 앉아 본 사람이 질문의 의도와 답하는 순서를 알려 드립니다.", [("1:1", ""), ("모의 면접", "")]),
-    card("career.html#consult", "peach", "나를 먼저 아는<br>진단과 해석", "박세연 · 버크만 디브리퍼", "자기 탐색 진단", "버크만, MBTI, DISC 결과를 강점과 일하는 방식으로 연결해 풀어 드립니다.", [("1:1 · 그룹", ""), ("진단 포함", "")]),
+    card("career.html#consult", "lav", "면접위원이 짚어 주는<br>면접 준비", "박세연 · 공공기관 면접위원", "면접 컨설팅", "면접위원으로 앉아 본 사람이 질문의 의도와 답하는 순서를 짚어 줍니다.", [("1:1", ""), ("모의 면접", "")]),
+    card("career.html#consult", "peach", "나를 먼저 아는<br>진단과 해석", "박세연 · 버크만 디브리퍼", "자기 탐색 진단", "버크만, MBTI, DISC 결과를 강점과 일하는 방식으로 이어서 해석합니다.", [("1:1 · 그룹", ""), ("진단 포함", "")]),
 ]
 MAKE = [
-    card("make.html#profile", "peach", "", "인터뷰 · 원고 · 디자인", "회사소개서 제작", "서초구 기업 열 곳의 소개서를 인터뷰부터 인쇄 파일까지 만들었습니다. 눌러서 미리 볼 수 있습니다.", [("서초구 10곳", ""), ("미리보기", "free")], img="img/seocho/collage.jpg"),
+    card("make.html#profile", "peach", "", "인터뷰 · 원고 · 디자인", "회사소개서 제작", "서초구 로컬혁신기업의 소개서를 인터뷰부터 인쇄 파일까지 만들었습니다. 눌러서 미리 볼 수 있습니다.", [("서초구 10곳", ""), ("미리보기", "free")], img="img/seocho/collage.jpg"),
     card("make.html#web", "sky", "문의가 들어오는<br>홈페이지", "기획 · 문구 · 디자인", "홈페이지 · 랜딩페이지 제작", "소개 페이지, 과정 상세페이지, 문의 접수 폼까지 만듭니다.", [("문의 폼 연동", "")]),
     card("make.html#vod", "mint", "과정 하나를<br>통째로 온라인으로", "기획 · 원고 · 촬영", "이러닝 · VOD 콘텐츠 제작", "교안과 평가 문항까지 온라인 과정 하나를 처음부터 끝까지 만듭니다.", [("KG에듀원 30차시", "")]),
     card("make.html#book", "lav", "귀사 사례가 들어간<br>교안과 워크북", "교안 · 실습 자료", "교안 · 워크북 개발", "실습 워크시트, 연습용 데이터, 강사용 진행 스크립트를 함께 만듭니다.", [("사내강사용", "")]),
@@ -177,7 +178,7 @@ FREE = [
 
 TEAM = [("코칭 자격 · 역량", "이범석", "이범석 교수", "ICF 최상위 자격 MCC를 가진 코치들의 코치."),
         ("비즈니스 코칭 · 리더십", "김영헌", "김영헌 교수", "한국코치협회 명예회장, 비즈니스 코칭을 가르치는 교수."),
-        ("AI 교육 · HRD", "곽자향", "곽자향 교육이사", "AI를 가르치기보다 AI로 직접 만드는 강사."),
+        ("AI 교육 · HRD", "곽자향", "곽자향 교육이사", "AI로 업무 도구를 직접 만들며 가르치는 강사."),
         ("전직지원 · 커리어", "박미선", "박미선 이사", "전직과 재취업 현장에서 20년 넘게 일한 커리어 전문가."),
         ("리더십 · 의사소통", "정선미", "정선미 코치", "승진자와 팀장의 대화를 바꾸는 퍼실리테이터."),
         ("파트너 코치 · 현장 리더십", "민선규", "민선규 코치", "자동차 산업 현장 25년, 경영자이자 코치.")]
@@ -334,7 +335,7 @@ def build_home():
 {rail("corp", "회사에서 가장 많이 찾는 교육", "강사가 회사로 갑니다. 귀사 업무 사례로 교안을 새로 만듭니다.", CORP[:4], ("corporate.html", "기업교육 모두 보기"))}
 {rail("coach", "코치를 위한 심화 클래스", "이범석 교수와 함께 준비하고 있습니다. 제목과 일정은 바뀔 수 있습니다.", COACH, ("coaching.html", "코칭 모두 보기"))}
 {rail("career", "취업 준비, 혼자 하지 마세요", "IT 직무 취업과 전환을 한 사람씩 만나 준비합니다.", CAREER, ("career.html", "취업 · 커리어 모두 보기"))}
-{rail("make", "만들어 드립니다", "교육에서 끝내지 않고 결과물까지 만듭니다.", MAKE, ("make.html", "제작 모두 보기"))}
+{rail("make", "MAKE IT REAL", "개인, 기업, 기관이 원하는 것을 현실로 만듭니다.", MAKE, ("make.html", "제작 모두 보기"))}
   <section class="band partners" id="with">
     <div class="wrap">
       <h2>텐엑스와 함께한 사람들</h2>
@@ -423,7 +424,7 @@ def build_coaching():
     <div class="rail-head"><div><h2>어떤 순서로 열리나요?</h2><p>부담 없는 것부터 차례로 엽니다.</p></div></div>
     <ol class="steps">
       <li><b>입문 강의</b><p>30~40분짜리 짧은 강의를 무료 또는 990원으로 먼저 올립니다.</p></li>
-      <li><b>무료 라이브 특강</b><p>본 과정을 열기 전에 실시간 특강으로 내용을 미리 보여 드립니다.</p></li>
+      <li><b>무료 라이브 특강</b><p>본 과정을 열기 전에 실시간 특강으로 내용을 먼저 공개합니다.</p></li>
       <li><b>심화 클래스</b><p>핵심 역량, 멘토 코칭, 수퍼비전을 주제별 과정으로 엽니다.</p></li>
       <li><b>1:1 · 소그룹</b><p>녹음 피드백과 사례 수퍼비전은 적은 인원으로 진행합니다.</p></li>
     </ol>
@@ -438,7 +439,7 @@ def build_coaching():
     </div>
   </section>
   <section class="rail wrap" id="coaches">
-    <div class="rail-head"><div><h2>함께하는 코치</h2></div><a href="people.html">강사 · 도서 모두 보기 →</a></div>
+    <div class="rail-head"><div><h2>함께하는 코치</h2></div><a href="people.html">사람들 모두 보기 →</a></div>
     {people_list([t for t in TEAM if t[1] in ("이범석", "김영헌", "곽자향", "정선미")])}
   </section>
 '''
@@ -461,7 +462,7 @@ def build_career():
           <li>포트폴리오를 바탕으로 나올 면접 질문에 대비합니다</li>
         </ul>
       </div>
-      {art or '<div class="box"><small>이런 분께 맞습니다</small><b>부트캠프를 마쳤는데 서류에서 자꾸 떨어져요</b><p>프로젝트는 했는데 무엇을 했는지 한눈에 안 보이는 경우가 많습니다. 내용을 새로 만드는 게 아니라 이미 한 일을 읽히는 순서로 다시 놓습니다.</p></div>'}
+      {art or '<div class="box"><small>이런 분께 맞습니다</small><b>부트캠프를 마쳤는데 서류에서 자꾸 떨어져요</b><p>프로젝트는 했는데 무엇을 했는지 한눈에 안 보이는 경우가 많습니다. 이미 한 일을 채용 담당자가 읽는 순서로 다시 놓습니다.</p></div>'}
     </div>
   </section>
 '''
@@ -508,13 +509,13 @@ def build_make():
         f'<li><button type="button" class="pf-btn" data-title="{b}" data-pages="{",".join(f"img/seocho/{i:02d}-{k}.jpg" for k in range(1, 5))}" aria-label="{b} 소개서 미리보기">'
         f'<img src="img/seocho/{i:02d}-1.jpg" alt="{b} 회사소개서 표지" width="546" height="766" loading="lazy"><span>미리보기</span></button>'
         f'<small>{a}</small><b>{b}</b></li>' for i, (a, b, c) in enumerate(W, 1)) + "</ol>"
-    body = head("peach", "제작", "교육에서 끝내지 않고<br>결과물까지 만듭니다", "회사소개서, 홈페이지, 온라인 강의, 교안. 이야기를 듣고 글을 쓰고 디자인해서 바로 쓸 수 있는 형태로 드립니다.",
+    body = head("peach", "제작", "MAKE IT REAL<br>생각한 것을 현실로 만듭니다", "개인, 기업, 기관이 원하는 것이 있으면 무엇이든 만듭니다. 회사소개서, 홈페이지, 온라인 강의, 교안까지 기획과 글, 디자인을 한 번에 맡습니다.",
                 [("#ask", "제작 문의하기", "btn-blue")])
     body += rail("kinds", "만들어 드리는 것", "필요한 것만 맡기셔도 됩니다.", MAKE, ("#ask", "제작 문의"))
     body += f'''  <section class="rail wrap" id="profile">
-    <div class="rail-head"><div><h2>서초구 기업 열 곳의 회사소개서</h2><p>2026 서초구 양성평등기금 사업 · 주관 (사)여성리더네트워크 WEB · 기획 편집 제작 텐엑스</p></div></div>
+    <div class="rail-head"><div><h2>서초구 로컬혁신기업 브랜드 컨설팅</h2><p>2026 서초구 양성평등기금 사업 · 주관 (사)여성리더네트워크 WEB · 브랜드 컨설팅과 소개서 제작 텐엑스</p></div></div>
     {works}
-    <p class="note">대표를 한 분씩 만나 이야기를 듣고 업체마다 12쪽 소개서를 만들어 한 권의 책자로 묶었습니다. 표지를 누르면 네 쪽을 미리 볼 수 있습니다.</p>
+    <p class="note">대표를 한 분씩 만나 브랜드 방향과 포지셔닝을 같이 정하고, 홍보 마케팅 실전 교육을 했습니다. 업체마다 12쪽 소개서를 만들어 한 권의 책자로 묶었습니다. 표지를 누르면 네 쪽을 미리 볼 수 있습니다.</p>
     <dialog class="viewer" id="viewer" aria-label="소개서 미리보기">
       <div class="vw-top"><b id="vwTitle"></b><span id="vwNum"></span><button type="button" id="vwClose" aria-label="닫기">닫기</button></div>
       <div class="vw-body"><button type="button" class="vw-nav" id="vwPrev" aria-label="이전 쪽">‹</button><img id="vwImg" alt="" src="img/seocho/01-1.jpg"><button type="button" class="vw-nav" id="vwNext" aria-label="다음 쪽">›</button></div>
@@ -629,7 +630,7 @@ def build_privacy():
     <h2>6. 파기 방법</h2>
     <p>전자 파일은 복구할 수 없는 방법으로 삭제하고, 출력물은 분쇄하거나 소각합니다.</p>
     <h2>7. 정보주체의 권리</h2>
-    <p>본인의 개인정보에 대해 열람, 정정, 삭제, 처리 정지를 언제든지 요청하실 수 있습니다. 아래 연락처로 요청하시면 지체 없이 처리합니다.</p>
+    <p>본인의 개인정보를 열람, 정정, 삭제, 처리 정지를 언제든지 요청하실 수 있습니다. 아래 연락처로 요청하시면 지체 없이 처리합니다.</p>
     <h2>8. 쿠키</h2>
     <p>이 홈페이지는 방문자를 추적하는 쿠키나 분석 도구를 쓰지 않습니다. 사용하게 되면 이 방침에 먼저 알립니다.</p>
     <h2>9. 안전성 확보 조치</h2>
@@ -741,7 +742,7 @@ def build_member():
     <p class="note">시행일 2026년 12월 1일 · 초안입니다. 공개 전에 내용을 확인해 주세요.</p>
     <h2>1. 목적</h2><p>이 약관은 텐엑스 코칭컨설팅(이하 회사)이 홈페이지에서 제공하는 회원 서비스와 유료 강의 이용 조건을 정합니다.</p>
     <h2>2. 회원 가입과 탈퇴</h2><p>이메일 인증을 마치면 가입이 완료됩니다. 탈퇴는 아래 연락처로 요청하시면 지체 없이 처리하며, 법령상 보관 의무가 있는 거래 기록을 제외한 정보는 삭제합니다.</p>
-    <h2>3. 결제</h2><p>결제는 토스페이먼츠를 통해 이루어집니다. 회사는 카드 번호 등 결제 수단 정보를 저장하지 않습니다.</p>
+    <h2>3. 결제</h2><p>결제는 토스페이먼츠로 합니다. 회사는 카드 번호 등 결제 수단 정보를 저장하지 않습니다.</p>
     <h2 id="refund">4. 청약철회와 환불</h2>
     <ul><li>결제일부터 7일 이내이고 강의를 시작하지 않은 경우 전액 환불합니다.</li><li>온라인 강의를 일부 수강했거나 자료를 내려받은 경우, 이용한 부분을 뺀 금액을 환불합니다.</li><li>일정이 정해진 실시간 강의는 시작 3일 전까지 전액 환불합니다.</li><li>환불 요청: 010-3226-2008 · tenxcnc@gmail.com</li></ul>
     <h2>5. 저작권</h2><p>강의 영상과 자료의 저작권은 회사와 강사에게 있습니다. 허락 없이 복제하거나 배포할 수 없습니다.</p>
@@ -754,7 +755,7 @@ def build_member():
 
 # ---------------------------------------------------------------- 강사 · 도서
 def build_people():
-    body = head("gray", "사람들", "현장에서 일해 온 사람이<br>직접 가르칩니다", "국제 인증 코치와 분야별 실무 전문가가 함께합니다. 과정의 주제와 대상에 맞춰 강사진을 구성합니다.",
+    body = head("gray", "사람들", "현장에서 일해 온 사람이<br>직접 가르칩니다", "국제 인증 코치와 각 분야에서 일해 온 실무자가 가르칩니다. 과정의 주제와 대상에 맞춰 강사진을 짭니다.",
                 [("#ask", "강의 문의하기", "btn-blue"), ("books.html", "도서 보기", "btn-line")])
     body += f'''  <section class="rail wrap" id="team">
     <div class="rail-head"><div><h2>함께하는 사람들</h2><p>강사, 코치, 파트너를 분야별로 모았습니다.</p></div></div>
@@ -769,7 +770,7 @@ def build_people():
 
 
 def build_books():
-    body = head("gray", "도서", "현장에서 가르치는 내용을<br>책으로 냈습니다", "한국코치협회 2026 올해의 코칭 도서상 최우수상 수상작과 출간 예정 도서, 기사와 연재 글을 모았습니다.",
+    body = head("gray", "도서", "현장에서 가르치는 내용을<br>책으로 냈습니다", "한국코치협회 2026 올해의 코칭 도서상 최우수상 수상작과 신간, 기사와 연재 글을 모았습니다.",
                 [("#books", "도서 보기", "btn-blue"), ("people.html", "저자 만나 보기", "btn-line")])
     body += f'''  <section class="rail wrap" id="books">
     <div class="rail-head"><div><h2>도서</h2></div></div>
