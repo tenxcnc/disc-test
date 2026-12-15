@@ -85,7 +85,7 @@ def page(fname, title, desc, body, current=""):
   <div class="wrap top-in">
     <a class="brand" href="index-v3.html" aria-label="텐엑스 코칭컨설팅 홈"><img src="img/logo-mark-light.png" alt="" width="157" height="89"><b>TENX</b></a>
     <nav class="nav" id="nav" aria-label="주 메뉴">{nav}<a class="nav-ig" href="https://www.instagram.com/tenxcnc/" target="_blank" rel="noopener">인스타그램 @tenxcnc</a><a class="nav-cta" href="#ask">문의하기</a></nav>
-    <a class="ig-btn" href="https://www.instagram.com/tenxcnc/" target="_blank" rel="noopener" aria-label="텐엑스 인스타그램 (새 창)" title="인스타그램 @tenxcnc"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a>
+    <a class="ig-btn" href="https://www.instagram.com/tenxcnc/" target="_blank" rel="noopener" aria-label="텐엑스 인스타그램 (새 창)" title="인스타그램 @tenxcnc"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><defs><radialGradient id="igg" cx="0.3" cy="1.07" r="1.2"><stop offset="0" stop-color="#FFDD55"/><stop offset=".1" stop-color="#FFDD55"/><stop offset=".5" stop-color="#FF543E"/><stop offset="1" stop-color="#C837AB"/></radialGradient><radialGradient id="igg2" cx="-0.15" cy="0.05" r="0.6"><stop offset="0" stop-color="#3771C8"/><stop offset=".13" stop-color="#3771C8"/><stop offset="1" stop-color="#6600FF" stop-opacity="0"/></radialGradient></defs><rect width="32" height="32" rx="8" fill="url(#igg)"/><rect width="32" height="32" rx="8" fill="url(#igg2)"/><g fill="none" stroke="#fff" stroke-width="2.3"><rect x="7" y="7" width="18" height="18" rx="5.2"/><circle cx="16" cy="16" r="4.3"/></g><circle cx="21.4" cy="10.6" r="1.3" fill="#fff"/></svg></a>
     <a class="btn btn-blue" href="#ask">문의하기</a>
     <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">메뉴</button>
   </div>
@@ -511,9 +511,9 @@ def build_make():
         f'<small>{a}</small><b>{b}</b></li>' for i, (a, b, c) in enumerate(W, 1)) + "</ol>"
     body = head("peach", "제작", "MAKE IT REAL<br>생각한 것을 현실로 만듭니다", "개인, 기업, 기관이 원하는 것이 있으면 무엇이든 만듭니다. 회사소개서, 홈페이지, 온라인 강의, 교안까지 기획과 글, 디자인을 한 번에 맡습니다.",
                 [("#ask", "제작 문의하기", "btn-blue")])
-    body += rail("kinds", "만들어 드리는 것", "필요한 것만 맡기셔도 됩니다.", MAKE, ("#ask", "제작 문의"))
+    body += rail("kinds", "만드는 것", "필요한 것만 맡기셔도 됩니다.", MAKE, ("#ask", "제작 문의"))
     body += f'''  <section class="rail wrap" id="profile">
-    <div class="rail-head"><div><h2>서초구 로컬혁신기업 브랜드 컨설팅</h2><p>2026 서초구 양성평등기금 사업 · 주관 (사)여성리더네트워크 WEB · 브랜드 컨설팅과 소개서 제작 텐엑스</p></div></div>
+    <div class="rail-head"><div><h2>PORTFOLIO</h2><p><b class="pf-group">서초구 로컬혁신기업 브랜드 컨설팅</b>2026 서초구 양성평등기금 사업 · 주관 (사)여성리더네트워크 WEB · 브랜드 컨설팅과 소개서 제작 텐엑스</p></div></div>
     {works}
     <p class="note">대표를 한 분씩 만나 브랜드 방향과 포지셔닝을 같이 정하고, 홍보 마케팅 실전 교육을 했습니다. 업체마다 12쪽 소개서를 만들어 한 권의 책자로 묶었습니다. 표지를 누르면 네 쪽을 미리 볼 수 있습니다.</p>
     <dialog class="viewer" id="viewer" aria-label="소개서 미리보기">
