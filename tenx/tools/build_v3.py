@@ -26,7 +26,7 @@ SCENE = {"career": "", "corp": "img/scene-corp.jpg", "camp": "img/scene-camp.jpg
 NAV = [("company.html", "회사 소개"), ("corporate.html", "기업교육"), ("coaching.html", "코칭"), ("career.html", "취업 · 커리어"),
        ("make.html", "제작"), ("lab.html", "TENX LAB"), ("people.html", "사람들"), ("books.html", "도서"), ("free.html", "무료 자료")]
 # 상단 메뉴 : 링크스타트처럼 묶고, 마우스를 올리면 아래 메뉴가 열린다. 휴대폰에서는 모두 펼쳐 보인다
-NAVG = [("회사 소개", "company.html", [("company.html", "텐엑스 소개"), ("company.html#mission", "미션 · 비전"), ("people.html", "사람들"), ("books.html", "도서"), ("company.html#map", "오시는 길")]),
+NAVG = [("회사 소개", "company.html", [("company.html", "텐엑스 소개"), ("company.html#mission", "미션 · 비전"), ("people.html", "사람들"), ("books.html", "도서"), ("company.html#press", "언론 보도"), ("company.html#map", "오시는 길")]),
         ("서비스", "corporate.html", [("corporate.html", "기업교육"), ("coaching.html", "코칭"), ("career.html", "취업 · 커리어"), ("make.html", "제작")]),
         ("TENX LAB", "lab.html", []), ("무료 자료", "free.html", [])]
 
@@ -311,6 +311,20 @@ LABS = [("자시골목", "사주 · 운세", "매일 바뀌는 오늘의 운세�
         ("넣기전에", "서비스", "곧 소개합니다.", "오픈 예정", "")]
 
 
+PRESS = [("2026.12.22", "피앤피뉴스", "AI 보안교육 실무실습, 한세대 앵커사업단 재직자 맞춤형 AI 교육 성료", "교육", "https://www.gosiweek.com/article/1065600921179105"),
+         ("2026.12.22", "한스경제", "한세대 앵커사업단, 장애인복지시설 종사자 AI 역량강화 교육", "교육", "https://www.hansbiz.co.kr/news/articleView.html?idxno=897380"),
+         ("2026.12.22", "스페셜타임스", "서울·경기 219명 연구, 전문가와 코치가 현장 목소리로 조직 변혁", "도서", "https://www.specialtimes.co.kr/news/articleView.html?idxno=501091"),
+         ("2026.12.17", "베리타스알파", "한세대 ANCHOR 사업단 장애인복지시설 종사자 59명 AI 보안 교육.. 연합회와 협약으로 현장실습/취업 연계", "교육", "https://www.veritas-a.com/news/articleView.html?idxno=643866"),
+         ("2026.09.29", "스페셜타임스", "코칭 리더십 300명 실증연구 담은 곽자향 저서, 한국코치협회 최우수상", "도서", "https://www.specialtimes.co.kr/news/articleView.html?idxno=468226"),
+         ("2026.09.29", "뉴스와이어", "곽자향 ‘스스로 움직이는 팀’, 2026 올해의 코칭 도서상 최우수상 수상", "도서", "https://www.newswire.co.kr/newsRead.php?no=1043453")]  # 기사 제목은 원문 그대로. 새 기사는 맨 위에 넣는다
+
+
+def press_html():
+    return '<ul class="x-press">' + "".join(
+        f'<li><a href="{u}" target="_blank" rel="noopener"><time>{d}</time><span class="x-pk">{k}</span><b>{h}</b><small>{o}</small><em aria-hidden="true">↗</em></a></li>'
+        for d, o, h, k, u in PRESS) + "</ul>"
+
+
 def cases_html():
     return "".join(card(h, "", "", by, t, p, [(m[0], ""), (m[1], "")], img=im) for h, by, t, p, m, im in CASES)
 
@@ -432,6 +446,9 @@ def build_company():
   <section class="x-sec x-with" id="with">
     <div class="wrap"><p class="x-kick">With us</p><h2>함께한 곳</h2><p class="x-lead2">기업과 공공기관, 학교에서 텐엑스를 찾습니다.</p>{logo_grid()}</div>
   </section>
+  <section class="x-sec" id="press">
+    <div class="wrap"><p class="x-kick">Press</p><h2>언론 보도</h2><p class="x-lead2">텐엑스의 교육과 책을 다룬 기사입니다. 누르면 기사 원문이 새 창으로 열립니다.</p>{press_html()}</div>
+  </section>
   <section class="x-sec" id="map">
     <div class="wrap">
       <p class="x-kick">Location</p><h2>오시는 길</h2>
@@ -445,7 +462,7 @@ def build_company():
     </div>
   </section>
 '''
-    page("company.html", "회사 소개 | 텐엑스 코칭컨설팅", "텐엑스 코칭컨설팅의 미션과 비전, 핵심 가치, 하는 일, 함께한 곳, 오시는 길.", body, "company.html")
+    page("company.html", "회사 소개 | 텐엑스 코칭컨설팅", "텐엑스 코칭컨설팅의 미션과 비전, 핵심 가치, 하는 일, 함께한 곳, 언론 보도, 오시는 길.", body, "company.html")
 
 
 def build_lab():
