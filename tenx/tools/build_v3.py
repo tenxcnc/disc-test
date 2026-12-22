@@ -136,7 +136,8 @@ def card(href, tone, thumb, by, h3, p, meta=(), badge="", img="", who=""):
     w = f'<img class="who" src="{PHOTO[who]}" alt="" loading="lazy">' if who and PHOTO.get(who) else ""
     pic = f'<img src="{img}" alt="" loading="lazy">' if img else ""
     t = "" if img else f'<span class="t">{thumb}</span>'
-    return (f'<a class="card" href="{href}"><span class="thumb {tone}">{pic}{t}{w}{b}</span><small>{by}</small>'
+    ext = ' target="_blank" rel="noopener"' if href.startswith("http") else ""
+    return (f'<a class="card" href="{href}"{ext}><span class="thumb {tone}">{pic}{t}{w}{b}</span><small>{by}</small>'
             f'<h3>{h3}</h3><p>{p}</p><span class="meta">{m}</span></a>')
 
 
@@ -299,7 +300,8 @@ BIZ = [("corporate.html", "기업교육", "AI 실무, 리더십, 조직문화. �
        ("career.html", "취업 · 커리어", "포트폴리오, 이력서, 면접. 한 사람씩 만나 같이 준비합니다.", "img/scene-camp.jpg"),
        ("make.html", "제작", "회사소개서, 홈페이지, 온라인 강의, 교안. 생각한 것을 현실로 만듭니다.", "img/seocho/collage.jpg"),
        ("lab.html", "TENX LAB", "텐엑스가 직접 만든 AI 서비스. 오늘의 운세부터 자소서 정리까지.", "img/stock/lab-code.jpg")]
-CASES = [("inquiry.html?type=ai", "포레시아코리아 · 2026", "직급에 맞춘 AI 실무 교육", "직급별 · 직무 맞춤형으로 설계했습니다. AI 리터러시, 생성형 AI와 보안, 업무 위임, 리서치 스킬 등 현업에 꼭 필요한 내용을 다뤘습니다.", ("기업 · 재직자", "AI 교육"), SCENE["corp"]),
+CASES = [("https://www.gosiweek.com/article/1065600921179105", "한세대학교 ANCHOR 사업단 · 2026", "장애인복지시설 종사자 AI 보안 교육", "경기도장애인복지시설연합회 회원시설 종사자와 AI 보안, 개인정보 보호를 다뤘습니다. 이용자 정보를 가린 뒤 AI로 문서를 쓰고 결과를 검증하는 실습을 했습니다. 교육 내용 개발과 강의, 실습을 텐엑스가 맡았습니다.", ("기관 · 재직자", "AI 보안 교육"), "img/stock/v-action.jpg"),
+         ("inquiry.html?type=ai", "포레시아코리아 · 2026", "직급에 맞춘 AI 실무 교육", "직급별 · 직무 맞춤형으로 설계했습니다. AI 리터러시, 생성형 AI와 보안, 업무 위임, 리서치 스킬 등 현업에 꼭 필요한 내용을 다뤘습니다.", ("기업 · 재직자", "AI 교육"), SCENE["corp"]),
          ("#ask", "대구한의대학교 GLOCAP · 2026", "펫 시장에서 찾은 창업 아이템", "2026 펫페어에 참가한 뒤, 펫 시장을 바탕으로 창업 아이템을 고르고 피치덱까지 만들었습니다.", ("대학 · 공공", "아이디어 · 창업 캠프"), SCENE["camp"]),
          ("make.html#profile", "서초구 로컬혁신기업 · 2026", "로컬혁신기업 브랜드 컨설팅", "아이온컴퍼니, 베리라이트, 벨레나, 제니의작은도서관 등 로컬혁신기업의 브랜드 컨설팅과 포지셔닝, 홍보 마케팅 실전 교육, 회사소개서 제작 대행을 함께했습니다.", ("기업", "브랜드 컨설팅 · 홍보 대행"), "img/seocho/collage.jpg")]
 LABS = [("자시골목", "사주 · 운세", "매일 바뀌는 오늘의 운세를 무료로 봅니다. 하루를 시작할 때 가볍게 들러 보세요.", "연결 준비 중", ""),
@@ -378,7 +380,7 @@ def build_home():
   <section class="x-sec" id="now">
     <div class="wrap">
       <div class="x-head2"><div><p class="x-kick">TENX NOW</p><h2>요즘 현장에서 하는 일</h2></div><a href="corporate.html#case">사례 더 보기 →</a></div>
-      <div class="cards c3 stack">{cases_html()}</div>
+      <div class="cards stack">{cases_html()}</div>
     </div>
   </section>
 
@@ -504,7 +506,7 @@ def build_corporate():
   </section>
   <section class="rail wrap" id="case">
     <div class="rail-head"><div><h2>TENX NOW</h2><p>요즘 텐엑스가 현장에서 하고 있는 일입니다.</p></div></div>
-    <div class="cards c3 stack">{cases_html()}
+    <div class="cards stack">{cases_html()}
     </div>
   </section>
 '''
