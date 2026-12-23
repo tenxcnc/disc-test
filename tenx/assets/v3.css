@@ -725,3 +725,20 @@ body.a-corp .page-head.ph-hero{--a:#8FB0FF}body.a-coach .page-head.ph-hero{--a:#
 .x-values b em{color:#5FD6DD}
 .x-facts.light strong{background:var(--brand-g);-webkit-background-clip:text;background-clip:text;color:transparent}
 .x-mv dt{color:var(--brand-b)}
+/* 첫 화면 검은 바탕 (명함·모토 이미지 톤). 순수 검정, 번짐 없음 */
+.x-hero{background:#000}
+.x-slide.x-black{background:#000}
+.x-slide.x-black::before{display:none}
+.x-brandrow{display:flex;align-items:center;gap:clamp(32px,6vw,88px)}
+.x-logo{width:clamp(180px,20vw,280px);height:auto;flex:none}
+.x-code{display:block;font-family:"Exo 2","Pretendard",sans-serif;font-weight:700;font-size:clamp(20px,2vw,28px);color:#0678F8;letter-spacing:.08em;margin-bottom:10px}
+.x-black .x-h{color:#fff}
+.x-black .x-sub{color:rgba(255,255,255,.78)}
+.x-hero .x-quick{background:#000;border-top:1px solid rgba(255,255,255,.14)}
+@media (max-width:760px){
+  .x-brandrow{flex-direction:column;align-items:flex-start;gap:22px}
+  .x-logo{width:120px}
+  .x-slides{height:560px}
+  .x-ctl{bottom:auto;top:510px}
+  .x-black .wrap{padding-bottom:60px}
+}

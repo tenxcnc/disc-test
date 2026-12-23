@@ -354,11 +354,13 @@ def lab_cards():
 
 
 def build_home():
-    slides = [("img/stock/hero-clouds.jpg", "TENX Coaching &amp; Consulting", '<span class="x-motto">YOU MUST UPGRADE</span><span class="x-pace">Your way, Your pace</span>', "10배 그 이상의 성장, 텐엑스. 사람과 조직이 스스로 움직이게 돕는 코칭 · 교육 회사입니다."),
-              ("img/stock/hero-city.jpg", "기업교육", "배운 다음 날,<br>바로 씁니다", "회사 업무 사례로 새로 짜는 AI · 리더십 교육"),
-              ("img/stock/hero-night.jpg", "코칭 · 취업 · 제작", "혼자 하지 않게,<br>한 팀이 함께합니다", "국제 인증 코치와 각 분야 실무자가 끝까지 같이 갑니다")]
-    sl = "".join(f'<div class="x-slide" style="background-image:url({im})"><div class="wrap"><p class="x-kick">{k}</p><h{"1" if i == 0 else "2"} class="x-h">{h}</h{"1" if i == 0 else "2"}><p class="x-sub">{s}</p></div></div>'
-                 for i, (im, k, h, s) in enumerate(slides))
+    # 첫 화면은 명함·모토 이미지처럼 검은 바탕 (2026.12 대표 의견). 사진 없이 로고와 모토만
+    slides = [("TENX Coaching &amp; Consulting", '<span class="x-code" aria-hidden="true">&lt; / &gt;</span><span class="x-motto">YOU MUST UPGRADE</span><span class="x-pace">Your way, Your pace</span>', "10배 그 이상의 성장, 텐엑스. 사람과 조직이 스스로 움직이게 돕는 코칭 · 교육 회사입니다."),
+              ("기업교육", "배운 다음 날,<br>바로 씁니다", "회사 업무 사례로 새로 짜는 AI · 리더십 교육"),
+              ("코칭 · 취업 · 제작", "혼자 하지 않게,<br>한 팀이 함께합니다", "국제 인증 코치와 각 분야 실무자가 끝까지 같이 갑니다")]
+    logo = '<img class="x-logo" src="img/logo-on-dark.png" alt="TENX" width="378" height="304">'
+    sl = "".join(f'<div class="x-slide x-black"><div class="wrap{" x-brandrow" if i == 0 else ""}">{logo if i == 0 else ""}<div><p class="x-kick">{k}</p><h{"1" if i == 0 else "2"} class="x-h">{h}</h{"1" if i == 0 else "2"}><p class="x-sub">{s}</p></div></div></div>'
+                 for i, (k, h, s) in enumerate(slides))
     quick = "".join(f'<a href="{h}"><b>{t}</b><span>{d.split(".")[0]}</span></a>' for h, t, d, im in BIZ)
     bg = "".join(f'<i style="background-image:url({im})"{" class=\"on\"" if i == 0 else ""}></i>' for i, (h, t, d, im) in enumerate(BIZ))
     tiles = "".join(f'<a href="{h}" data-i="{i}"{" class=\"on\"" if i == 0 else ""}><b>{t}</b><p>{d}</p><span aria-hidden="true">→</span></a>' for i, (h, t, d, im) in enumerate(BIZ))
