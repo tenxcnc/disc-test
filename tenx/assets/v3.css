@@ -725,20 +725,32 @@ body.a-corp .page-head.ph-hero{--a:#8FB0FF}body.a-coach .page-head.ph-hero{--a:#
 .x-values b em{color:#5FD6DD}
 .x-facts.light strong{background:var(--brand-g);-webkit-background-clip:text;background-clip:text;color:transparent}
 .x-mv dt{color:var(--brand-b)}
-/* 첫 화면 검은 바탕 (명함·모토 이미지 톤). 순수 검정, 번짐 없음 */
-.x-hero{background:#000}
+/* 첫 화면 첫 장 : 세로 명함 톤. 순수 검정, 네온 #B4FF39와 흰색만. 번짐·그라데이션 없음 */
 .x-slide.x-black{background:#000}
 .x-slide.x-black::before{display:none}
-.x-brandrow{display:flex;align-items:center;gap:clamp(32px,6vw,88px)}
-.x-logo{width:clamp(180px,20vw,280px);height:auto;flex:none}
-.x-code{display:block;font-family:"Exo 2","Pretendard",sans-serif;font-weight:700;font-size:clamp(20px,2vw,28px);color:#0678F8;letter-spacing:.08em;margin-bottom:10px}
-.x-black .x-h{color:#fff}
-.x-black .x-sub{color:rgba(255,255,255,.78)}
-.x-hero .x-quick{background:#000;border-top:1px solid rgba(255,255,255,.14)}
+.x-brandrow{display:flex;align-items:center;gap:clamp(40px,8vw,120px)}
+.x-logo{width:clamp(180px,20vw,270px);height:auto;flex:none}
+.x-stack{font-family:"Exo 2","Pretendard",sans-serif;font-weight:800;line-height:1;letter-spacing:.01em;margin:0}
+.x-stack span{display:block}
+.x-code{font-size:clamp(20px,2vw,28px);font-weight:700;color:#B4FF39;letter-spacing:.12em;margin-bottom:14px}
+.x-m1,.x-m2,.x-m3{font-size:clamp(46px,6.2vw,88px)}
+.x-m1,.x-m2{color:#fff}
+.x-m3{color:#B4FF39}
+.x-black .x-pace{color:#C9C9C9;margin-top:18px}
+.x-black .x-sub{color:#ABABAB;font-size:clamp(15px,1.3vw,18px)}
+.x-black .x-stack span,.x-black .x-sub{opacity:0;transform:translateY(14px)}
+.x-black.on .x-stack span,.x-black.on .x-sub{animation:xUp .6s ease forwards}
+.x-black.on .x-code{animation-delay:.1s}.x-black.on .x-m1{animation-delay:.4s}.x-black.on .x-m2{animation-delay:.7s}
+.x-black.on .x-m3{animation-delay:1s}.x-black.on .x-pace{animation-delay:1.4s}.x-black.on .x-sub{animation-delay:1.7s}
+@keyframes xUp{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.x-black .x-stack span,.x-black .x-sub{opacity:1;transform:none;animation:none!important}}
+.x-hero .x-quick{background:#000;border-top:1px solid #232323;-webkit-backdrop-filter:none;backdrop-filter:none}
+.x-hero .x-quick a:hover,.x-hero .x-quick a:focus-visible{background:#232323}
+.x-hero .x-quick a:hover b{color:#B4FF39}
 @media (max-width:760px){
-  .x-brandrow{flex-direction:column;align-items:flex-start;gap:22px}
-  .x-logo{width:120px}
-  .x-slides{height:560px}
-  .x-ctl{bottom:auto;top:510px}
+  .x-brandrow{flex-direction:column;align-items:flex-start;gap:24px}
+  .x-logo{width:110px}
+  .x-slides{height:580px}
+  .x-ctl{bottom:auto;top:530px}
   .x-black .wrap{padding-bottom:60px}
 }

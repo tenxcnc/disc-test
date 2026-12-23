@@ -89,7 +89,7 @@ def page(fname, title, desc, body, current=""):
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="img/og.jpg">
 <link rel="icon" href="img/favicon.png" type="image/png">
-<link rel="stylesheet" href="assets/v3.css">{FONT_EXO if ("x-motto" in body or "x-brandtxt" in body) else ""}
+<link rel="stylesheet" href="assets/v3.css">{FONT_EXO if ("x-stack" in body or "x-brandtxt" in body) else ""}
 </head>
 <body class="{("a-" + area) if area else "home"}">
 <header class="top">
@@ -354,13 +354,21 @@ def lab_cards():
 
 
 def build_home():
-    # 첫 화면은 명함·모토 이미지처럼 검은 바탕 (2026.12 대표 의견). 사진 없이 로고와 모토만
-    slides = [("TENX Coaching &amp; Consulting", '<span class="x-code" aria-hidden="true">&lt; / &gt;</span><span class="x-motto">YOU MUST UPGRADE</span><span class="x-pace">Your way, Your pace</span>', "10배 그 이상의 성장, 텐엑스. 사람과 조직이 스스로 움직이게 돕는 코칭 · 교육 회사입니다."),
-              ("기업교육", "배운 다음 날,<br>바로 씁니다", "회사 업무 사례로 새로 짜는 AI · 리더십 교육"),
-              ("코칭 · 취업 · 제작", "혼자 하지 않게,<br>한 팀이 함께합니다", "국제 인증 코치와 각 분야 실무자가 끝까지 같이 갑니다")]
+    # 첫 장은 세로 명함처럼 검정 · 네온 그린 · 흰색 (아임웹 시절 톤, 2026.12 대표 지정). 나머지 두 장은 사진
+    motto = ('<span class="x-code">&lt; / &gt;</span><span class="x-m1">YOU</span><span class="x-m2">MUST</span>'
+             '<span class="x-m3">UPGRADE</span><span class="x-pace">Your way, Your pace</span>')
+    slides = [(None, "TENX Coaching &amp; Consulting", motto, "10배 그 이상의 성장, 텐엑스. 사람과 조직이 스스로 움직이게 돕는 코칭 · 교육 회사입니다."),
+              ("img/stock/hero-city.jpg", "기업교육", "배운 다음 날,<br>바로 씁니다", "회사 업무 사례로 새로 짜는 AI · 리더십 교육"),
+              ("img/stock/hero-night.jpg", "코칭 · 취업 · 제작", "혼자 하지 않게,<br>한 팀이 함께합니다", "국제 인증 코치와 각 분야 실무자가 끝까지 같이 갑니다")]
     logo = '<img class="x-logo" src="img/logo-on-dark.png" alt="TENX" width="378" height="304">'
-    sl = "".join(f'<div class="x-slide x-black"><div class="wrap{" x-brandrow" if i == 0 else ""}">{logo if i == 0 else ""}<div><p class="x-kick">{k}</p><h{"1" if i == 0 else "2"} class="x-h">{h}</h{"1" if i == 0 else "2"}><p class="x-sub">{s}</p></div></div></div>'
-                 for i, (k, h, s) in enumerate(slides))
+    def slide(i, im, k, h, s):
+        if im is None:
+            return (f'<div class="x-slide x-black"><div class="wrap x-brandrow">{logo}<div class="x-card">'
+                    f'<h1 class="x-stack" aria-label="YOU MUST UPGRADE. Your way, Your pace">{h}</h1>'
+                    f'<p class="x-sub">{s}</p></div></div></div>')
+        return (f'<div class="x-slide" style="background-image:url({im})"><div class="wrap"><p class="x-kick">{k}</p>'
+                f'<h2 class="x-h">{h}</h2><p class="x-sub">{s}</p></div></div>')
+    sl = "".join(slide(i, *x) for i, x in enumerate(slides))
     quick = "".join(f'<a href="{h}"><b>{t}</b><span>{d.split(".")[0]}</span></a>' for h, t, d, im in BIZ)
     bg = "".join(f'<i style="background-image:url({im})"{" class=\"on\"" if i == 0 else ""}></i>' for i, (h, t, d, im) in enumerate(BIZ))
     tiles = "".join(f'<a href="{h}" data-i="{i}"{" class=\"on\"" if i == 0 else ""}><b>{t}</b><p>{d}</p><span aria-hidden="true">→</span></a>' for i, (h, t, d, im) in enumerate(BIZ))
