@@ -65,6 +65,9 @@ def dress(body, home):
     return re.sub(r'<!--lab:[^>]+-->', '', body)
 
 
+FONT_EXO = '\n<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,700;0,800;1,500;1,600&display=swap">'
+
+
 def page(fname, title, desc, body, current=""):
     body = dress(body, fname == "index-v3.html")
     area = AREA.get(current, "")
@@ -86,7 +89,7 @@ def page(fname, title, desc, body, current=""):
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="img/og.jpg">
 <link rel="icon" href="img/favicon.png" type="image/png">
-<link rel="stylesheet" href="assets/v3.css">
+<link rel="stylesheet" href="assets/v3.css">{FONT_EXO if ("x-motto" in body or "x-brandtxt" in body) else ""}
 </head>
 <body class="{("a-" + area) if area else "home"}">
 <header class="top">
@@ -351,7 +354,7 @@ def lab_cards():
 
 
 def build_home():
-    slides = [("img/stock/hero-clouds.jpg", "TENX Coaching &amp; Consulting", '<span class="x-out">텐엑스</span>', "사람과 조직이 스스로 움직이게 돕는 코칭 · 교육 회사"),
+    slides = [("img/stock/hero-clouds.jpg", "TENX Coaching &amp; Consulting", '<span class="x-motto">YOU MUST UPGRADE</span><span class="x-pace">Your way, Your pace</span>', "10배 그 이상의 성장, 텐엑스. 사람과 조직이 스스로 움직이게 돕는 코칭 · 교육 회사입니다."),
               ("img/stock/hero-city.jpg", "기업교육", "배운 다음 날,<br>바로 씁니다", "회사 업무 사례로 새로 짜는 AI · 리더십 교육"),
               ("img/stock/hero-night.jpg", "코칭 · 취업 · 제작", "혼자 하지 않게,<br>한 팀이 함께합니다", "국제 인증 코치와 각 분야 실무자가 끝까지 같이 갑니다")]
     sl = "".join(f'<div class="x-slide" style="background-image:url({im})"><div class="wrap"><p class="x-kick">{k}</p><h{"1" if i == 0 else "2"} class="x-h">{h}</h{"1" if i == 0 else "2"}><p class="x-sub">{s}</p></div></div>'
@@ -367,8 +370,8 @@ def build_home():
 
   <section class="x-about" style="background-image:url(img/stock/about-path.jpg)">
     <div class="wrap">
-      <div><p class="x-kick">About us</p><h2>텐엑스</h2><p class="x-lead">현장에서 배우고, 현장으로 돌려줍니다</p>
-        <p>텐엑스 코칭컨설팅은 기업교육, 코칭, 취업 컨설팅, 제작을 하는 회사입니다. 박세연 대표가 2002년부터 교육 현장에서 일해 왔고, 국제 인증 코치와 각 분야 실무자가 함께 가르칩니다.</p>
+      <div><p class="x-kick">About us</p><h2>텐엑스</h2><p class="x-lead">10배 그 이상의 성장</p>
+        <p>TENX라는 이름은 10배(10X) 그 이상의 성장을 뜻합니다. 기업교육, 코칭, 취업 컨설팅, 제작을 하고, 박세연 대표가 2002년부터 교육 현장에서 일해 왔고, 국제 인증 코치와 각 분야 실무자가 함께 가르칩니다.</p>
         <a class="btn btn-ghost" href="company.html">회사 소개 보기</a></div>
       {facts_html()}
     </div>
@@ -428,6 +431,7 @@ def build_company():
     body += f'''  <section class="x-sec" id="about">
     <div class="wrap x-two">
       <div><p class="x-kick">About us</p><h2>텐엑스는 이런 회사입니다</h2>
+        <p class="x-body">TENX라는 이름은 10배(10X) 그 이상의 성장을 뜻합니다. 모토는 <b class="x-brandtxt">YOU MUST UPGRADE · Your way, Your pace</b>입니다. 각자의 방식과 속도로, 어제보다 한 단계 올라서도록 돕습니다.</p>
         <p class="x-body">회사에서 실제로 하는 일을 가지고 가르칩니다. 교육 전에 참가자를 먼저 파악하고, 교안과 실습 자료를 그 회사 사례로 새로 만듭니다. 코칭은 국제코칭연맹(ICF) 인증 코치들이 맡고, 취업과 제작은 그 분야에서 일해 온 실무자가 맡습니다.</p></div>
       {facts_html("x-facts light")}
     </div>

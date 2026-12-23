@@ -5,7 +5,9 @@
   color-scheme:light;
   --bg:#FFFFFF; --soft:#F6F8FB; --line:#E8ECF2; --line-2:#D3DAE4;
   --ink:#1B2A46; --ink-2:#56627A; --ink-3:#8A94A6;
-  --blue:#3D6BEF; --blue-d:#2F58D0; --blue-soft:#EDF2FF;
+  --blue:#0A6FC2; --blue-d:#034394; --blue-soft:#E6F3F8;
+  --brand-a:#0AB3BA; --brand-b:#0682B8; --brand-c:#034394; --brand-g:linear-gradient(100deg,#0AB3BA 0%,#0682B8 55%,#034394 100%);
+  --motto-g:linear-gradient(90deg,#22C9D8 0%,#2FD49A 60%,#5BEA62 100%);
   --t-sky:#EEF2F8; --t-mint:#F3F4F6; --t-lav:#F3F4F6; --t-peach:#F3F4F6; --t-gray:#F3F4F6; --t-yel:#F3F4F6;
   --font:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   --wrap:1120px; --r:14px;
@@ -555,7 +557,10 @@ body.a-corp .page-head.ph-hero{--a:#8FB0FF}body.a-coach .page-head.ph-hero{--a:#
 .x-slide .wrap{position:relative;width:100%;padding-bottom:130px}
 .x-hero .x-kick{color:#9DB8FF}
 .x-h{font-size:clamp(36px,5.4vw,70px);line-height:1.16;letter-spacing:-.035em;color:#fff}
-.x-out{color:transparent;-webkit-text-stroke:2px #fff;font-size:clamp(60px,9vw,124px);letter-spacing:-.02em;line-height:1.05}
+.x-motto{display:block;font-family:"Exo 2","Pretendard",sans-serif;font-weight:800;font-size:clamp(44px,7vw,96px);line-height:1;letter-spacing:.01em;background:var(--motto-g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.x-pace{display:block;font-family:"Exo 2","Pretendard",sans-serif;font-style:italic;font-weight:500;font-size:clamp(20px,2.4vw,32px);letter-spacing:.02em;color:#8FE7D2;margin-top:14px}
+.x-pace::before,.x-pace::after{content:"-";margin:0 .4em;opacity:.8}
+.x-brandtxt{font-family:"Exo 2","Pretendard",sans-serif;font-weight:700;background:var(--brand-g);-webkit-background-clip:text;background-clip:text;color:transparent}
 .x-sub{font-size:clamp(16px,1.6vw,21px);margin-top:18px;color:rgba(255,255,255,.9);font-weight:500}
 .x-ctl{position:absolute;left:0;right:0;bottom:128px;display:flex;align-items:center;gap:10px;z-index:2}
 .x-ctl .dot{width:8px;height:8px;border-radius:4px;background:rgba(255,255,255,.45);border:0;padding:0;cursor:pointer;transition:width .3s}
@@ -709,3 +714,14 @@ body.a-corp .page-head.ph-hero{--a:#8FB0FF}body.a-coach .page-head.ph-hero{--a:#
   .x-press small{grid-column:3;grid-row:1;text-align:right}
   .x-press em{display:none}
 }
+/* 브랜드 톤 (2026.12 대표 지정 : 명함·모토 이미지의 청록-파랑, 청록-초록) */
+.btn-blue{background:var(--brand-g);border:0}
+.btn-blue:hover{background:var(--brand-c)}
+.x-kick{color:var(--brand-b)}
+.x-hero .x-kick,.x-about .x-kick,.x-biz .x-kick{color:#5FD6DD}
+.x-tiles a.on,.x-tiles a:hover,.x-tiles a:focus-visible{background:var(--brand-g);border-color:transparent}
+.x-tiles span{color:var(--brand-b)}
+.x-quick a:hover,.x-quick a:focus-visible{background:var(--brand-g)}
+.x-values b em{color:#5FD6DD}
+.x-facts.light strong{background:var(--brand-g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.x-mv dt{color:var(--brand-b)}
