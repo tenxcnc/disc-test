@@ -33,13 +33,13 @@
 ## 만드는 명령 (모두 `tenx` 폴더에서)
 
 ```
-python3 tools/build_v3.py                              # 밝은 버전 전 페이지 (index-v3, corporate, coaching, career, make, people, free, inquiry, privacy, terms, login, signup, mypage, admin, checkout, pay-*)
+python3 tools/build_v3.py                              # 밝은 버전 전 페이지 (index-v3, company, lab, corporate, coaching, career, career-inquiry, make, people, free, inquiry, privacy, terms, login, signup, mypage, admin, checkout, pay-*)
 PYTHONPATH=tools python3 tools/build_profile_web.py    # profile.html, card.html, park-seyeon.vcf
 PYTHONPATH=tools python3 tools/build_profile_ppt.py    # profile/박세연_강사프로필_2026.12.pptx
 python3 tools/build_proposals.py                       # proposal/ 제안서 템플릿 3종
 python3 tools/build_deploy.py                          # 저장소 루트 dist/ : 배포용 폴더 (공개 파일만)
 ```
-**배포는 반드시 `dist` 폴더만 올린다.** 올린 폴더의 모든 파일이 주소를 갖기 때문이다. `build_deploy.py`가 공개 페이지 15개와 그 페이지가 쓰는 이미지만 담고, `_source`·`setup`·`tools`·`proposal`·블랙/화이트 버전·예전 문의 페이지·회원/결제 화면(연결 전)은 뺀다. 하단 "로그인" 링크도 dist에서는 지운다. 페이지를 고친 뒤에는 생성기 → `build_deploy.py` 순서로 다시 만든다. 회원·결제를 연결하면 `PAGES`에 해당 페이지와 `assets/app*.js`, `netlify/functions`를 추가한다.
+**배포는 반드시 `dist` 폴더만 올린다.** 올린 폴더의 모든 파일이 주소를 갖기 때문이다. `build_deploy.py`가 공개 페이지 18개와 그 페이지가 쓰는 이미지만 담고, `_source`·`setup`·`tools`·`proposal`·블랙/화이트 버전·예전 문의 페이지·회원/결제 화면(연결 전)은 뺀다. 하단 "로그인" 링크도 dist에서는 지운다. 페이지를 고친 뒤에는 생성기 → `build_deploy.py` 순서로 다시 만든다. 회원·결제를 연결하면 `PAGES`에 해당 페이지와 `assets/app*.js`, `netlify/functions`를 추가한다.
 대표 프로필 내용은 `tools/profile_data.py` 한 곳에서 고치면 웹·명함·PPT에 모두 반영된다.
 강사진은 `build_v3.py`의 `CREW`(사람들 페이지, 이름·직함·분야·탭·대표 이력 2~3줄)와 `TEAM`(다른 페이지의 짧은 카드)을 고친다. 사람들 카드에는 상세 프로필을 넣지 않고 높이를 맞춘다. 도서는 `build_books()`(books.html).
 

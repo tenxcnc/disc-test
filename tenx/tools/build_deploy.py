@@ -14,7 +14,7 @@ PAGES = {"index-v3.html": "index.html", "corporate.html": "corporate.html", "coa
          "career.html": "career.html", "make.html": "make.html", "people.html": "people.html", "books.html": "books.html",
          "free.html": "free.html", "inquiry.html": "inquiry.html", "privacy.html": "privacy.html", "terms.html": "terms.html",
          "profile.html": "profile.html", "card.html": "card.html",
-         "company.html": "company.html", "lab.html": "lab.html"}
+         "company.html": "company.html", "lab.html": "lab.html", "career-inquiry.html": "career-inquiry.html"}
 EXTRA = ["assets/v3.css", "assets/v3.js", "assets/profile.css", "fonts/PretendardVariable.woff2",
          "park-seyeon.vcf", "profile/박세연_강사프로필_2026.12.pptx"]
 

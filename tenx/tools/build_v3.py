@@ -110,7 +110,8 @@ def page(fname, title, desc, body, current=""):
       <div class="ask-grid">
         <a href="inquiry.html?type=ai"><b>AI 교육 문의</b><p>AI 기초, 업무 생산성, 부서별 맞춤 AI.</p><em>문의서 작성하기 →</em></a>
         <a href="inquiry.html?type=biz"><b>리더십 · 코칭 문의</b><p>리더십, 팀장 코칭, 소통 · 협업, 조직문화, 성과관리.</p><em>문의서 작성하기 →</em></a>
-        <div><b>코칭 · 취업 · 제작 문의</b><p>클래스 오픈 알림, 포트폴리오 컨설팅, 소개서 · 홈페이지 제작은 전화나 메일로 연락해 주세요.</p>
+        <a href="career-inquiry.html"><b>취업 코칭 문의</b><p>이력서 · 자기소개서, 포트폴리오, 면접 컨설팅.</p><em>문의서 작성하기 →</em></a>
+        <div><b>코칭 클래스 · 제작 문의</b><p>클래스 오픈 알림, 소개서 · 홈페이지 제작은 전화나 메일로 연락해 주세요.</p>
           <dl><dt>전화</dt><dd id="c-tel">010-3226-2008</dd><dt>이메일</dt><dd id="c-mail">tenxcnc@gmail.com</dd></dl>
           <button class="copy" type="button" data-copy="c-mail">이메일 주소 복사</button>
         </div>
@@ -585,7 +586,7 @@ def build_coaching():
 def build_career():
     art = scene("career", "취업 컨설팅 현장")
     body = head("mint", "취업 · 커리어", "열심히 한 프로젝트,<br>포트폴리오에서 보이게 만듭니다", "IT 직무 취업과 전환을 준비하는 분을 한 사람씩 만납니다. 2022년부터 서울경제진흥원 청년취업사관학교에서 SW · DT · AI 과정 전담 컨설턴트로 일하고 있습니다.",
-                [("#ask", "컨설팅 문의하기", "btn-blue"), ("#portfolio", "포트폴리오 컨설팅 보기", "btn-line")])
+                [("career-inquiry.html", "취업 코칭 문의하기", "btn-blue"), ("#portfolio", "포트폴리오 컨설팅 보기", "btn-line")])
     body += f'''  <section class="rail wrap" id="portfolio">
     <div class="rail-head"><div><h2>포트폴리오 컨설팅</h2><p>가장 많이 찾는 서비스입니다. 개발, 데이터, AI 서비스 기획, 마케팅 직무를 주로 봅니다.</p></div></div>
     <div class="two">
@@ -601,7 +602,7 @@ def build_career():
     </div>
   </section>
 '''
-    body += rail("consult", "함께 준비할 수 있는 것", "필요한 것만 골라서 신청할 수 있습니다.", CAREER, ("#ask", "컨설팅 문의"))
+    body += rail("consult", "함께 준비할 수 있는 것", "필요한 것만 골라서 신청할 수 있습니다.", CAREER, ("career-inquiry.html", "취업 코칭 문의"))
     body += '''  <section class="rail wrap" id="how">
     <div class="rail-head"><div><h2>컨설팅은 어떻게 진행되나요?</h2></div></div>
     <ol class="steps">
@@ -746,15 +747,77 @@ def build_inquiry():
 
 
 
+# ---------------------------------------------------------------- 취업 코칭 문의 (개인용, 2026.12)
+def build_career_inquiry():
+    def opts(xs): return "".join(f"<option>{x}</option>" for x in xs)
+    def chips(xs): return "".join(f'<label class="chip"><input type="checkbox" value="{x}"><span>{x}</span></label>' for x in xs)
+    body = head("mint", "취업 코칭 문의", "취업 코칭 문의서를<br>남겨 주세요", "지금 상황과 필요한 도움을 적어 주시면 영업일 기준 1일 안에 연락드립니다. 처음 상담에서 무엇부터 준비할지 같이 정합니다.", [])
+    body += f"""  <section class="rail wrap inq" id="form">
+    <div class="inq-grid">
+      <form id="cinq" novalidate>
+        <div class="f2">
+          <p class="fld"><label for="name">성함 <i>필수</i></label><input id="name" type="text" autocomplete="name" placeholder="홍길동" required><small class="err">성함을 입력해 주세요</small></p>
+          <p class="fld"><label for="phone">연락처 <i>필수</i></label><input id="phone" type="tel" autocomplete="tel" placeholder="010-0000-0000" required><small class="err">연락처를 입력해 주세요</small></p>
+          <p class="fld"><label for="email">이메일 <i>필수</i></label><input id="email" type="email" autocomplete="email" placeholder="name@email.com" required><small class="err">이메일 주소를 확인해 주세요</small></p>
+          <p class="fld"><label for="status">지금 상황 <i>필수</i></label><select id="status" required><option value="">선택해 주세요</option>{opts(["대학 재학", "졸업 · 구직 중", "재직 중 · 이직 준비", "경력 단절 후 재취업", "기타"])}</select><small class="err">지금 상황을 선택해 주세요</small></p>
+          <p class="fld"><label for="field">희망 분야 · 직무</label><input id="field" type="text" placeholder="예) 공공기관 사무직, IT 기획, 디자인"></p>
+          <p class="fld"><label for="deadline">지원 일정</label><input id="deadline" type="text" placeholder="예) 3월 공채 서류 마감, 면접 다음 주"></p>
+        </div>
+        <div class="fld" id="f-help"><span class="lb">필요한 도움 <em>여러 개 고를 수 있습니다</em></span>
+          <div class="chips">{chips(["진로 · 직무 탐색", "이력서 · 자기소개서", "포트폴리오", "면접 컨설팅", "공공기관 · 공기업 면접", "이직 · 커리어 전환"])}</div>
+          <small class="err">필요한 도움을 하나 이상 골라 주세요</small></div>
+        <div class="f2">
+          <p class="fld"><label for="method">희망 방식</label><select id="method"><option value="">선택해 주세요</option>{opts(["대면 (부천)", "온라인 (화상)", "상관없음"])}</select></p>
+          <p class="fld"><label for="time">연락 받기 편한 시간</label><input id="time" type="text" placeholder="예) 평일 오후 6시 이후"></p>
+        </div>
+        <p class="fld"><label for="message">더 알려 주실 내용</label><textarea id="message" rows="5" placeholder="지금 막혀 있는 부분, 준비해 둔 자료, 궁금한 점을 편하게 적어 주세요"></textarea></p>
+        <div class="consent"><b>개인정보 수집 및 이용 안내</b><p>수집 항목: 성함, 연락처, 이메일, 지금 상황 · 수집 목적: 취업 코칭 상담과 회신 · 보유 기간: 상담 완료 후 1년 · 제3자 미제공 · <a href="privacy.html">개인정보처리방침 전문 보기</a></p></div>
+        <div class="fld" id="f-privacy"><label class="ck"><input type="checkbox" id="privacy"> 개인정보 수집 및 이용에 동의합니다 <i>필수</i></label><small class="err">필수 동의 항목입니다</small></div>
+        <button class="btn btn-blue" id="send" type="submit">문의 보내기</button>
+        <p class="fail" id="fail" hidden>전송하지 못했습니다. 잠시 뒤 다시 시도하시거나 010-3226-2008로 연락해 주세요.</p>
+      </form>
+      <div class="done" id="done" hidden tabindex="-1"><h2>문의를 보냈습니다</h2><p>영업일 기준 1일 안에 연락드리겠습니다. 급하시면 <a href="tel:01032262008">010-3226-2008</a>로 전화해 주세요.</p><a class="btn btn-line" href="career.html">취업 · 커리어 페이지로</a></div>
+      <aside class="inq-side">
+        <div><h3>문의하면 이렇게 진행됩니다</h3><ol><li><b>문의 접수</b>문의서를 보내 주십니다</li><li><b>연락</b>영업일 기준 1일 안에</li><li><b>첫 상담</b>지금 상황과 일정을 듣습니다</li><li><b>준비 계획</b>무엇부터 할지 정합니다</li><li><b>코칭 진행</b>서류, 포트폴리오, 면접</li></ol></div>
+        <div><h3>직접 연락하기</h3><p>담당 박세연 코치 (ICF PCC)</p><p><a href="tel:01032262008">010-3226-2008</a></p><p><a href="mailto:tenxcnc@gmail.com">tenxcnc@gmail.com</a></p></div>
+      </aside>
+    </div>
+  </section>
+  <script>
+  (function(){{
+    var f=document.getElementById('cinq');
+    function v(id){{return document.getElementById(id).value.trim()}}
+    function mark(el,bad){{el.classList.toggle('bad',bad);return bad}}
+    ['input','change'].forEach(function(ev){{f.addEventListener(ev,function(e){{var b=e.target.closest('.bad');if(b)b.classList.remove('bad')}})}});
+    f.addEventListener('submit',function(e){{e.preventDefault();var bad=false;
+      ['name','phone','email','status'].forEach(function(id){{var x=v(id),no=!x||(id==='email'&&!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(x));if(mark(document.getElementById(id).closest('.fld'),no))bad=true}});
+      var hs=[].map.call(f.querySelectorAll('.chip input:checked'),function(i){{return i.value}});
+      if(mark(document.getElementById('f-help'),!hs.length))bad=true;
+      if(mark(document.getElementById('f-privacy'),!document.getElementById('privacy').checked))bad=true;
+      if(bad){{var first=f.querySelector('.bad');first.scrollIntoView({{block:'center'}});var i=first.querySelector('input,select');if(i)i.focus();return}}
+      var info='[취업 코칭] 상황: '+v('status')+' / 희망 분야: '+(v('field')||'-')+' / 지원 일정: '+(v('deadline')||'-')+' / 연락 시간: '+(v('time')||'-');
+      var d={{type:'취업 코칭',company:'개인 (취업 코칭)',name:v('name'),phone:v('phone'),email:v('email'),position:v('status'),headcount:'1명',courses:hs.join(', '),schedule:v('deadline'),method:v('method'),
+        message:info+(v('message')?'\\n'+v('message'):''),status:v('status'),field:v('field'),contact_time:v('time'),marketing:'미동의',timestamp:new Date().toLocaleString('ko-KR')}};
+      var b=document.getElementById('send'),fail=document.getElementById('fail');b.disabled=true;b.textContent='보내는 중…';fail.hidden=true;
+      fetch('https://script.google.com/macros/s/AKfycbxA_dm77ZgPB2rtZ927a9-bOTX6EAyE_1eGX5wtzBqLB0YdhTe8x-upqI_h3uhveXia/exec',{{method:'POST',mode:'no-cors',headers:{{'Content-Type':'application/json'}},body:JSON.stringify(d)}})
+        .then(function(){{f.hidden=true;var dn=document.getElementById('done');dn.hidden=false;dn.focus();dn.scrollIntoView({{block:'center'}})}})
+        .catch(function(){{b.disabled=false;b.textContent='문의 보내기';fail.hidden=false}});
+    }});
+  }})();
+  </script>
+"""
+    page("career-inquiry.html", "취업 코칭 문의 | 텐엑스 코칭컨설팅", "이력서 · 자기소개서, 포트폴리오, 면접 컨설팅 등 개인 취업 코칭 문의서. 영업일 기준 1일 안에 연락드립니다.", body, "career.html")
+
+
 # ---------------------------------------------------------------- 개인정보처리방침
 def build_privacy():
     body = head("gray", "개인정보처리방침", "개인정보처리방침", "텐엑스 코칭컨설팅은 교육 문의를 처리하는 데 필요한 최소한의 개인정보만 받습니다.", [])
     body += """  <section class="rail wrap policy" id="policy">
     <p class="note">시행일 2026년 12월 1일</p>
     <h2>1. 수집하는 항목과 방법</h2>
-    <ul><li>필수: 회사명, 성함, 연락처, 이메일, 예상 교육 인원</li><li>선택: 직함 · 부서, 희망 교육 과정 · 방식 · 일정, 교육 대상, 예산 규모, 문의 내용</li><li>수집 방법: 홈페이지 교육 문의서에 직접 입력</li></ul>
+    <ul><li>교육 문의 필수: 회사명, 성함, 연락처, 이메일, 예상 교육 인원</li><li>교육 문의 선택: 직함 · 부서, 희망 교육 과정 · 방식 · 일정, 교육 대상, 예산 규모, 문의 내용</li><li>취업 코칭 문의 필수: 성함, 연락처, 이메일, 지금 상황, 필요한 도움</li><li>취업 코칭 문의 선택: 희망 분야 · 직무, 지원 일정, 희망 방식, 연락 받기 편한 시간, 문의 내용</li><li>수집 방법: 홈페이지 교육 문의서와 취업 코칭 문의서에 직접 입력</li></ul>
     <h2>2. 이용 목적</h2>
-    <ul><li>교육 상담, 제안서와 견적 발송, 문의에 대한 회신</li><li>마케팅 정보 수신에 따로 동의하신 경우에 한해 교육 프로그램과 세미나 안내 발송</li></ul>
+    <ul><li>교육 상담, 제안서와 견적 발송, 취업 코칭 상담, 문의에 대한 회신</li><li>마케팅 정보 수신에 따로 동의하신 경우에 한해 교육 프로그램과 세미나 안내 발송</li></ul>
     <h2>3. 보유 기간</h2>
     <p>문의 처리가 끝난 날부터 1년간 보관한 뒤 지체 없이 파기합니다. 마케팅 정보 수신 동의는 철회하실 때까지 유지하며, 철회하시면 바로 발송을 멈춥니다.</p>
     <h2>4. 제3자 제공</h2>
@@ -974,6 +1037,6 @@ def build_free():
 
 
 if __name__ == "__main__":
-    for fn in (build_home, build_company, build_lab, build_corporate, build_coaching, build_career, build_make, build_people, build_books, build_free, build_inquiry, build_privacy, build_member):
+    for fn in (build_home, build_company, build_lab, build_corporate, build_coaching, build_career, build_make, build_people, build_books, build_free, build_inquiry, build_career_inquiry, build_privacy, build_member):
         fn()
     print("built 20 pages")

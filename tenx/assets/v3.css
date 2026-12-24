@@ -755,3 +755,7 @@ body.a-corp .page-head.ph-hero{--a:#8FB0FF}body.a-coach .page-head.ph-hero{--a:#
   .x-black .wrap{padding-bottom:60px}
 }
 .x-logos img[src$="smuniverse.png"],.marq img[src$="smuniverse.png"]{max-height:64px}
+/* 문의 구역 4칸 (취업 코칭 문의서 추가, 2026.12) */
+.ask-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1100px){.ask-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.ask-grid{grid-template-columns:1fr}}
