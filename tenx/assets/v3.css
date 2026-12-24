@@ -754,3 +754,4 @@ body.a-corp .page-head.ph-hero{--a:#8FB0FF}body.a-coach .page-head.ph-hero{--a:#
   .x-ctl{bottom:auto;top:530px}
   .x-black .wrap{padding-bottom:60px}
 }
+.x-logos img[src$="smuniverse.png"],.marq img[src$="smuniverse.png"]{max-height:64px}
