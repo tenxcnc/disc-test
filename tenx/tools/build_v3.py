@@ -5,6 +5,7 @@
 여기서 한 번만 고치고 `python3 tools/build_v3.py` 를 실행하면 7개 페이지가 다시 만들어진다.
 만들어지는 파일: index-v3.html, corporate.html, coaching.html, career.html, make.html, people.html, books.html, free.html
 """
+from urllib.parse import quote
 import os, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -23,11 +24,11 @@ PHOTO = {  # 사람 사진. 없으면 이름 첫 글자로 대신한다
 }
 SCENE = {"career": "", "corp": "img/scene-corp.jpg", "camp": "img/scene-camp.jpg"}  # 현장 사진 (얼굴 가림 처리한 것만)
 
-NAV = [("company.html", "회사 소개"), ("corporate.html", "기업교육"), ("coaching.html", "코칭"), ("career.html", "취업 · 커리어"),
+NAV = [("company.html", "회사 소개"), ("corporate.html", "기업교육"), ("coaching.html", "코칭"), ("certification.html", "코칭 자격 · NLP"), ("career.html", "취업 · 커리어"),
        ("make.html", "제작"), ("lab.html", "TENX LAB"), ("people.html", "사람들"), ("books.html", "도서"), ("free.html", "무료 자료")]
 # 상단 메뉴 : 링크스타트처럼 묶고, 마우스를 올리면 아래 메뉴가 열린다. 휴대폰에서는 모두 펼쳐 보인다
 NAVG = [("회사 소개", "company.html", [("company.html", "텐엑스 소개"), ("company.html#mission", "미션 · 비전"), ("people.html", "사람들"), ("books.html", "도서"), ("company.html#press", "언론 보도"), ("company.html#map", "오시는 길")]),
-        ("서비스", "corporate.html", [("corporate.html", "기업교육"), ("coaching.html", "코칭"), ("career.html", "취업 · 커리어"), ("make.html", "제작")]),
+        ("서비스", "corporate.html", [("corporate.html", "기업교육"), ("coaching.html", "코칭"), ("certification.html", "코칭 자격 · NLP"), ("career.html", "취업 · 커리어"), ("make.html", "제작")]),
         ("TENX LAB", "lab.html", []), ("무료 자료", "free.html", [])]
 
 
@@ -42,7 +43,8 @@ HOME_LABS = {"free": ("free", "무료 자료"), "corp": ("corp", "기업교육")
              "career": ("career", "취업 · 커리어"), "make": ("make", "제작"), "people": ("people", "강사진")}
 AREA = {"corporate.html": "corp", "coaching.html": "coach", "career.html": "career", "make.html": "make",
         "people.html": "people", "books.html": "people", "free.html": "free",
-        "company.html": "people", "lab.html": "coach"}
+        "company.html": "people", "lab.html": "coach", "certification.html": "coach", "cert-inquiry.html": "coach",
+        "career-inquiry.html": "career"}
 
 
 def dress(body, home):
@@ -548,7 +550,7 @@ def build_corporate():
 # ---------------------------------------------------------------- 코칭
 def build_coaching():
     body = head("lav", "코칭", "코치가 코치에게 배우는<br>심화 클래스", "자격을 준비하는 분, 이미 활동하는 분 모두를 위한 과정을 이범석 교수와 함께 준비하고 있습니다. 리더를 위한 1:1 코칭은 지금 신청할 수 있습니다.",
-                [("#ask", "오픈 알림 신청하기", "btn-blue"), ("#one", "1:1 코칭 보기", "btn-line")])
+                [("#ask", "오픈 알림 신청하기", "btn-blue"), ("certification.html", "코칭 자격 · NLP 안내", "btn-line")])
     body += '''  <div class="tabs wrap" id="tabs" role="tablist" aria-label="코칭 프로그램">
     <button type="button" role="tab" data-t="class" aria-selected="true">곧 열리는 클래스</button>
     <button type="button" role="tab" data-t="one" aria-selected="false">지금 신청할 수 있는 코칭</button>
@@ -570,7 +572,7 @@ def build_coaching():
     <div class="two">
       <div class="box"><small>리더 · 경영자</small><b>리더십 · 비즈니스 코칭</b><p>CEO, 임원, 팀장, 예비 창업자가 스스로 답을 찾도록 돕는 일대일 코칭입니다. 리더십과 멘탈 관리를 함께 다룹니다.</p></div>
       <div class="box"><small>마음 관리</small><b>회복탄력성 · 스트레스 관리</b><p>회복탄력성 검사(KRQ-53)로 지금 상태를 확인하고 색채심리 진단과 코칭으로 이어 갑니다.</p></div>
-      <div class="box"><small>코치 준비생</small><b>KAC 코치 양성 과정</b><p>한국코치협회 인증 코치 자격을 준비하는 분을 위한 과정입니다.</p></div>
+      <a class="box" href="certification.html"><small>코치 준비생</small><b>코칭 자격 · NLP 과정 →</b><p>한국코치협회 KAC · KPC · KSC, ICF, EMCC 자격과 NLP 과정 요건을 보고 바로 문의할 수 있습니다.</p></a>
       <div class="box"><small>코치</small><b>멘토 코칭 · 코칭 수퍼비전</b><p>ICF Level 2 과정에서 강사 겸 멘토 코치로 활동해 온 경험으로 진행합니다.</p></div>
     </div>
   </section>
@@ -809,15 +811,156 @@ def build_career_inquiry():
     page("career-inquiry.html", "취업 코칭 문의 | 텐엑스 코칭컨설팅", "이력서 · 자기소개서, 포트폴리오, 면접 컨설팅 등 개인 취업 코칭 문의서. 영업일 기준 1일 안에 연락드립니다.", body, "career.html")
 
 
+# ---------------------------------------------------------------- 코칭 자격 · NLP 안내와 문의 (2026.12, 각 기관 공식 홈페이지 기준)
+CERT_CHECKED = "2026년 12월"
+KCA_URL = "https://www.kcoach.or.kr/cms/FrCon/index.do?MENU_ID=290&CONTENTS_NO=1"
+CERTS = [
+    ("kca", "한국코치협회", "Korea Coach Association", "국내 코칭 현장에서 가장 많이 쓰는 인증코치 자격입니다. 서류, 온라인 필기, 전화 실기 순서로 심사합니다.",
+     [("KAC", "Korea Associate Coach", [("코칭 교육", "기초 20시간"), ("코칭 시간", "50시간"), ("멘토 코칭", "없음"), ("시험", "온라인 필기 + 전화 실기"), ("유효기간", "3년 (보수교육 30시간)")]),
+      ("KPC", "Korea Professional Coach", [("코칭 교육", "60시간"), ("코칭 시간", "300시간 (유료 100시간)"), ("멘토 코칭", "멘토코칭 5시간 + 코치더코치 5시간"), ("시험", "온라인 필기 + 전화 실기"), ("유효기간", "5년 (보수교육 50시간)")]),
+      ("KSC", "Korea Supervisor Coach", [("코칭 교육", "150시간"), ("코칭 시간", "1,500시간 (유료 1,000시간)"), ("멘토 코칭", "멘토코칭 10시간 + 코치더코치 10시간"), ("시험", "에세이 + 전화 실기"), ("유효기간", "5년 (보수교육 50시간)")])],
+     "KPC와 KSC 요건은 2027년 1차 서류접수부터 올라갑니다 (KPC 코칭 시간 200 → 300시간, KSC 800 → 1,500시간). 위 표는 바뀐 기준입니다. KPC는 KAC 합격 후 9개월, KSC는 KPC 합격 후 2년이 지나야 응시할 수 있습니다.",
+     [(KCA_URL, "자격취득절차 바로가기"), ("https://www.kcoach.or.kr/cms/FrCon/index.do?MENU_ID=210&CONTENTS_NO=1", "시험일정 바로가기")]),
+    ("icf", "국제코칭연맹 (ICF)", "International Coaching Federation", "전 세계에서 통하는 국제 코칭 자격입니다. 자격 시험은 한국어로도 볼 수 있습니다.",
+     [("ACC", "Associate Certified Coach", [("코칭 교육", "60시간 이상"), ("코칭 경험", "100시간 (유료 75시간, 고객 8명 이상)"), ("멘토 코칭", "10시간 (3개월 이상)"), ("시험", "ICF ACC Exam"), ("갱신", "3년마다 CCE 40시간")]),
+      ("PCC", "Professional Certified Coach", [("코칭 교육", "125시간 이상"), ("코칭 경험", "500시간 (유료 450시간, 고객 25명 이상)"), ("멘토 코칭", "10시간"), ("시험", "ICF PCC-MCC Exam"), ("갱신", "3년마다 CCE 40시간")]),
+      ("MCC", "Master Certified Coach", [("코칭 교육", "200시간 이상 (PCC 보유)"), ("코칭 경험", "2,500시간 (유료 2,250시간, 고객 35명 이상)"), ("멘토 코칭", "10시간"), ("시험", "ICF PCC-MCC Exam + 녹음 평가"), ("갱신", "3년마다 CCE 40시간")])],
+     "2027년 1월 1일부터 새로 받는 멘토 코칭은 ICF 멘토 코치 인증(MCS)을 가진 코치에게 받아야 합니다. 2027년 4월 1일부터 ACC · PCC 포트폴리오 경로의 녹음 평가가 없어지고, 강화된 멘토 코칭으로 바뀝니다. 새 PCC-MCC 시험은 2026년 11월부터 볼 수 있습니다.",
+     [("https://coachingfederation.org/credentialing/icf-credentials-overview/compare-credentials/", "세 자격 비교 바로가기"), ("https://coachingfederation.org/credentialing/credential-updates/", "변경 공지 바로가기")]),
+    ("emcc", "유럽멘토링코칭협회 (EMCC)", "EMCC Global · European Individual Accreditation", "유럽에서 시작된 코칭 · 멘토링 자격입니다. 경력과 실제 코칭 시간, 꾸준한 수퍼비전과 성찰을 함께 봅니다.",
+     [("Foundation", "파운데이션", [("경력", "1년 이상"), ("코칭 시간", "50시간 (고객 5명)")]),
+      ("Practitioner", "프랙티셔너", [("경력", "3년 이상"), ("코칭 시간", "100시간 (고객 10명)")]),
+      ("Senior Practitioner", "시니어 프랙티셔너", [("경력", "5년 이상"), ("코칭 시간", "250시간 (고객 20명)")]),
+      ("Master Practitioner", "마스터 프랙티셔너", [("경력", "7년 이상"), ("코칭 시간", "500시간 (고객 40명)"), ("심사", "전문가 대화")])],
+     "모든 등급에서 자격 있는 수퍼바이저와 매년 4시간 이상 1:1 수퍼비전, 꾸준한 자기 계발과 성찰 기록이 필요합니다. 유효기간은 5년입니다. 교육 시간 기준은 등급별 기준 문서에서 확인해야 합니다.",
+     [("https://emccglobal.org/home/accreditation/eia/", "EIA 자격 바로가기")]),
+]
+NLP_LEVELS = [("NLP Practitioner", "프랙티셔너", "NLP의 기본 기법을 배우고 연습하는 첫 전문 과정입니다. INLPTA 기준 130시간, 15일 이상입니다."),
+              ("NLP Master Practitioner", "마스터 프랙티셔너", "프랙티셔너를 마친 뒤 더 깊은 기법과 모델링을 다룹니다. INLPTA 기준 130시간, 15일 이상입니다."),
+              ("NLP Trainer", "트레이너", "마스터 프랙티셔너를 마친 뒤 NLP를 가르치는 사람이 되는 과정입니다. INLPTA 기준 150시간, 19일 이상입니다.")]
+CERT_OPTS = [("한국코치협회", ["KAC", "KPC", "KSC"]), ("ICF", ["ACC", "PCC", "MCC"]),
+             ("EMCC", ["Foundation", "Practitioner", "Senior Practitioner", "Master Practitioner"]),
+             ("NLP", ["NLP Practitioner", "NLP Master Practitioner", "NLP Trainer"])]
+
+
+def build_certification():
+    body = head("lav", "코칭 자격 · NLP", "코치 자격,<br>어디서부터 준비할지 함께 정합니다",
+                f"한국코치협회, 국제코칭연맹(ICF), 유럽멘토링코칭협회(EMCC) 자격과 NLP 과정을 한곳에 모았습니다. 요건은 각 기관 공식 홈페이지 기준이며 {CERT_CHECKED}에 확인했습니다.",
+                [("cert-inquiry.html", "자격 과정 문의하기", "btn-blue"), ("#kca", "기관별 요건 보기", "btn-line")])
+    body += '  <nav class="ct-jump wrap" aria-label="기관 바로 가기">' + "".join(f'<a href="#{k}">{n}</a>' for k, n, *_ in CERTS) + '<a href="#nlp">NLP</a><a href="#help">텐엑스와 준비하기</a></nav>\n'
+    for key, name, en, lead, levels, note, links in CERTS:
+        cards = "".join(
+            f'<li class="ct-card"><small>{name.split(" (")[0]}</small><h3>{lv}</h3><p class="ct-en">{sub}</p><dl>'
+            + "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in rows)
+            + f'</dl><a class="ct-ask" href="cert-inquiry.html?c={quote(lv)}">이 자격 문의 →</a></li>' for lv, sub, rows in levels)
+        btns = "".join(f'<a class="btn btn-line" href="{u}" target="_blank" rel="noopener">{t} ↗</a>' for u, t in links)
+        body += f'''  <section class="rail wrap ct-sec" id="{key}">
+    <div class="rail-head"><div><p class="x-kick">{en}</p><h2>{name}</h2><p>{lead}</p></div></div>
+    <ul class="ct-grid ct-{len(levels)}">{cards}</ul>
+    <p class="ct-note">{note}</p>
+    <div class="ct-links">{btns}<span>공식 홈페이지가 새 창으로 열립니다</span></div>
+  </section>
+'''
+    steps = "".join(f'<li class="ct-card"><small>{k}</small><h3>{n}</h3><p>{d}</p><a class="ct-ask" href="cert-inquiry.html?c={quote(n)}">이 과정 문의 →</a></li>' for n, k, d in NLP_LEVELS)
+    body += f'''  <section class="rail wrap ct-sec" id="nlp">
+    <div class="rail-head"><div><p class="x-kick">Neuro-Linguistic Programming</p><h2>NLP (신경언어프로그래밍)</h2>
+      <p>NLP는 1970년대 미국에서 리처드 밴들러와 존 그라인더가 만든 접근법입니다. 생각하는 방식(신경), 말하는 방식(언어), 몸에 밴 행동과 감정 습관(프로그래밍)이 어떻게 이어지는지 살핍니다. 스스로 알아차리지 못한 채 반복하는 무의식의 패턴을 찾아보고, 말과 질문을 바꿔 그 패턴을 다르게 쓰는 연습을 합니다. 코칭 대화, 리더의 소통, 발표와 상담에 많이 씁니다.</p></div></div>
+    <ul class="ct-grid ct-3">{steps}</ul>
+    <p class="ct-note">NLP는 국가가 정한 자격이 아니고, 기관마다 과정 기준이 조금씩 다릅니다. 앞 단계를 마쳐야 다음 단계로 갈 수 있습니다. 위 시간 기준은 국제NLP트레이너협회(INLPTA) 기준입니다.</p>
+    <div class="ct-links"><a class="btn btn-line" href="https://www.inlpta.org/english/inlpta-guidelines/inlpta-practitioner/" target="_blank" rel="noopener">INLPTA 과정 기준 바로가기 ↗</a><a class="btn btn-line" href="https://anlp.org/knowledge-base/what-is-nlp" target="_blank" rel="noopener">NLP란? (영국 NLP협회) ↗</a><span>공식 홈페이지가 새 창으로 열립니다</span></div>
+  </section>
+  <section class="rail wrap ct-sec" id="help">
+    <div class="rail-head"><div><p class="x-kick">With TENX</p><h2>텐엑스와 준비하기</h2><p>박세연 대표는 ICF PCC, 한국코치협회 KPC, EMCC Senior Practitioner 자격을 갖고 있고, ICF 코칭 수퍼바이저 인증(CSS)을 받았습니다. ICF 멘토 코치 인증(MCS)은 심사 중입니다.</p></div></div>
+    <div class="two">
+      <div class="box"><small>처음 시작하는 분</small><b>자격 준비 상담</b><p>어느 기관, 어느 등급부터 준비할지 지금 경력과 목표에 맞춰 정합니다.</p></div>
+      <div class="box"><small>코치 준비생</small><b>KAC 코치 양성 과정</b><p>한국코치협회 인증코치 첫 등급을 준비하는 과정입니다.</p></div>
+      <div class="box"><small>상위 자격 준비</small><b>멘토 코칭 · 실기 준비</b><p>녹음 세션을 함께 듣고 역량 기준에 맞춰 피드백합니다. 코칭일지와 서류 준비도 돕습니다.</p></div>
+      <div class="box"><small>활동 중인 코치</small><b>코칭 수퍼비전</b><p>EMCC처럼 수퍼비전을 요구하는 자격과 갱신, 사례 고민을 함께 다룹니다.</p></div>
+    </div>
+    <p class="ct-note">과정 구성, 일정, 비용은 상담 때 안내합니다. 요건은 기관 사정에 따라 바뀌니 신청 전에 공식 홈페이지를 한 번 더 확인해 주세요.</p>
+    <div class="ct-links"><a class="btn btn-blue" href="cert-inquiry.html">자격 과정 문의하기</a></div>
+  </section>
+'''
+    page("certification.html", "코칭 자격 · NLP 안내 | 텐엑스 코칭컨설팅", "한국코치협회 KAC · KPC · KSC, ICF ACC · PCC · MCC, EMCC, NLP 자격 요건을 공식 홈페이지 기준으로 정리했습니다. 자격 준비 상담과 멘토 코칭 문의.", body, "coaching.html")
+
+
+def build_cert_inquiry():
+    def opts(xs): return "".join(f"<option>{x}</option>" for x in xs)
+    def chips(xs, cls=""): return "".join(f'<label class="chip"><input type="checkbox" value="{x}"{cls}><span>{x}</span></label>' for x in xs)
+    groups = "".join(f'<div class="ct-cg"><b>{g}</b><div class="chips">{chips(xs, " data-g=\"" + g + "\"")}</div></div>' for g, xs in CERT_OPTS)
+    body = head("lav", "코칭 자격 문의", "코칭 자격 과정<br>문의서를 남겨 주세요", "관심 있는 자격과 지금 상황을 알려 주시면 영업일 기준 1일 안에 연락드립니다. 어떤 자격부터 준비할지 모르셔도 괜찮습니다.", [("certification.html", "자격 요건 먼저 보기", "btn-line")])
+    body += f"""  <section class="rail wrap inq" id="form">
+    <div class="inq-grid">
+      <form id="ctf" novalidate>
+        <div class="f2">
+          <p class="fld"><label for="name">성함 <i>필수</i></label><input id="name" type="text" autocomplete="name" placeholder="홍길동" required><small class="err">성함을 입력해 주세요</small></p>
+          <p class="fld"><label for="phone">연락처 <i>필수</i></label><input id="phone" type="tel" autocomplete="tel" placeholder="010-0000-0000" required><small class="err">연락처를 입력해 주세요</small></p>
+          <p class="fld"><label for="email">이메일 <i>필수</i></label><input id="email" type="email" autocomplete="email" placeholder="name@email.com" required><small class="err">이메일 주소를 확인해 주세요</small></p>
+          <p class="fld"><label for="stage">지금 단계 <i>필수</i></label><select id="stage" required><option value="">선택해 주세요</option>{opts(["코칭을 처음 배우려고 합니다", "코칭 교육을 듣고 있습니다", "자격이 있고 상위 자격을 준비합니다", "자격 갱신 · 보수교육이 필요합니다", "NLP를 배우고 싶습니다"])}</select><small class="err">지금 단계를 선택해 주세요</small></p>
+        </div>
+        <div class="fld" id="f-cert"><span class="lb">관심 있는 자격 · 과정 <i>필수</i> <em>여러 개 고를 수 있습니다</em></span>
+          {groups}
+          <small class="err">관심 있는 자격을 하나 이상 골라 주세요</small></div>
+        <div class="f2">
+          <p class="fld"><label for="have">가진 자격</label><input id="have" type="text" placeholder="예) KAC, ICF ACC, 없음"></p>
+          <p class="fld"><label for="hours">지금까지 코칭한 시간</label><select id="hours"><option value="">선택해 주세요</option>{opts(["아직 없음", "50시간 미만", "50~100시간", "100~500시간", "500시간 이상"])}</select></p>
+        </div>
+        <div class="fld"><span class="lb">필요한 도움 <em>여러 개 고를 수 있습니다</em></span>
+          <div class="chips" id="needs">{chips(["교육 과정", "멘토 코칭", "코칭 수퍼비전", "실기 · 시험 준비", "서류 · 코칭일지 준비", "어떤 자격이 맞는지 상담"])}</div></div>
+        <div class="f2">
+          <p class="fld"><label for="method">희망 방식</label><select id="method"><option value="">선택해 주세요</option>{opts(["대면 (부천)", "온라인 (화상)", "상관없음"])}</select></p>
+          <p class="fld"><label for="when">희망 시작 시기</label><input id="when" type="text" placeholder="예) 2027년 3월, 빠를수록 좋음"></p>
+        </div>
+        <p class="fld"><label for="message">더 알려 주실 내용</label><textarea id="message" rows="5" placeholder="목표하는 자격 시험 일정, 궁금한 점을 편하게 적어 주세요"></textarea></p>
+        <div class="consent"><b>개인정보 수집 및 이용 안내</b><p>수집 항목: 성함, 연락처, 이메일, 지금 단계, 관심 자격 · 수집 목적: 코칭 자격 과정 상담과 회신 · 보유 기간: 상담 완료 후 1년 · 제3자 미제공 · <a href="privacy.html">개인정보처리방침 전문 보기</a></p></div>
+        <div class="fld" id="f-privacy"><label class="ck"><input type="checkbox" id="privacy"> 개인정보 수집 및 이용에 동의합니다 <i>필수</i></label><small class="err">필수 동의 항목입니다</small></div>
+        <button class="btn btn-blue" id="send" type="submit">문의 보내기</button>
+        <p class="fail" id="fail" hidden>전송하지 못했습니다. 잠시 뒤 다시 시도하시거나 010-3226-2008로 연락해 주세요.</p>
+      </form>
+      <div class="done" id="done" hidden tabindex="-1"><h2>문의를 보냈습니다</h2><p>영업일 기준 1일 안에 연락드리겠습니다. 급하시면 <a href="tel:01032262008">010-3226-2008</a>로 전화해 주세요.</p><a class="btn btn-line" href="certification.html">자격 안내 페이지로</a></div>
+      <aside class="inq-side">
+        <div><h3>문의하면 이렇게 진행됩니다</h3><ol><li><b>문의 접수</b>문의서를 보내 주십니다</li><li><b>연락</b>영업일 기준 1일 안에</li><li><b>상담</b>경력과 목표를 듣습니다</li><li><b>준비 계획</b>자격과 순서를 정합니다</li><li><b>과정 진행</b>교육, 멘토 코칭, 수퍼비전</li></ol></div>
+        <div><h3>직접 연락하기</h3><p>담당 박세연 코치 (ICF PCC)</p><p><a href="tel:01032262008">010-3226-2008</a></p><p><a href="mailto:tenxcnc@gmail.com">tenxcnc@gmail.com</a></p></div>
+      </aside>
+    </div>
+  </section>
+  <script>
+  (function(){{
+    var f=document.getElementById('ctf'),pre=new URLSearchParams(location.search).get('c');
+    if(pre)[].forEach.call(f.querySelectorAll('#f-cert input'),function(i){{if(i.value===pre)i.checked=true}});
+    function v(id){{return document.getElementById(id).value.trim()}}
+    function mark(el,bad){{el.classList.toggle('bad',bad);return bad}}
+    function picked(sel){{return [].map.call(f.querySelectorAll(sel+' input:checked'),function(i){{return (i.dataset.g?i.dataset.g+' ':'')+i.value}})}}
+    ['input','change'].forEach(function(ev){{f.addEventListener(ev,function(e){{var b=e.target.closest('.bad');if(b)b.classList.remove('bad')}})}});
+    f.addEventListener('submit',function(e){{e.preventDefault();var bad=false;
+      ['name','phone','email','stage'].forEach(function(id){{var x=v(id),no=!x||(id==='email'&&!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(x));if(mark(document.getElementById(id).closest('.fld'),no))bad=true}});
+      var cs=picked('#f-cert'),ns=picked('#needs');
+      if(mark(document.getElementById('f-cert'),!cs.length))bad=true;
+      if(mark(document.getElementById('f-privacy'),!document.getElementById('privacy').checked))bad=true;
+      if(bad){{var first=f.querySelector('.bad');first.scrollIntoView({{block:'center'}});var i=first.querySelector('input,select');if(i)i.focus();return}}
+      var info='[코칭 자격] 단계: '+v('stage')+' / 가진 자격: '+(v('have')||'-')+' / 코칭 시간: '+(v('hours')||'-')+' / 필요한 도움: '+(ns.join(', ')||'-');
+      var d={{type:'코칭 자격 문의',company:'개인 (코칭 자격)',name:v('name'),phone:v('phone'),email:v('email'),position:v('stage'),headcount:'1명',courses:cs.join(', '),schedule:v('when'),method:v('method'),
+        message:info+(v('message')?'\\n'+v('message'):''),marketing:'미동의',timestamp:new Date().toLocaleString('ko-KR')}};
+      var b=document.getElementById('send'),fail=document.getElementById('fail');b.disabled=true;b.textContent='보내는 중…';fail.hidden=true;
+      fetch('https://script.google.com/macros/s/AKfycbxA_dm77ZgPB2rtZ927a9-bOTX6EAyE_1eGX5wtzBqLB0YdhTe8x-upqI_h3uhveXia/exec',{{method:'POST',mode:'no-cors',headers:{{'Content-Type':'application/json'}},body:JSON.stringify(d)}})
+        .then(function(){{f.hidden=true;var dn=document.getElementById('done');dn.hidden=false;dn.focus();dn.scrollIntoView({{block:'center'}})}})
+        .catch(function(){{b.disabled=false;b.textContent='문의 보내기';fail.hidden=false}});
+    }});
+  }})();
+  </script>
+"""
+    page("cert-inquiry.html", "코칭 자격 문의 | 텐엑스 코칭컨설팅", "한국코치협회, ICF, EMCC 자격과 NLP 과정 문의서. 영업일 기준 1일 안에 연락드립니다.", body, "coaching.html")
+
+
 # ---------------------------------------------------------------- 개인정보처리방침
 def build_privacy():
     body = head("gray", "개인정보처리방침", "개인정보처리방침", "텐엑스 코칭컨설팅은 교육 문의를 처리하는 데 필요한 최소한의 개인정보만 받습니다.", [])
     body += """  <section class="rail wrap policy" id="policy">
     <p class="note">시행일 2026년 12월 1일</p>
     <h2>1. 수집하는 항목과 방법</h2>
-    <ul><li>교육 문의 필수: 회사명, 성함, 연락처, 이메일, 예상 교육 인원</li><li>교육 문의 선택: 직함 · 부서, 희망 교육 과정 · 방식 · 일정, 교육 대상, 예산 규모, 문의 내용</li><li>취업 코칭 문의 필수: 성함, 연락처, 이메일, 지금 상황, 필요한 도움</li><li>취업 코칭 문의 선택: 희망 분야 · 직무, 지원 일정, 희망 방식, 연락 받기 편한 시간, 문의 내용</li><li>수집 방법: 홈페이지 교육 문의서와 취업 코칭 문의서에 직접 입력</li></ul>
+    <ul><li>교육 문의 필수: 회사명, 성함, 연락처, 이메일, 예상 교육 인원</li><li>교육 문의 선택: 직함 · 부서, 희망 교육 과정 · 방식 · 일정, 교육 대상, 예산 규모, 문의 내용</li><li>취업 코칭 문의 필수: 성함, 연락처, 이메일, 지금 상황, 필요한 도움</li><li>코칭 자격 문의 필수: 성함, 연락처, 이메일, 지금 단계, 관심 자격</li><li>코칭 자격 문의 선택: 가진 자격, 코칭 시간, 필요한 도움, 희망 방식 · 시기, 문의 내용</li><li>취업 코칭 문의 선택: 희망 분야 · 직무, 지원 일정, 희망 방식, 연락 받기 편한 시간, 문의 내용</li><li>수집 방법: 홈페이지 교육 문의서, 취업 코칭 문의서, 코칭 자격 문의서에 직접 입력</li></ul>
     <h2>2. 이용 목적</h2>
-    <ul><li>교육 상담, 제안서와 견적 발송, 취업 코칭 상담, 문의에 대한 회신</li><li>마케팅 정보 수신에 따로 동의하신 경우에 한해 교육 프로그램과 세미나 안내 발송</li></ul>
+    <ul><li>교육 상담, 제안서와 견적 발송, 취업 코칭 상담, 코칭 자격 과정 상담, 문의에 대한 회신</li><li>마케팅 정보 수신에 따로 동의하신 경우에 한해 교육 프로그램과 세미나 안내 발송</li></ul>
     <h2>3. 보유 기간</h2>
     <p>문의 처리가 끝난 날부터 1년간 보관한 뒤 지체 없이 파기합니다. 마케팅 정보 수신 동의는 철회하실 때까지 유지하며, 철회하시면 바로 발송을 멈춥니다.</p>
     <h2>4. 제3자 제공</h2>
@@ -1037,6 +1180,6 @@ def build_free():
 
 
 if __name__ == "__main__":
-    for fn in (build_home, build_company, build_lab, build_corporate, build_coaching, build_career, build_make, build_people, build_books, build_free, build_inquiry, build_career_inquiry, build_privacy, build_member):
+    for fn in (build_home, build_company, build_lab, build_corporate, build_coaching, build_career, build_make, build_people, build_books, build_free, build_inquiry, build_career_inquiry, build_certification, build_cert_inquiry, build_privacy, build_member):
         fn()
     print("built 20 pages")
